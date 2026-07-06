@@ -292,6 +292,16 @@ footer{background:#030B0A;border-top:1px solid var(--line);padding:70px 0 34px}
 .reveal-x{opacity:0;transform:translateX(-46px);transition:opacity .9s ease,transform .9s ease}
 .reveal-x.in{opacity:1;transform:none}
 
+/* ============ LIGHTBOX ============ */
+img.zoomable{cursor:zoom-in;transition:filter .3s ease}
+img.zoomable:hover{filter:brightness(1.08)}
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(3,11,10,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:5vh 4vw;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:12px;box-shadow:0 40px 110px rgba(0,0,0,.65);transform:scale(.95);transition:transform .35s cubic-bezier(.2,.7,.2,1);cursor:zoom-out}
+.lightbox.open img{transform:scale(1)}
+.lightbox-close{position:absolute;top:22px;right:26px;width:50px;height:50px;border:1.6px solid var(--mint);border-radius:50%;background:rgba(10,21,18,.55);color:var(--mint);font-size:1.7rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s ease,color .3s ease,transform .3s ease}
+.lightbox-close:hover{background:var(--mint);color:#04100E;transform:rotate(90deg)}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width:960px){
   .split{grid-template-columns:1fr;gap:44px}
@@ -492,7 +502,7 @@ footer{background:#030B0A;border-top:1px solid var(--line);padding:70px 0 34px}
   </div>
   <div class="container">
     <div class="tech-diagram reveal d2">
-      <img src="assets/infografia%20técnica.png" alt="Integración técnica simplificada: consola, cloud, difusión, web app y show en el recinto">
+      <img class="zoomable" src="assets/infografia%20técnica.png" alt="Integración técnica simplificada: consola, cloud, difusión, web app y show en el recinto">
     </div>
   </div>
 </section>
@@ -529,7 +539,7 @@ footer{background:#030B0A;border-top:1px solid var(--line);padding:70px 0 34px}
     <h2 class="title reveal d1">Del QR al show.</h2>
     <p class="lead reveal d2">Sin cuenta, sin datos, sin permisos. La web guía al asistente hasta el momento en que su pantalla forma parte del espectáculo.</p>
     <div class="gallery-img reveal d2">
-      <img src="assets/pantallas%202.png" alt="Pantallas de la web app de CrowdPixel: del escaneo al show">
+      <img class="zoomable" src="assets/pantallas%202.png" alt="Pantallas de la web app de CrowdPixel: del escaneo al show">
     </div>
   </div>
 </section>
@@ -619,6 +629,12 @@ footer{background:#030B0A;border-top:1px solid var(--line);padding:70px 0 34px}
   </div>
 </footer>
 
+<!-- ============ LIGHTBOX POPUP ============ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
 <script>
 /* ---------- Nav scroll state + burger ---------- */
 const nav=document.getElementById('nav');
@@ -676,6 +692,27 @@ window.addEventListener('scroll',()=>{
   });
   pTicking=true;
 },{passive:true});
+
+/* ---------- Lightbox (popup de imágenes) ---------- */
+(function(){
+  const lb=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lightboxImg');
+  const lbClose=document.getElementById('lightboxClose');
+  if(!lb||!lbImg)return;
+  document.querySelectorAll('img.zoomable').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.currentSrc||img.src;
+      lbImg.alt=img.alt||'';
+      lb.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  lbClose.addEventListener('click',close);
+  lbImg.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
 
 /* ---------- Contact form (mailto) ---------- */
 (function(){
