@@ -154,6 +154,12 @@ def graph(path, html):
         if not pairs or len(pairs) != html.count('<summary>'):
             raise ValueError('Check FAQ markup in '+url)
         questions = [{'@type':'Question','name':unescape(q),'acceptedAnswer':{'@type':'Answer','text':unescape(a)}} for q,a in pairs]
+    else:
+        cards = html.split('id="faq-home">',1)[1].split('</section>',1)[0]
+        pairs = re.findall(r'<h3>([^<]+)</h3><p>([^<]+)</p>', cards)
+        if len(pairs) != 3:
+            raise ValueError('Check home FAQ in '+url)
+        questions = [{'@type':'Question','name':unescape(q),'acceptedAnswer':{'@type':'Answer','text':unescape(a)}} for q,a in pairs]
     return page_graph(path, *PAGES[path][:2], audience, howto, questions)
 
 

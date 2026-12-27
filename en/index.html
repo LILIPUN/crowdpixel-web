@@ -437,7 +437,7 @@ img.zoomable:hover{filter:brightness(1.08)}
       "serviceType": "Synchronised phone light shows"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
       "@id": "https://crowdpixel.es/en/#webpage",
       "url": "https://crowdpixel.es/en/",
       "name": "CrowdPixel | Smartphone light shows for live events",
@@ -462,9 +462,32 @@ img.zoomable:hover{filter:brightness(1.08)}
       "hasPart": {
         "@id": "https://crowdpixel.es/en/#howto"
       },
-      "mainEntity": {
-        "@id": "https://crowdpixel.es/en/#service"
-      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is CrowdPixel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CrowdPixel synchronises the audience’s phone screens to create a light show. Each section of the stands can light up in a different colour, for example."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my team run the show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. With CrowdPixel Lite, your team triggers effects from a web console. Talk to our production team if you need an on-site operator, a custom venue map or more than 1,000 simultaneous connections."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need for a proposal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tell us the venue, how many phones you expect to connect at once and the moment you want to light up. If you have a running order, mark the cue."
+          }
+        }
+      ],
       "translationOfWork": {
         "@id": "https://crowdpixel.es/#webpage"
       }
@@ -507,7 +530,7 @@ img.zoomable:hover{filter:brightness(1.08)}
   ]
 }</script>
 <!-- seo:end -->
-<style id="seo-footer">
+<style id="context-links">main .context-link{margin:28px 0 0;font-size:1rem;line-height:1.6;color:var(--muted)}main .context-link a{color:var(--mint-bright);text-decoration:underline;text-underline-offset:.2em}@media(max-width:768px){.hero-dalston{bottom:18px;right:6vw}.hero-content{padding-block:94px 100px}.hero-actions{gap:12px;margin-top:24px}.hero-inner{min-width:0;max-width:100%}}@media(max-width:768px) and (max-height:740px){.hero-eyebrow{margin-bottom:14px}.hero-sub{margin-top:16px}.hero-actions{margin-top:16px;gap:8px}.hero-actions .btn{padding:12px 18px}.hero-dalston img{height:44px}.hero-content{padding-block:85px 70px}}@media(max-width:768px) and (max-height:640px){.hero-content h1{font-size:1.85rem}.hero-actions .btn{font-size:.76rem;padding:10px 14px}.hero-sub{line-height:1.4}.hero-dalston{bottom:10px}.hero-eyebrow{letter-spacing:.17em}}</style><style id="seo-footer">
 @media(min-width:1025px){
  footer .foot-top,footer .footer-top{grid-template-columns:1.28fr .79fr 1.14fr 1fr;gap:clamp(22px,2.4vw,40px)}
 }
@@ -545,10 +568,10 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
       <div class="hero-inner">
         <span class="hero-eyebrow">No wristbands · No sign-up</span>
         <h1>Your audience wants more than a seat.<span class="thin">They want to be part of the show.</span></h1>
-        <p class="hero-sub">CrowdPixel turns your audience’s smartphones into collective, shareable light choreography with sponsorship potential that elevates any event.</p>
+        <p class="hero-sub">The chorus kicks in and a wave of light sweeps across the stands. With CrowdPixel, fans scan a QR code and their phone screens light up together.</p>
         <div class="hero-actions">
           <a href="#como" class="btn btn-primary">How it works</a>
-          <a href="#contacto" class="btn btn-ghost">Let’s talk</a>
+          <a href="#contacto" class="btn btn-ghost">Tell us about your event</a>
         </div>
       </div>
     </div>
@@ -664,7 +687,7 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
         <p>The audience comes alive within the show, watching their phones become part of a living collective image.</p>
       </div>
     </div>
-  </div>
+  <p class="context-link">Want to run it yourself? Rehearse with five phones using <a href="/lite/en/">CrowdPixel Lite</a>.</p></div>
 </section>
 
 <!-- ============ TECNOLOGÍA ============ -->
@@ -693,7 +716,7 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
 <section class="pad bg-alt" id="comparativa">
   <div class="container">
     <span class="eyebrow reveal">Comparison</span>
-    <h2 class="title reveal d1">We do not compete with physical devices. <span class="thin">We are creating a new category.</span></h2>
+    <h2 class="title reveal d1">LED wristbands <span class="thin">or a phone light show?</span></h2>
     <p class="lead reveal d2">A hardware-free alternative for agencies that need participation, speed, sustainability, brand activation and much tighter costs.</p>
     <div class="compare reveal d2">
       <table>
@@ -711,7 +734,7 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
         </tbody>
       </table>
     </div>
-  </div>
+  <div class="grid6" id="faq-home"><div class="card reveal d1"><h3>What is CrowdPixel?</h3><p>CrowdPixel synchronises the audience’s phone screens to create a light show. Each section of the stands can light up in a different colour, for example.</p></div><div class="card reveal d2"><h3>Can my team run the show?</h3><p>Yes. With CrowdPixel Lite, your team triggers effects from a web console. Talk to our production team if you need an on-site operator, a custom venue map or more than 1,000 simultaneous connections.</p></div><div class="card reveal d3"><h3>What do you need for a proposal?</h3><p>Tell us the venue, how many phones you expect to connect at once and the moment you want to light up. If you have a running order, mark the cue.</p></div></div><p class="context-link">Weigh up the logistics of <a href="/en/led-wristband-alternative/">phone light shows and LED wristbands</a>.</p></div>
 </section>
 
 <!-- ============ APP GALLERY ============ -->

@@ -78,7 +78,7 @@ class DiscoveryTest(unittest.TestCase):
                         self.assertIn(item['name'],body)
                         self.assertIn(item['acceptedAnswer']['text'],body)
                 else:
-                    self.assertNotIn('FAQPage',nodes)
+                    self.assertEqual(len(nodes['FAQPage']['mainEntity']),3)
 
     def test_landing_preserves_payment_result(self):
         for path in ('lite/', 'lite/en/'):
@@ -118,7 +118,7 @@ class DiscoveryTest(unittest.TestCase):
                 if path in ('','en/'):
                     self.assertNotIn('BreadcrumbList',nodes)
                     self.assertNotIn('breadcrumb',page)
-                    self.assertEqual(page['mainEntity'],page['about'])
+                    self.assertEqual(len(page['mainEntity']),3)
                 else:
                     self.assertEqual(len(page['mainEntity']),6)
                     crumb = nodes['BreadcrumbList']
@@ -128,3 +128,25 @@ class DiscoveryTest(unittest.TestCase):
                     self.assertEqual(trail[-1]['item'],url)
                     self.assertEqual([x['position'] for x in trail],list(range(1,len(trail)+1)))
         self.assertEqual(set(services),{BASE+p+'#service' for p in PAGES})
+
+    def test_context_and_visible_answers(self):
+        for path in SITEMAP_PATHS:
+            with self.subTest(path=path):
+                html = (ROOT/path/'index.html').read_text()
+                raw, = re.findall(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
+                nodes = {n['@type']:n for n in json.loads(raw)['@graph']}
+                main = unescape(html.split('<main',1)[1].split('</main>',1)[0])
+                for qa in nodes['FAQPage']['mainEntity']:
+                    self.assertIn(qa['name'],main)
+                    self.assertIn(qa['acceptedAnswer']['text'],main)
+                for step in nodes['HowTo']['step']:
+                    self.assertIn(step['text'],main)
+                links = re.findall(r'<p class="context-link">[^<]*<a href="([^"]+)"',main)
+                self.assertEqual(len(set(links)),2)
+                for link in links:
+                    dst, _, fragment = link.lstrip('/').partition('#')
+                    self.assertIn(dst,SITEMAP_PATHS)
+                    self.assertNotEqual(path,dst)
+                    self.assertEqual('en/' in path,'en/' in dst)
+                    if fragment:
+                        self.assertIn('id="'+fragment+'"',(ROOT/dst/'index.html').read_text())
