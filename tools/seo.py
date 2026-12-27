@@ -44,7 +44,8 @@ def video(path):
 
 
 WRISTBANDS = ('alternativa-pulseras-led/', 'en/led-wristband-alternative/')
-SITEMAP_PATHS = (*PAGES, *WRISTBANDS)
+CONCERTS = ('luces-moviles-conciertos/', 'en/concert-phone-light-show/')
+SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS)
 
 
 def sitemap():
@@ -55,7 +56,7 @@ def sitemap():
     for path in SITEMAP_PATHS:
         entry = ET.SubElement(root, 'url')
         ET.SubElement(entry, 'loc').text = BASE + path
-        if path in WRISTBANDS:
+        if path not in PAGES:
             continue
         clip = ET.SubElement(entry, '{%s}video' % v)
         data = video(path)

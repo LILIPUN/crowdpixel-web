@@ -5,7 +5,7 @@ import re
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-from seo import BASE, PAGES, ROOT, SITEMAP_PATHS, WRISTBANDS
+from seo import BASE, PAGES, ROOT, SITEMAP_PATHS, WRISTBANDS, CONCERTS
 from build_wristbands import ES, EN
 
 parser = argparse.ArgumentParser()
@@ -30,6 +30,7 @@ for name in ['robots.txt','llms.txt','llms-full.txt',key.name,'sitemap.xml','sit
               r.read()==(directory/name).read_bytes(), name)
 titles = {path: meta[0] for path, meta in PAGES.items()}
 titles.update(zip(WRISTBANDS, [ES['title'], EN['title']]))
+titles.update(zip(CONCERTS, ['Luces con móviles para conciertos y festivales | CrowdPixel', 'Phone light shows for concerts and festivals | CrowdPixel']))
 for path in SITEMAP_PATHS:
     with urlopen(base+path, timeout=15) as r:
         html = r.read().decode()
