@@ -43,14 +43,20 @@ def video(path):
     }
 
 
+WRISTBANDS = ('alternativa-pulseras-led/', 'en/led-wristband-alternative/')
+SITEMAP_PATHS = (*PAGES, *WRISTBANDS)
+
+
 def sitemap():
     ns = 'http://www.google.com/schemas/sitemap/0.9'
     v = 'http://www.google.com/schemas/sitemap-video/1.1'
     ET.register_namespace('video', v)
     root = ET.Element('urlset', xmlns=ns)
-    for path in PAGES:
+    for path in SITEMAP_PATHS:
         entry = ET.SubElement(root, 'url')
         ET.SubElement(entry, 'loc').text = BASE + path
+        if path in WRISTBANDS:
+            continue
         clip = ET.SubElement(entry, '{%s}video' % v)
         data = video(path)
         for tag, key in [('thumbnail_loc','thumbnailUrl'), ('title','name'),
