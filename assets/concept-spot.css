@@ -9,3 +9,9 @@
 #concepto .spot-sound:focus-visible{outline:3px solid #2fdcc0;outline-offset:4px}
 #concepto .spot-sound[data-audible="true"] .sound-cross,#concepto .spot-sound[data-audible="false"] .sound-waves{display:none}
 @media(max-width:640px){#concepto .split{gap:28px}#concepto .spot-sound{right:12px;bottom:12px;padding:10px 12px;font-size:10px}}
+
+/* Lite link in the main CrowdPixel navigation. */
+.nav-links a.nav-lite{--lite-link-accent:#e8fffa;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid var(--lite-link-accent);border-radius:999px;color:var(--lite-link-accent);background:transparent;line-height:1.2;transition:background .2s ease,color .2s ease}
+.nav-links a.nav-lite::after{display:none}
+.nav-links a.nav-lite:hover,.nav-links a.nav-lite:focus-visible{background:var(--lite-link-accent);color:#06201c;opacity:1}
+.nav-links a.nav-lite:focus-visible{outline:2px solid var(--lite-link-accent);outline-offset:4px}
