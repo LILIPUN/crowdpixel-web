@@ -1,0 +1,27 @@
+# CrowdPixel Lite: formularios y correo
+
+La landing se integra en `/lite/`. La home conserva su contenido y añade el enlace Lite al menú.
+
+## Envío
+
+`POST /api/lite/leads` valida el formulario y guarda la solicitud y sus mensajes en SQLite. El trabajador envía por SMTP con TLS y reintenta los errores. Una respuesta 202 confirma la recepción de la solicitud, no la llegada a la bandeja del cliente. El identificador de solicitud evita duplicados al reintentar desde la web.
+
+El correo del cliente es HTML con alternativa de texto y personalización por nombre y plan. El aviso interno permite responder directamente al solicitante. `info@dalstonlabs.es` es un alias de `leila@dalstonlabs.es`: se configura un único aviso al buzón real para evitar duplicados.
+
+## Configuración privada en producción
+
+Configurar las variables de `server/.env.example` en el servicio de Easypanel. Nunca subir contraseñas al repositorio. Validar que Hostinger permite enviar desde el alias info autenticando con la cuenta de Leila.
+
+Montar un directorio persistente del servidor en `/var/lib/crowdpixel-lite`. El archivo privado `pricing.json` en ese directorio contiene las claves SALA, CLUB y STAGE y su texto de tarifa aprobado. Este archivo no se sirve por HTTP ni se incluye en GitHub. SQLite conserva las solicitudes y estados de correo hasta 30 días.
+
+Antes de publicar: configurar SMTP, comprobar TLS/autenticación y envío como alias, enviar una solicitud de prueba a la cuenta interna, comprobar correo al cliente y aviso, y verificar `/lite/`, home y vídeo tras desplegar.
+
+## Desarrollo
+
+- Generar HTML: `python3 tools/build-lite.py`
+- Verificar backend y plantillas: `python3 -m unittest discover -s tests -v`
+- Verificar JS: `node --check lite/app.js`
+- Generar vistas de correo locales: `LITE_PRICING_FILE=/ruta/privada/pricing.json python3 server/emails.py`
+- La imagen Docker ejecuta nginx y el servicio de correo. El endpoint de correo solo escucha en localhost dentro del contenedor.
+
+La DEMO registra una solicitud de acceso. La landing y sus emails no crean cuentas, eventos ni una consola Lite: esas funciones requieren el desarrollo del producto.

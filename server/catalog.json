@@ -1,0 +1,10 @@
+{
+  "plans": {
+    "DEMO": {"connections": "5", "effects": "3", "zones": "1", "price": "Gratis", "description": "Para presentar la experiencia en reuniones comerciales con el logo y los colores de tu cliente."},
+    "SALA": {"connections": "150", "effects": "6", "zones": "3", "price": null, "description": "Para bodas, eventos corporativos, entregas de premios y salas íntimas."},
+    "CLUB": {"connections": "350", "effects": "8", "zones": "3", "price": null, "description": "Para fiestas de marca, clubes, convenciones y conciertos de medio formato."},
+    "STAGE": {"connections": "1.000", "effects": "10", "zones": "3", "price": null, "description": "Para auditorios, grandes galas, pabellones y festivales indoor."},
+    "PRODUCIDO": {"connections": "+1.000", "effects": "A medida", "zones": "A medida", "price": "Propuesta personalizada", "description": "Producción a medida con el equipo de Dalston Labs."}
+  },
+  "addons": ["Módulo de patrocinio", "Marca blanca", "Show a medida", "Operador remoto"]
+}
