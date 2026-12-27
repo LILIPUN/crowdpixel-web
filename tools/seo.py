@@ -57,6 +57,8 @@ LITE_EVENTS = (
     'lite/en/light-shows-for-wedding-planners/',
     'lite/luces-galas-entregas-premios/',
     'lite/en/awards-ceremony-light-show/',
+    'lite/conciertos-salas-pequenas/',
+    'lite/en/small-venue-concerts/',
 )
 SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS)
 

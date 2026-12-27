@@ -43,6 +43,8 @@ titles.update(zip(LITE_EVENTS, [
     'Light shows for wedding planners | CrowdPixel Lite',
     'Luces con móviles para galas y entregas de premios | CrowdPixel Lite',
     'Phone light shows for galas and awards ceremonies | CrowdPixel Lite',
+    'Luces con móviles para conciertos en salas pequeñas | CrowdPixel Lite',
+    'Phone light shows for small music venues | CrowdPixel Lite',
 ]))
 for path in SITEMAP_PATHS:
     with urlopen(base+path, timeout=15) as r:
