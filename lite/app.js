@@ -175,6 +175,7 @@ async function sendLead(form, data) {
     const result = await response.json().catch(() => ({}));
     if (typeof result.error === 'string') result.error = result.error.replace('info@dalstonlabs.es', 'hola@dalstonlabs.es');
     if (!response.ok || result.accepted !== true) throw new Error((result.error ? (PAGE_LANGUAGE === 'en' ? (EN_MESSAGES[result.error] || 'We could not process your request. Please email hola@dalstonlabs.es.') : result.error) : '') || t("No se ha podido guardar tu solicitud. Escríbenos a hola@dalstonlabs.es."));
+    try { window.cpMetrics?.lead(data.kind, data.plan, result.reference); } catch {}
     return result;
   } catch (error) {
     if (error.name === 'AbortError' || error instanceof TypeError) throw new Error(t("No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a hola@dalstonlabs.es."));
