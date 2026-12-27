@@ -9,6 +9,7 @@ RUN mkdir -p /var/lib/crowdpixel-lite && chmod 700 /var/lib/crowdpixel-lite
 COPY index.html /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 COPY lite /usr/share/nginx/html/lite
+COPY en /usr/share/nginx/html/en
 
 # Configuración de nginx (gzip, cache de assets, soporte de vídeo por rangos)
 COPY nginx.conf /etc/nginx/conf.d/default.conf

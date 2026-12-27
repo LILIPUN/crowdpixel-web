@@ -18,7 +18,10 @@ Antes de publicar: configurar SMTP, comprobar TLS/autenticación y envío como a
 
 ## Desarrollo
 
-- Generar HTML: `python3 tools/build-lite.py`
+- Generar Lite ES/EN: `python3 tools/build-lite.py`
+- Generar la home inglesa: `python3 tools/build-home.py`
+- Español: `/` y `/lite/`. Inglés: `/en/` y `/lite/en/`. Las traducciones editoriales están en `tools/home-en.json` y `tools/lite-en.json`; el generador rechaza textos nuevos sin traducir.
+- Las solicitudes guardan el idioma elegido (`es` o `en`) para enviar el correo correspondiente.
 - Verificar backend y plantillas: `python3 -m unittest discover -s tests -v`
 - Verificar JS: `node --check lite/app.js`
 - Generar vistas de correo locales: `LITE_PRICING_FILE=/ruta/privada/pricing.json python3 server/emails.py`

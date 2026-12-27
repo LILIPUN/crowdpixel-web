@@ -54,7 +54,10 @@ def validate(data):
     if kind not in ['tariff','demo','contact','produced']:
         raise ValueError('Solicitud no válida.')
     limits = {'email':254,'companyType':160,'nombre':120,'empresa':160,'telefono':40,'mensaje':2000,'addon':160}
-    clean = {'kind':kind}
+    language = data.get('language', 'es')
+    if language not in ['es', 'en']:
+        raise ValueError('Idioma no válido.')
+    clean = {'kind':kind, 'language':language}
     for key, limit in limits.items():
         value = data.get(key, '')
         if not isinstance(value, str) or len(value) > limit or any(ord(c)<32 and c not in '\n\t' for c in value):

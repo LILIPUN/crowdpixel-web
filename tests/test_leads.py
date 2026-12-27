@@ -61,6 +61,29 @@ class LeadsTest(unittest.TestCase):
         self.assertNotIn('<script>',customer_email(lead)[2])
         self.assertNotIn('<img src=x',internal_email(lead)[2])
 
+    def test_english_preference_is_saved_and_validated(self):
+        lead=app.validate(dict(self.raw,language='en'))
+        self.assertEqual(lead['language'],'en')
+        key=str(uuid.uuid4());app.enqueue(lead,key)
+        with app.connection() as db:
+            saved=json.loads(db.execute('SELECT payload FROM leads WHERE id=?',(key,)).fetchone()[0])
+        self.assertEqual(saved['language'],'en')
+        with self.assertRaises(ValueError):app.validate(dict(self.raw,language='unsupported'))
+
+    def test_english_plan_contact_and_demo_emails(self):
+        for kind,plan in [('tariff','SALA'),('tariff','CLUB'),('tariff','STAGE'),('contact','SALA'),('demo','DEMO'),('produced','PRODUCIDO')]:
+            with self.subTest(kind=kind,plan=plan):
+                subject,text,html=customer_email(dict(self.raw,language='en',kind=kind,plan=plan))
+                self.assertIn('Hello Ana,',text)
+                self.assertIn('<html lang="en">',html)
+                self.assertIn('https://crowdpixel.es/lite/en/',html)
+                self.assertNotIn('Hola',text)
+                self.assertNotIn('Recibes este mensaje',html)
+                self.assertIn('info@dalstonlabs.es',html)
+        with patch.dict(os.environ,{'LITE_PRICING_FILE':str(Path(self.tmp.name)/'english-price.json')}):
+            Path(os.environ['LITE_PRICING_FILE']).write_text(json.dumps({'SALA':'Importe de prueba (+ IVA) por evento'}))
+            self.assertIn('(+ VAT) per event',customer_email(dict(self.raw,language='en'))[1])
+
     def test_missing_credentials_never_accepts_delivery(self):
         with patch.dict(os.environ,{'SMTP_PASSWORD':''}):self.assertFalse(app.ready())
 

@@ -1,5 +1,25 @@
 'use strict';
 
+const PAGE_LANGUAGE = document.documentElement.lang === 'en' ? 'en' : 'es';
+const EN_MESSAGES = {
+  "Enviando solicitud…": "Sending your request…",
+  "Solicitud recibida. Recibirás la información en tu correo. Si no aparece, revisa la carpeta de spam.": "Request received. You will receive the information by email. If you cannot see it, check your spam folder.",
+  "Abrir menú": "Open menu",
+  "Cerrar menú": "Close menu",
+  "No se ha podido guardar tu solicitud. Escríbenos a info@dalstonlabs.es.": "We could not save your request. Please email info@dalstonlabs.es.",
+  "No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a info@dalstonlabs.es.": "We could not confirm your request. Please try again or email info@dalstonlabs.es.",
+  "Enviando mensaje…": "Sending your message…",
+  "Mensaje recibido. Recibirás una confirmación por correo y te responderemos personalmente.": "Message received. You will receive an email confirmation and a personal reply.",
+  "Ya hemos recibido tu solicitud. Para cualquier detalle, escribe a info@dalstonlabs.es.": "We have already received your request. For anything else, please email info@dalstonlabs.es.",
+  "Revisa el email y los campos obligatorios del formulario.": "Please check your email address and the required fields.",
+  "El envío no está disponible en este momento. Escríbenos a info@dalstonlabs.es.": "Email requests are temporarily unavailable. Please email info@dalstonlabs.es.",
+  "Completa este campo.": "Please complete this field.",
+  "Introduce un email válido.": "Please enter a valid email address.",
+  "Debes aceptar la información de privacidad para continuar.": "Please acknowledge the privacy information to continue."
+};
+function t(text) { return PAGE_LANGUAGE === 'en' ? (EN_MESSAGES[text] || text) : text; }
+
+
 /* Oferta objetivo del PDF. No son límites operativos de un motor desplegado. */
 const TARIFF_INTERESTS = Object.freeze(['DEMO', 'SALA', 'CLUB', 'STAGE', 'PRODUCIDO']);
 function normalizeTariffInterest(value) { return TARIFF_INTERESTS.includes(value) ? value : 'SALA'; }
@@ -72,10 +92,10 @@ tariffForm.addEventListener('submit', async event => {
   data.kind = plan === 'DEMO' ? 'demo' : plan === 'PRODUCIDO' ? 'produced' : 'tariff';
   data.privacyAccepted = tariffForm.elements.privacyAccepted.checked;
   submitTariff.disabled = true;
-  tariffStatus.textContent = 'Enviando solicitud…';
+  tariffStatus.textContent = t("Enviando solicitud…");
   try {
     await sendLead(tariffForm, data);
-    tariffStatus.textContent = 'Solicitud recibida. Recibirás la información en tu correo. Si no aparece, revisa la carpeta de spam.';
+    tariffStatus.textContent = t("Solicitud recibida. Recibirás la información en tu correo. Si no aparece, revisa la carpeta de spam.");
   } catch (error) {
     tariffStatus.textContent = error.message;
     submitTariff.disabled = false;
@@ -87,13 +107,13 @@ const menuToggle = document.querySelector('.menu-toggle');
 function closeMenu(returnFocus = false) {
   menu.classList.remove('is-open');
   menuToggle.setAttribute('aria-expanded', 'false');
-  menuToggle.setAttribute('aria-label', 'Abrir menú');
+  menuToggle.setAttribute('aria-label', t("Abrir menú"));
   if (returnFocus) menuToggle.focus();
 }
 menuToggle.addEventListener('click', () => {
   const open = menuToggle.getAttribute('aria-expanded') !== 'true';
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  menuToggle.setAttribute('aria-label', open ? t("Cerrar menú") : t("Abrir menú"));
   menu.classList.toggle('is-open', open);
 });
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
@@ -144,6 +164,7 @@ if (tableDemo) {
 async function sendLead(form, data) {
   if (!form.dataset.requestId) form.dataset.requestId = crypto.randomUUID();
   data.requestId = form.dataset.requestId;
+  data.language = PAGE_LANGUAGE;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
@@ -152,10 +173,10 @@ async function sendLead(form, data) {
       credentials: 'same-origin', body: JSON.stringify(data), signal: controller.signal
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.accepted !== true) throw new Error(result.error || 'No se ha podido guardar tu solicitud. Escríbenos a info@dalstonlabs.es.');
+    if (!response.ok || result.accepted !== true) throw new Error((result.error ? (PAGE_LANGUAGE === 'en' ? (EN_MESSAGES[result.error] || 'We could not process your request. Please email info@dalstonlabs.es.') : result.error) : '') || t("No se ha podido guardar tu solicitud. Escríbenos a info@dalstonlabs.es."));
     return result;
   } catch (error) {
-    if (error.name === 'AbortError' || error instanceof TypeError) throw new Error('No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a info@dalstonlabs.es.');
+    if (error.name === 'AbortError' || error instanceof TypeError) throw new Error(t("No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a info@dalstonlabs.es."));
     throw error;
   } finally { clearTimeout(timeout); }
 }
@@ -170,14 +191,27 @@ if (contactForm) {
     data.kind = 'contact';
     data.privacyAccepted = contactForm.elements.privacyAccepted.checked;
     button.disabled = true;
-    status.textContent = 'Enviando mensaje…';
+    status.textContent = t("Enviando mensaje…");
     try {
       await sendLead(contactForm, data);
-      status.textContent = 'Mensaje recibido. Recibirás una confirmación por correo y te responderemos personalmente.';
+      status.textContent = t("Mensaje recibido. Recibirás una confirmación por correo y te responderemos personalmente.");
     } catch (error) { status.textContent = error.message; button.disabled = false; }
   });
 }
 [tariffForm, contactForm].filter(Boolean).forEach(form => form.addEventListener('input', () => {
   delete form.dataset.requestId;
   form.querySelector('button[type="submit"]').disabled = false;
+}));
+
+/* Browser validation feedback follows the selected site language. */
+document.querySelectorAll('form input, form textarea, form select').forEach(field => {
+  field.addEventListener('invalid', () => {
+    if (field.type === 'checkbox' && field.validity.valueMissing) field.setCustomValidity(t('Debes aceptar la información de privacidad para continuar.'));
+    else if (field.validity.typeMismatch) field.setCustomValidity(t('Introduce un email válido.'));
+    else if (field.validity.valueMissing) field.setCustomValidity(t('Completa este campo.'));
+  });
+  field.addEventListener('input', () => field.setCustomValidity(''));
+});
+document.querySelectorAll('.language-link').forEach(link => link.addEventListener('click', () => {
+  if (location.hash) link.hash = location.hash;
 }));

@@ -1647,3 +1647,23 @@ dialog p:not(.eyebrow) {
 .closing .container { position: relative; z-index: 1; }
 .lead-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
 button:disabled{opacity:.65;cursor:wait}
+
+/* Compact language choice, visible on desktop and mobile. */
+.language-switch { display:flex; flex:0 0 auto; align-items:center; gap:2px; padding:3px; border:1px solid rgba(103,232,249,.25); border-radius:999px; }
+.language-switch .language-link { display:block; padding:7px 9px; font-size:11px; line-height:1; font-weight:700; letter-spacing:.03em; color:#b8c2db; text-decoration:none; border-radius:999px; }
+.language-switch .language-link[aria-current="page"] { background:#67e8f9; color:#05060f; }
+.language-switch .language-link:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+@media (max-width:640px) {
+  .header-inner { gap:10px; }
+  .language-switch { margin-left:auto; }
+  .language-switch .language-link { padding:7px; }
+}
+
+@media (max-width:360px) {
+  .site-header .brand-mark { height:64px; margin:-12px 0; }
+  .site-header.scrolled .brand-mark { height:60px; margin:-10px 0; }
+  .site-header .brand { gap:5px; }
+  .site-header .lite-badge { font-size:.6rem; padding:4px 6px; }
+  .header-inner { gap:6px; }
+  .language-switch .language-link { padding:6px; }
+}
