@@ -13,6 +13,7 @@ from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from emails import CATALOG, customer_email, internal_email
+import mail_transport
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 DB_PATH = os.environ.get('LEADS_DB', '/var/lib/crowdpixel-lite/leads.sqlite3')
@@ -44,7 +45,7 @@ def recipients():
 
 
 def ready():
-    return bool(all(os.environ.get(k) for k in ['SMTP_HOST','SMTP_USER','SMTP_PASSWORD','MAIL_FROM']) and recipients() and os.path.isfile(os.environ.get('LITE_PRICING_FILE','/var/lib/crowdpixel-lite/pricing.json')))
+    return bool(mail_transport.configured() and recipients() and os.path.isfile(os.environ.get('LITE_PRICING_FILE','/var/lib/crowdpixel-lite/pricing.json')))
 
 
 def validate(data):
@@ -111,17 +112,7 @@ def send_email(job, lead):
     msg['Message-ID'] = f"<lite-{job['lead_id']}-{job['id']}@dalstonlabs.es>"
     msg.set_content(text)
     msg.add_alternative(html, subtype='html')
-    port = int(os.environ.get('SMTP_PORT','465'))
-    context = ssl.create_default_context()
-    smtp = smtplib.SMTP_SSL(os.environ['SMTP_HOST'],port,timeout=30,context=context) if port == 465 else smtplib.SMTP(os.environ['SMTP_HOST'],port,timeout=30)
-    with smtp:
-        if port != 465:
-            smtp.ehlo()
-            smtp.starttls(context=context)
-            smtp.ehlo()
-        smtp.login(os.environ['SMTP_USER'],os.environ['SMTP_PASSWORD'])
-        if smtp.send_message(msg):
-            raise RuntimeError('SMTP rejected recipient')
+    return mail_transport.deliver(msg)
 
 
 

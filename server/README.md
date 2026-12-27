@@ -10,7 +10,7 @@ El correo del cliente es HTML con alternativa de texto y personalización por no
 
 ## Configuración privada en producción
 
-Configurar las variables de `server/.env.example` en el servicio de Easypanel. Nunca subir contraseñas al repositorio. Remitente aprobado: leila@dalstonlabs.es con nombre CrowdPixel; las respuestas van a info@dalstonlabs.es. Hostinger no permite usar este alias como remitente SMTP con la autenticación del buzón de Leila.
+Configurar las variables de `server/.env.example` en el servicio de Easypanel. Nunca subir contraseñas al repositorio. Remitente público: info@dalstonlabs.es con nombre CrowdPixel; las respuestas van al mismo alias, que entrega en el buzón de Leila. El envío automático usa Resend con el dominio autenticado y una clave limitada a enviar desde ese dominio. Hostinger mantiene la recepción. `RESEND_DOMAIN_VERIFIED=1` se activa únicamente después de verificar los registros DNS; antes, el formulario no acepta solicitudes para envío. La contraseña del buzón de Leila no es necesaria en el servicio web con este transporte.
 
 Montar un directorio persistente del servidor en `/var/lib/crowdpixel-lite`. El archivo privado `pricing.json` en ese directorio contiene las claves SALA, CLUB y STAGE y su texto de tarifa aprobado. Este archivo no se sirve por HTTP ni se incluye en GitHub. SQLite conserva las solicitudes y estados de correo hasta 30 días.
 
