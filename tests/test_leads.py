@@ -26,7 +26,7 @@ class LeadsTest(unittest.TestCase):
         self.db.stop();self.env.stop();self.tmp.cleanup()
 
     def test_validate_rejects_bad_email_consent_and_plan(self):
-        for field,value in [('email','bad\r\nBcc: other@example.com'),('privacyAccepted',False),('plan','UNKNOWN')]:
+        for field,value in [('email','bad\r\nBcc: other@example.com'),('email','one@example.com,two@example.com'),('privacyAccepted',False),('plan','UNKNOWN')]:
             with self.subTest(field=field),self.assertRaises(ValueError):
                 app.validate(dict(self.raw,**{field:value}))
 

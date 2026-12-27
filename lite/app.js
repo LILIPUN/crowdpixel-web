@@ -151,7 +151,7 @@ async function sendLead(form, data) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin', body: JSON.stringify(data), signal: controller.signal
     });
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
     if (!response.ok || result.accepted !== true) throw new Error(result.error || 'No se ha podido guardar tu solicitud. Escríbenos a info@dalstonlabs.es.');
     return result;
   } catch (error) {

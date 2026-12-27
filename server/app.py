@@ -61,7 +61,7 @@ def validate(data):
             raise ValueError('Revisa los campos del formulario.')
         clean[key] = value.strip()
     clean['email'] = clean['email'].lower()
-    if not re.fullmatch(r'[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+', clean['email']):
+    if not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}", clean['email']):
         raise ValueError('Introduce un email válido.')
     clean['plan'] = 'DEMO' if kind == 'demo' else 'PRODUCIDO' if kind == 'produced' else data.get('plan','SALA')
     if clean['plan'] not in CATALOG['plans']:
