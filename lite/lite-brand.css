@@ -1,0 +1,43 @@
+/* Approved CrowdPixel Lite wordmark, matching the payment confirmation. */
+.cp-lite-wordmark { display:inline-flex;align-items:baseline;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-1.2px;color:#211335; }
+.cp-lite-wordmark b { color:#7944ff;font:inherit;letter-spacing:1px;margin-left:10px; }
+.site-header .brand,.site-footer .brand { background:#f2eff8;padding:10px 12px;border-radius:10px;gap:0; }
+.site-header .cp-lite-wordmark,.site-footer .cp-lite-wordmark { font-size:26px; }
+@media(max-width:640px) { .site-header .cp-lite-wordmark {font-size:21px;letter-spacing:-1px}.site-header .cp-lite-wordmark b{margin-left:7px}.site-header .brand{padding:9px 10px} }
+@media(max-width:360px) { .site-header .cp-lite-wordmark{font-size:18px}.site-header .brand{padding:8px} }
+
+#cp-payment { width:min(940px,calc(100% - 32px));max-width:940px;max-height:calc(100dvh - 40px);padding:0;border:1px solid #ffffff80;border-radius:24px;background:#fff;color:#211335;box-shadow:0 40px 140px #09031780;overflow:auto;font-family:Montserrat,Arial,sans-serif; }
+#cp-payment::backdrop {background:#0b0615b8;backdrop-filter:blur(8px)}
+#cp-payment *{box-sizing:border-box}
+#cp-payment [hidden]{display:none!important}
+#cp-payment .cp-pay-top {display:flex;align-items:center;justify-content:space-between;padding:25px 32px;border-bottom:1px solid #eee9f5;background:#fff}
+#cp-payment .cp-pay-close {position:static;display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;padding:0;border:1px solid #e8e1f1;background:#f8f6fc;border-radius:50%;font:26px/1 Arial;color:#625b70;cursor:pointer}
+#cp-payment .cp-pay-grid {display:grid;grid-template-columns:1.05fr 1fr}
+#cp-payment .cp-pay-story {position:relative;overflow:hidden;padding:32px;background:radial-gradient(ellipse at 100% 100%,#7944ff48,transparent 65%),#211335;color:white}
+#cp-payment .cp-pay-tag {display:inline-block;padding:6px 10px;border:1px solid #d4ff3950;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1.6px;color:#d4ff39;background:#d4ff390a}
+#cp-payment .cp-pay-symbol {display:grid;place-items:center;width:52px;height:52px;margin:30px 0 24px;border-radius:50%;background:#d4ff39;color:#211335;font:700 29px/1 Arial;box-shadow:0 0 40px #d4ff3910}
+#cp-payment .cp-pay-kicker {margin:0 0 12px;font-size:10px;line-height:1.4;font-weight:700;letter-spacing:1.6px;color:#a38dbd}
+#cp-payment h2 {margin:0;color:white;font-size:clamp(28px,3vw,36px);line-height:1.12;letter-spacing:-1.4px;font-weight:800}
+#cp-payment .cp-pay-detail {margin:20px 0 0;font-size:14px;line-height:1.8;color:#d2c8e0}
+#cp-payment .cp-pay-scene {position:relative;height:90px;display:flex;align-items:center;gap:11px;margin-top:22px;border-top:1px solid #ffffff12;padding-top:20px}
+#cp-payment .cp-pay-scene i {display:block;width:24px;height:43px;border:1px solid #ffffff50;border-radius:5px;background:linear-gradient(145deg,#7944ff,#b69aff);box-shadow:0 0 25px #7944ff30;transform:rotate(-10deg)}
+#cp-payment .cp-pay-scene i:nth-child(2){height:52px;background:linear-gradient(145deg,#d4ff39,#9dcc11);transform:rotate(0)}
+#cp-payment .cp-pay-scene i:nth-child(3){transform:rotate(10deg)}
+#cp-payment .cp-pay-scene span{max-width:125px;margin-left:15px;font-size:9px;font-weight:600;letter-spacing:2px;line-height:1.8;color:#b8a6ce}
+#cp-payment .cp-pay-summary {padding:34px 32px;display:flex;flex-direction:column;justify-content:center;min-height:440px;background:#fcfbfe}
+#cp-payment h3 {margin:0 0 25px;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:-.3px;color:#625b70}
+#cp-payment h3 span{display:block;color:#211335;font-size:32px;font-weight:800;letter-spacing:-1px}
+#cp-payment dl {margin:0 0 22px}
+#cp-payment dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;font-size:12px;color:#625b70}
+#cp-payment dt,#cp-payment dd{margin:0}#cp-payment dd{font-weight:600;color:#211335;white-space:nowrap}
+#cp-payment .cp-pay-total {border-top:1px solid #e8e1f1;margin-top:12px;padding-top:18px;font-size:13px;font-weight:700;color:#211335}
+#cp-payment .cp-pay-total dd{font-size:23px;font-weight:800;letter-spacing:-.8px}
+#cp-payment .cp-pay-notice{margin:0 0 22px;padding:12px 14px;border:1px solid #e9e1f5;border-radius:8px;font-size:11px;line-height:1.7;color:#625b70;background:#f5f1fb}
+#cp-payment .cp-pay-back,#cp-payment .cp-pay-retry{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;border:0;border-radius:8px;padding:16px 18px;font:700 12px/1.5 Montserrat,Arial,sans-serif;color:#211335;background:#d4ff39;cursor:pointer}
+#cp-payment .cp-pay-retry{margin-bottom:12px;background:#eee7fc;color:#6330d2}
+#cp-payment .cp-pay-back:hover{background:#c9f525}
+#cp-payment .cp-pay-help{margin:16px 0 0;font-size:10px;line-height:1.7;color:#7a7187}
+#cp-payment .cp-pay-help a{color:#6330d2;font-weight:600;text-decoration:none}
+#cp-payment .cp-pay-footer{display:flex;justify-content:space-between;gap:14px;padding:16px 32px;border-top:1px solid #eee9f5;background:#fff;color:#8b8196;font-size:9px;line-height:1.6}
+#cp-payment button:focus-visible,#cp-payment a:focus-visible{outline:3px solid #7944ff;outline-offset:3px}
+@media(max-width:640px){#cp-payment{width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:18px}#cp-payment .cp-pay-top{padding:18px 22px}#cp-payment .cp-lite-wordmark{font-size:25px}#cp-payment .cp-pay-grid{grid-template-columns:1fr}#cp-payment .cp-pay-story{padding:24px}#cp-payment .cp-pay-symbol{width:40px;height:40px;margin:22px 0 18px;font-size:24px}#cp-payment .cp-pay-scene{display:none}#cp-payment .cp-pay-detail{margin:14px 0 0;font-size:12px}#cp-payment h2{font-size:30px}#cp-payment .cp-pay-summary{min-height:0;padding:24px}#cp-payment h3{margin-bottom:16px}#cp-payment h3 span{display:inline;margin-left:8px;font-size:24px}#cp-payment .cp-pay-footer{padding:16px 24px;flex-wrap:wrap;font-size:8px}}
