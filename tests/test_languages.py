@@ -31,7 +31,9 @@ class LanguageTest(unittest.TestCase):
         self.assertEqual(en.canonical,'https://crowdpixel.es/lite/en/')
         self.assertEqual(en.alternates,{'es':'https://crowdpixel.es/lite/','en':'https://crowdpixel.es/lite/en/','x-default':'https://crowdpixel.es/lite/'})
         for asset in en.assets:
-            self.assertTrue((ROOT/'lite/en'/unquote(urlsplit(asset).path)).exists(),asset)
+            path=unquote(urlsplit(asset).path)
+            target=ROOT/path.lstrip('/') if path.startswith('/') else ROOT/'lite/en'/path
+            self.assertTrue(target.exists(),asset)
         self.assertIn('/lite/en/privacy.html',en.links)
         for href in en.links:
             if href.startswith('#'):self.assertIn(href[1:],en.ids)
@@ -42,10 +44,13 @@ class LanguageTest(unittest.TestCase):
         self.assertEqual(page.alternates,{'es':'https://crowdpixel.es/','en':'https://crowdpixel.es/en/','x-default':'https://crowdpixel.es/'})
         self.assertEqual(page.selected,['en'])
         self.assertIn('/lite/en/',page.links)
-        self.assertIn('tel:+34679474968',page.links)
+        self.assertIn('mailto:hola@dalstonlabs.es',page.links)
+        self.assertFalse(any(link.startswith('tel:') for link in page.links))
         for asset in page.assets:
             if not asset or urlsplit(asset).scheme:continue
-            self.assertTrue((ROOT/'en'/unquote(urlsplit(asset).path)).exists(),asset)
+            path=unquote(urlsplit(asset).path)
+            target=ROOT/path.lstrip('/') if path.startswith('/') else ROOT/'en'/path
+            self.assertTrue(target.exists(),asset)
 
     def test_translation_rejects_missing_copy(self):
         parser=EnglishHTML();parser.feed('<p>Texto nuevo sin traducir</p>')

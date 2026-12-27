@@ -1164,7 +1164,7 @@ dialog p:not(.eyebrow) {
   background:
     linear-gradient(180deg, rgba(5, 6, 15, 0.55) 0%, rgba(5, 6, 15, 0) 22%, rgba(5, 6, 15, 0) 62%, #05060F 100%),
     linear-gradient(90deg, rgba(5, 6, 15, 0.92) 0%, rgba(5, 6, 15, 0.72) 48%, rgba(5, 6, 15, 0.32) 100%),
-    url("assets/hero-crowd-phones.jpg") 72% 45% / cover no-repeat,
+    var(--crowd-hero, url("assets/hero-crowd-phones.jpg")) 72% 45% / cover no-repeat,
     #05060F;
 }
 .hero-backdrop::after {
@@ -1190,7 +1190,7 @@ dialog p:not(.eyebrow) {
     background:
       linear-gradient(180deg, rgba(5, 6, 15, 0.70) 0%, rgba(5, 6, 15, 0.52) 42%, rgba(5, 6, 15, 0.30) 72%, #05060F 100%),
       linear-gradient(90deg, rgba(5, 6, 15, 0.55) 0%, rgba(5, 6, 15, 0.35) 60%, rgba(5, 6, 15, 0.18) 100%),
-      url("assets/hero-crowd-phones.jpg") 68% 30% / cover no-repeat,
+      var(--crowd-hero, url("assets/hero-crowd-phones.jpg")) 68% 30% / cover no-repeat,
       #05060F;
   }
 }
@@ -1666,4 +1666,10 @@ button:disabled{opacity:.65;cursor:wait}
   .site-header .lite-badge { font-size:.6rem; padding:4px 6px; }
   .header-inner { gap:6px; }
   .language-switch .language-link { padding:6px; }
+}
+
+@supports (background-image: image-set(url("a.webp") type("image/webp") 1x)) {
+  .hero-backdrop {
+    --crowd-hero: image-set(url("/assets/seo/lite.webp") type("image/webp") 1x, url("assets/hero-crowd-phones.jpg") 1x);
+  }
 }

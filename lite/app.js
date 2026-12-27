@@ -6,13 +6,13 @@ const EN_MESSAGES = {
   "Solicitud recibida. Recibirás la información en tu correo. Si no aparece, revisa la carpeta de spam.": "Request received. You will receive the information by email. If you cannot see it, check your spam folder.",
   "Abrir menú": "Open menu",
   "Cerrar menú": "Close menu",
-  "No se ha podido guardar tu solicitud. Escríbenos a info@dalstonlabs.es.": "We could not save your request. Please email info@dalstonlabs.es.",
-  "No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a info@dalstonlabs.es.": "We could not confirm your request. Please try again or email info@dalstonlabs.es.",
+  "No se ha podido guardar tu solicitud. Escríbenos a hola@dalstonlabs.es.": "We could not save your request. Please email hola@dalstonlabs.es.",
+  "No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a hola@dalstonlabs.es.": "We could not confirm your request. Please try again or email hola@dalstonlabs.es.",
   "Enviando mensaje…": "Sending your message…",
   "Mensaje recibido. Recibirás una confirmación por correo y te responderemos personalmente.": "Message received. You will receive an email confirmation and a personal reply.",
-  "Ya hemos recibido tu solicitud. Para cualquier detalle, escribe a info@dalstonlabs.es.": "We have already received your request. For anything else, please email info@dalstonlabs.es.",
+  "Ya hemos recibido tu solicitud. Para cualquier detalle, escribe a hola@dalstonlabs.es.": "We have already received your request. For anything else, please email hola@dalstonlabs.es.",
   "Revisa el email y los campos obligatorios del formulario.": "Please check your email address and the required fields.",
-  "El envío no está disponible en este momento. Escríbenos a info@dalstonlabs.es.": "Email requests are temporarily unavailable. Please email info@dalstonlabs.es.",
+  "El envío no está disponible en este momento. Escríbenos a hola@dalstonlabs.es.": "Email requests are temporarily unavailable. Please email hola@dalstonlabs.es.",
   "Completa este campo.": "Please complete this field.",
   "Introduce un email válido.": "Please enter a valid email address.",
   "Debes aceptar la información de privacidad para continuar.": "Please acknowledge the privacy information to continue."
@@ -173,10 +173,11 @@ async function sendLead(form, data) {
       credentials: 'same-origin', body: JSON.stringify(data), signal: controller.signal
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.accepted !== true) throw new Error((result.error ? (PAGE_LANGUAGE === 'en' ? (EN_MESSAGES[result.error] || 'We could not process your request. Please email info@dalstonlabs.es.') : result.error) : '') || t("No se ha podido guardar tu solicitud. Escríbenos a info@dalstonlabs.es."));
+    if (typeof result.error === 'string') result.error = result.error.replace('info@dalstonlabs.es', 'hola@dalstonlabs.es');
+    if (!response.ok || result.accepted !== true) throw new Error((result.error ? (PAGE_LANGUAGE === 'en' ? (EN_MESSAGES[result.error] || 'We could not process your request. Please email hola@dalstonlabs.es.') : result.error) : '') || t("No se ha podido guardar tu solicitud. Escríbenos a hola@dalstonlabs.es."));
     return result;
   } catch (error) {
-    if (error.name === 'AbortError' || error instanceof TypeError) throw new Error(t("No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a info@dalstonlabs.es."));
+    if (error.name === 'AbortError' || error instanceof TypeError) throw new Error(t("No hemos podido confirmar la solicitud. Puedes volver a intentarlo o escribir a hola@dalstonlabs.es."));
     throw error;
   } finally { clearTimeout(timeout); }
 }

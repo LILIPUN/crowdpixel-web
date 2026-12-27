@@ -1,0 +1,52 @@
+# CrowdPixel y CrowdPixel Lite · Powered by Dalston Labs
+
+CrowdPixel permite a productores y agencias convertir las pantallas de los móviles del público en píxeles de una coreografía de luz sincronizada. En conciertos, estadios y festivales, la producción puede coordinar distintas zonas del recinto y adaptar los colores al evento o al patrocinador.
+
+## Cómo participa el público en CrowdPixel
+1. El asistente escanea un código QR de una pantalla, entrada o soporte de patrocinio.
+2. Selecciona su ubicación en el plano del recinto.
+3. Su pantalla se ilumina como parte de una imagen colectiva.
+
+Fuente: https://crowdpixel.es/#como
+
+## CrowdPixel Lite
+CrowdPixel Lite es la modalidad de autoservicio para organizadores de eventos B2B, convenciones, salas, fiestas, bodas, entregas de premios, conciertos íntimos y activaciones de marca. El público utiliza la app de CrowdPixel Lite. El organizador utiliza una consola web desde un ordenador o una tablet.
+
+1. Proyecta el QR o colócalo en la entrada o en las mesas para que los asistentes accedan a la app.
+2. Selecciona los efectos, configura hasta tres zonas y ensaya la secuencia antes de abrir puertas.
+3. Lanza el efecto desde la consola durante el brindis, la entrada del ponente, la entrega de un premio o el momento musical elegido.
+
+Fuente: https://crowdpixel.es/lite/#como-funciona
+
+## ¿Qué plan corresponde a mi evento?
+La referencia son las conexiones simultáneas.
+- DEMO: hasta 5 móviles para una prueba de mesa.
+- SALA: hasta 150 conexiones.
+- CLUB: hasta 350 conexiones.
+- STAGE: hasta 1.000 conexiones.
+- PRODUCIDO: más de 1.000 conexiones o producción a medida con Dalston Labs.
+
+Fuente: https://crowdpixel.es/lite/#planes
+
+## Preguntas frecuentes
+### ¿Qué ventajas ofrece frente a las pulseras LED de un solo uso?
+Usar los móviles de los asistentes permite un despliegue rápido. No hay hardware de público que repartir ni recoger. Se evitan la logística y los residuos de las pulseras de un solo uso.
+
+### ¿Se utiliza el flash?
+Lite utiliza el brillo y el color de la pantalla del móvil. No necesita permisos de cámara para los efectos de luz.
+
+### ¿Incluye grabación de vídeo en directo?
+No. CrowdPixel Lite tampoco incluye sincronización audio-reactiva ni editor de recintos. Para producciones con requisitos especiales, consulta a Dalston Labs.
+
+### ¿Quién maneja los efectos?
+El equipo del evento puede ensayar y lanzar los efectos desde la consola web. También se puede solicitar un operador remoto.
+
+### ¿Es apto para todas las personas fotosensibles?
+El límite de frecuencia de 3 Hz de los efectos de Lite no garantiza que la experiencia sea apta para todas las personas fotosensibles.
+
+Fuente: https://crowdpixel.es/lite/#preguntas
+
+## Contacto y páginas oficiales
+- Contacto: hola@dalstonlabs.es
+- Español: https://crowdpixel.es/ y https://crowdpixel.es/lite/
+- Inglés: https://crowdpixel.es/en/ y https://crowdpixel.es/lite/en/

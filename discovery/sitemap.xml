@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.google.com/schemas/sitemap/0.9">
+  <url>
+    <loc>https://crowdpixel.es/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/assets/seo/hero.webp</video:thumbnail_loc>
+      <video:title>Coreografía de luz con CrowdPixel</video:title>
+      <video:description>Los móviles del público se iluminan al ritmo del espectáculo.</video:description>
+      <video:content_loc>https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4</video:content_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://crowdpixel.es/en/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/assets/seo/hero.webp</video:thumbnail_loc>
+      <video:title>A CrowdPixel audience light show</video:title>
+      <video:description>Audience phones light up together during a live show.</video:description>
+      <video:content_loc>https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4</video:content_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://crowdpixel.es/lite/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg</video:thumbnail_loc>
+      <video:title>CrowdPixel Lite en una sala de eventos</video:title>
+      <video:description>Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.</video:description>
+      <video:content_loc>https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4</video:content_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://crowdpixel.es/lite/en/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg</video:thumbnail_loc>
+      <video:title>CrowdPixel Lite at a live event</video:title>
+      <video:description>Guests’ phone screens light up in sync to create a shared light show across the venue.</video:description>
+      <video:content_loc>https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4</video:content_loc>
+    </video:video>
+  </url>
+</urlset>
