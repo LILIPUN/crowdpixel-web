@@ -49,3 +49,11 @@
 #cp-payment .cp-official-logo{width:180px;height:34px}
 @media(max-width:640px){.site-header .cp-official-logo{width:142px;height:27px}.site-header .cp-official-logo img{width:155px!important;left:-6px}#cp-payment .cp-official-logo{width:160px;height:30px}#cp-payment .cp-official-logo img{width:174px!important;left:-7px}}
 @media(max-width:360px){.site-header .cp-official-logo{width:120px;height:23px}.site-header .cp-official-logo img{width:131px!important;left:-5px}#cp-payment .cp-lite-wordmark{font-size:21px}#cp-payment .cp-official-logo{width:145px;height:28px}#cp-payment .cp-official-logo img{width:158px!important;left:-6px}}
+
+/* Approved source supplied by Leila: preserve symbol, colours and signature. */
+.site-header .brand,.site-footer .brand{background:#fff}
+.cp-official-logo{width:180px;height:50px}
+.cp-official-logo img{width:218px!important;left:-19px;filter:none}
+#cp-payment .cp-official-logo{width:180px;height:50px}
+@media(max-width:640px){.site-header .cp-official-logo{width:142px;height:40px}.site-header .cp-official-logo img{width:172px!important;left:-15px}#cp-payment .cp-official-logo{width:160px;height:45px}#cp-payment .cp-official-logo img{width:194px!important;left:-17px}}
+@media(max-width:360px){.site-header .cp-official-logo{width:120px;height:34px}.site-header .cp-official-logo img{width:146px!important;left:-13px}#cp-payment .cp-official-logo{width:145px;height:41px}#cp-payment .cp-official-logo img{width:176px!important;left:-15px}}
