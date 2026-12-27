@@ -3,6 +3,7 @@
   const video=player?.querySelector('video');
   const button=player?.querySelector('[data-sound-toggle]');
   if(!video||!button)return;
+  video.defaultMuted=false;
   const en=document.documentElement.lang==='en';
   let visible=false,manualOff=false,attempt=0;
   function sync(){
