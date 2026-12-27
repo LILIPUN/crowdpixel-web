@@ -6,6 +6,7 @@ from lite_languages import EnglishHTML,COPY,ROOT
 class HomeEnglish(EnglishHTML):
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=="video" and a.get("src")=="assets/CROWDPIXEL_SPOT_ES.mp4":a["src"]="assets/CROWDPIXEL_SPOT_EN.mp4"
         if a.get('rel')=='canonical':a['href']='https://crowdpixel.es/en/'
         if tag=='meta' and a.get('property')=='og:url':a['content']='https://crowdpixel.es/en/'
         for k,v in a.items():
