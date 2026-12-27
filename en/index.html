@@ -94,9 +94,9 @@ a{text-decoration:none;color:inherit}
   display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   text-align:left;
   background:var(--overlay);
-  padding:0 8vw;
+  padding:clamp(130px,18vh,180px) 8vw 92px;
 }
-.hero-inner{max-width:760px;transform:translateY(-2vh)}
+.hero-inner{max-width:760px;transform:none}
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:12px;
   font-weight:700;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
@@ -105,7 +105,7 @@ a{text-decoration:none;color:inherit}
 .hero-eyebrow::before{content:"";width:44px;height:1.5px;background:var(--mint)}
 .hero-content h1{
   font-weight:800;line-height:1.02;letter-spacing:-.02em;
-  font-size:clamp(2.6rem,6.4vw,5.4rem);color:#fff;
+  font-size:clamp(2.15rem,4.9vw,4.15rem);color:#fff;
 }
 .hero-content h1 .thin{display:block;font-weight:100;font-style:italic;color:var(--mint-bright);margin-top:.1em}
 .hero-sub{
@@ -333,7 +333,7 @@ img.zoomable:hover{filter:brightness(1.08)}
   .contact-form{grid-template-columns:1fr}
   .foot-top{grid-template-columns:1fr}
   .foot-bottom{flex-direction:column;align-items:flex-start}
-  .hero-content{padding:0 6vw}
+  .hero-content{padding:125px 6vw 72px}
   .scroll-hint{display:none}
   .nav-logo img{height:54px}
   .nav.scrolled .nav-logo img{height:46px}
@@ -509,7 +509,7 @@ img.zoomable:hover{filter:brightness(1.08)}
     <video id="heroVideo" src="../assets/VIDEO%20HERO%204.mp4" playsinline muted preload="metadata" width="1920" height="1080" poster="/assets/seo/hero.webp"></video>
     <div class="hero-content">
       <div class="hero-inner">
-        <span class="hero-eyebrow">No wristbands · No apps · No sign-up</span>
+        <span class="hero-eyebrow">No wristbands · No sign-up</span>
         <h1>Your audience wants more than a seat.<span class="thin">They want to be part of the show.</span></h1>
         <p class="hero-sub">CrowdPixel turns your audience’s smartphones into collective, shareable light choreography with sponsorship potential that elevates any event.</p>
         <div class="hero-actions">
@@ -612,7 +612,7 @@ img.zoomable:hover{filter:brightness(1.08)}
   <div class="container">
     <span class="eyebrow reveal">How it works</span>
     <h2 class="title reveal d1">Three steps to make every spectator part of <span class="thin">a living light show.</span></h2>
-    <p class="lead reveal d2">From QR code to show, without downloading an app or creating an account.<br>Simple for attendees. A new creative layer for agencies.</p>
+    <p class="lead reveal d2">From QR code to show, with direct access to the event.<br>Simple for attendees. A new creative layer for agencies.</p>
     <div class="steps">
       <div class="step reveal d1">
         <div class="step-img"><span class="step-n">1</span><img src="../assets/paso%201.png" alt="QR code scan" width="496" height="456" loading="lazy" decoding="async"></div>
