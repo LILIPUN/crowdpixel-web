@@ -1610,8 +1610,40 @@ dialog p:not(.eyebrow) {
 }
 
 /* Transactional forms */
-.privacy-check{display:flex!important;align-items:flex-start;gap:10px;font-size:12px!important;font-weight:400!important;line-height:1.6;grid-column:1/-1}
-.privacy-check input{width:18px!important;min-width:18px;height:18px;padding:0!important;margin:3px 0 0;accent-color:#7944ff}
-.privacy-check a{color:inherit;text-decoration:underline}
+.contact-form label.privacy-check,
+#tarifa-form label.privacy-check {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  grid-column: 1 / -1;
+  min-width: 0;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-soft);
+}
+.contact-form .privacy-check input,
+#tarifa-form .privacy-check input {
+  flex: 0 0 18px;
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  border-radius: 3px;
+  accent-color: var(--cyan);
+}
+.privacy-check span { min-width: 0; }
+.privacy-check a { color: inherit; text-decoration: underline; }
+.contact-form .form-submit {
+  grid-column: 1 / -1;
+  align-items: center;
+  margin-top: 0;
+}
+.contact-form .form-submit .button { flex: 0 0 auto; min-height: 52px; }
+.closing .container { position: relative; z-index: 1; }
 .lead-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
 button:disabled{opacity:.65;cursor:wait}
