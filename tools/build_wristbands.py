@@ -2,7 +2,7 @@
 import json
 import re
 from html import escape
-from seo import ROOT, BASE, WRISTBANDS, sitemap
+from seo import ROOT, BASE, WRISTBANDS, sitemap, page_graph
 
 URLS = [BASE + path for path in WRISTBANDS]
 
@@ -104,16 +104,13 @@ def render(en):
 
     # Inherit the home graph and only update page-local entities.
     url = URLS[en]
-    home = BASE + ('en/' if en else '')
     block = re.search(r'<script type="application/ld\+json">(.*?)</script>',h,re.S)
-    graph = json.loads(block[1])
-    nodes = {n['@type']:n for n in graph['@graph']}
-    nodes['BreadcrumbList']['itemListElement'].append({'@type':'ListItem','position':2,'name':copy['title'].split(' | ')[0],'item':url})
-    nodes['Service']['description'] = copy['desc']
-    nodes['VideoObject']['url'] = url
-    graph['@graph'].append({'@type':'FAQPage','url':url,'mainEntity':[
-        {'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in copy['cards']]})
-    h = h[:block.start(1)] + json.dumps(graph,ensure_ascii=False,indent=2) + h[block.end(1):]
+    nodes = {n['@type']:n for n in json.loads(block[1])['@graph']}
+    questions = [{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}
+                 for q,a in copy['cards']]
+    data = page_graph(WRISTBANDS[en], copy['title'], copy['desc'], nodes['WebPage']['audience'],
+                      nodes['HowTo'], questions)
+    h = h[:block.start(1)] + data + h[block.end(1):]
     for pattern, values in [
         (r'<title>([^<]+)',[copy['title']]),
         (r'<meta (?:name|property)="(?:og:title|twitter:title)" content="([^"]+)',[copy['title']]*2),

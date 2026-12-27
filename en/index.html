@@ -398,7 +398,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -421,17 +423,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/en/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/en/#service",
       "name": "CrowdPixel",
@@ -439,11 +430,43 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
       "description": "Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.",
-      "serviceType": "Synchronised phone light shows",
+      "serviceType": "Synchronised phone light shows"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://crowdpixel.es/en/#webpage",
+      "url": "https://crowdpixel.es/en/",
+      "name": "CrowdPixel | Smartphone light shows for live events",
+      "description": "Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/en/#service"
+      },
       "audience": {
         "@type": "Audience",
         "audienceType": "Event organisers, agencies and venues"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/en/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/en/#howto"
+      },
+      "mainEntity": {
+        "@id": "https://crowdpixel.es/en/#service"
+      },
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/#webpage"
       }
     },
     {
@@ -454,6 +477,7 @@ img.zoomable:hover{filter:brightness(1.08)}
       "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
       "duration": "PT4.733S",
       "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/en/#video",
       "inLanguage": "en",
       "url": "https://crowdpixel.es/en/"
     },
@@ -476,7 +500,9 @@ img.zoomable:hover{filter:brightness(1.08)}
           "name": "…And become part of the show",
           "text": "The audience comes alive within the show, watching their phones become part of a living collective image."
         }
-      ]
+      ],
+      "@id": "https://crowdpixel.es/en/#howto",
+      "inLanguage": "en"
     }
   ]
 }</script>

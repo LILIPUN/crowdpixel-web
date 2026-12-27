@@ -398,7 +398,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -421,17 +423,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/#service",
       "name": "CrowdPixel",
@@ -439,11 +430,43 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
       "description": "Sincroniza los móviles del público en conciertos, festivales y estadios. Descubre una alternativa a las pulseras LED y cuéntanos cómo será tu evento.",
-      "serviceType": "Shows de luz sincronizada con móviles",
+      "serviceType": "Shows de luz sincronizada con móviles"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://crowdpixel.es/#webpage",
+      "url": "https://crowdpixel.es/",
+      "name": "CrowdPixel | Show de luces con móviles para eventos",
+      "description": "Sincroniza los móviles del público en conciertos, festivales y estadios. Descubre una alternativa a las pulseras LED y cuéntanos cómo será tu evento.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/#service"
+      },
       "audience": {
         "@type": "Audience",
         "audienceType": "Organizadores de eventos, agencias y recintos"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/#howto"
+      },
+      "mainEntity": {
+        "@id": "https://crowdpixel.es/#service"
+      },
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/en/#webpage"
       }
     },
     {
@@ -454,6 +477,7 @@ img.zoomable:hover{filter:brightness(1.08)}
       "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
       "duration": "PT4.733S",
       "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/#video",
       "inLanguage": "es",
       "url": "https://crowdpixel.es/"
     },
@@ -476,7 +500,9 @@ img.zoomable:hover{filter:brightness(1.08)}
           "name": "…Y formo parte del show",
           "text": "El público se activa dentro del espectáculo y ve cómo su móvil forma parte de una imagen colectiva viva."
         }
-      ]
+      ],
+      "@id": "https://crowdpixel.es/#howto",
+      "inLanguage": "es"
     }
   ]
 }</script>

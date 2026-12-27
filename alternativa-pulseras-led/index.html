@@ -395,7 +395,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -418,23 +420,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Alternativa a las pulseras LED para eventos",
-          "item": "https://crowdpixel.es/alternativa-pulseras-led/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/#service",
       "name": "CrowdPixel",
@@ -442,48 +427,38 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Compara pulseras LED y móviles para tu evento. Descubre cómo sincronizar las pantallas del público y qué necesitas para llevar CrowdPixel a tu recinto.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Organizadores de eventos, agencias y recintos"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "Coreografía de luz con CrowdPixel",
-      "description": "Los móviles del público se iluminan al ritmo del espectáculo.",
-      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
-      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
-      "duration": "PT4.733S",
-      "uploadDate": "2026-07-06",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/alternativa-pulseras-led/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Cómo usar CrowdPixel",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Escaneo",
-          "text": "El QR aparece en pantallas, entradas, señalética o piezas de patrocinio. Al escanearlo, el asistente accede al instante a la experiencia web."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Me ubico",
-          "text": "El sistema asigna la zona a través de un plano real del recinto, donde el usuario selecciona su ubicación."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "…Y formo parte del show",
-          "text": "El público se activa dentro del espectáculo y ve cómo su móvil forma parte de una imagen colectiva viva."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Sincroniza los móviles del público en conciertos, festivales y estadios. Descubre una alternativa a las pulseras LED y cuéntanos cómo será tu evento.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/alternativa-pulseras-led/#webpage",
       "url": "https://crowdpixel.es/alternativa-pulseras-led/",
+      "name": "Alternativa a las pulseras LED para eventos | CrowdPixel",
+      "description": "Compara pulseras LED y móviles para tu evento. Descubre cómo sincronizar las pantallas del público y qué necesitas para llevar CrowdPixel a tu recinto.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Organizadores de eventos, agencias y recintos"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/alternativa-pulseras-led/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/alternativa-pulseras-led/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -532,6 +507,65 @@ img.zoomable:hover{filter:brightness(1.08)}
             "@type": "Answer",
             "text": "Acuerda con el artista o el presentador cuándo pedir al público que levante el móvil. Ensáyalo con el equipo técnico."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/en/led-wristband-alternative/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/alternativa-pulseras-led/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Coreografía de luz con CrowdPixel",
+      "description": "Los móviles del público se iluminan al ritmo del espectáculo.",
+      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
+      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
+      "duration": "PT4.733S",
+      "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/alternativa-pulseras-led/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/alternativa-pulseras-led/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo usar CrowdPixel",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Escaneo",
+          "text": "El QR aparece en pantallas, entradas, señalética o piezas de patrocinio. Al escanearlo, el asistente accede al instante a la experiencia web."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Me ubico",
+          "text": "El sistema asigna la zona a través de un plano real del recinto, donde el usuario selecciona su ubicación."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "…Y formo parte del show",
+          "text": "El público se activa dentro del espectáculo y ve cómo su móvil forma parte de una imagen colectiva viva."
+        }
+      ],
+      "@id": "https://crowdpixel.es/alternativa-pulseras-led/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/alternativa-pulseras-led/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alternativa a las pulseras LED para eventos",
+          "item": "https://crowdpixel.es/alternativa-pulseras-led/"
         }
       ]
     }

@@ -395,7 +395,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -418,23 +420,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Activaciones de marca en eventos con móviles",
-          "item": "https://crowdpixel.es/activaciones-marca-eventos/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/#service",
       "name": "CrowdPixel",
@@ -442,48 +427,38 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Crea activaciones de marca en eventos con CrowdPixel. Sincroniza los móviles del público con los colores de tu campaña en lanzamientos, patrocinios y festivales.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Marcas, agencias de eventos y patrocinadores"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "Coreografía de luz con CrowdPixel",
-      "description": "Los móviles del público se iluminan al ritmo del espectáculo.",
-      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
-      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
-      "duration": "PT4.733S",
-      "uploadDate": "2026-07-06",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/activaciones-marca-eventos/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Cómo participar en una activación de marca con CrowdPixel",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Escanea el QR",
-          "text": "Abre la experiencia desde el código de la campaña. La pantalla de bienvenida te indica cómo participar."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Elige tu zona",
-          "text": "Busca tu ubicación en el plano del recinto para que tu pantalla se ilumine al mismo tiempo que las de tu sector."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Levanta el móvil",
-          "text": "Cuando llegue la señal, levanta el móvil con la pantalla activa. Tu color se suma al de los demás asistentes."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Sincroniza los móviles del público en conciertos, festivales y estadios. Descubre una alternativa a las pulseras LED y cuéntanos cómo será tu evento.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/activaciones-marca-eventos/#webpage",
       "url": "https://crowdpixel.es/activaciones-marca-eventos/",
+      "name": "Activaciones de marca en eventos con móviles | CrowdPixel",
+      "description": "Crea activaciones de marca en eventos con CrowdPixel. Sincroniza los móviles del público con los colores de tu campaña en lanzamientos, patrocinios y festivales.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Marcas, agencias de eventos y patrocinadores"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/activaciones-marca-eventos/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/activaciones-marca-eventos/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -532,6 +507,65 @@ img.zoomable:hover{filter:brightness(1.08)}
             "@type": "Answer",
             "text": "Elige una acción vinculada al momento. Tras desvelar la nueva camiseta, invita al público a descubrir la colección desde el móvil."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/en/event-brand-activations/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/activaciones-marca-eventos/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Coreografía de luz con CrowdPixel",
+      "description": "Los móviles del público se iluminan al ritmo del espectáculo.",
+      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
+      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
+      "duration": "PT4.733S",
+      "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/activaciones-marca-eventos/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/activaciones-marca-eventos/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo participar en una activación de marca con CrowdPixel",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Escanea el QR",
+          "text": "Abre la experiencia desde el código de la campaña. La pantalla de bienvenida te indica cómo participar."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Elige tu zona",
+          "text": "Busca tu ubicación en el plano del recinto para que tu pantalla se ilumine al mismo tiempo que las de tu sector."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Levanta el móvil",
+          "text": "Cuando llegue la señal, levanta el móvil con la pantalla activa. Tu color se suma al de los demás asistentes."
+        }
+      ],
+      "@id": "https://crowdpixel.es/activaciones-marca-eventos/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/activaciones-marca-eventos/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Activaciones de marca en eventos con móviles",
+          "item": "https://crowdpixel.es/activaciones-marca-eventos/"
         }
       ]
     }

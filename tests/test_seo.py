@@ -86,3 +86,45 @@ class DiscoveryTest(unittest.TestCase):
             self.assertIn('payment-result.js', html)
             self.assertNotIn('store.js', html)
             self.assertIn('id="tarifa-form"', html)
+
+    def test_page_entities_and_translations(self):
+        services = {}
+        for path in SITEMAP_PATHS:
+            with self.subTest(path=path):
+                html = (ROOT/path/'index.html').read_text()
+                raw, = re.findall(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
+                graph_nodes = json.loads(raw)['@graph']
+                nodes = {n['@type']:n for n in graph_nodes}
+                self.assertEqual(len({n['@id'] for n in graph_nodes}),len(graph_nodes))
+                page, = [n for n in graph_nodes if n['@type'] in ('FAQPage','WebPage')]
+                url = BASE+path
+                self.assertEqual(page['@id'],url+'#webpage')
+                self.assertEqual(page['url'],url)
+                self.assertEqual(page['name'],unescape(re.search('<title>(.*?)</title>',html)[1]))
+                self.assertEqual(page['isPartOf']['@id'],nodes['WebSite']['@id'])
+                self.assertEqual(page['publisher']['@id'],nodes['Organization']['@id'])
+                self.assertEqual(page['video']['@id'],nodes['VideoObject']['@id'])
+                self.assertEqual(page['hasPart']['@id'],nodes['HowTo']['@id'])
+                lang = re.search(r'<html lang="(es|en)"',html)[1]
+                self.assertEqual(page['inLanguage'],lang)
+                key, other = ('workTranslation','en') if lang=='es' else ('translationOfWork','es')
+                alt, = [x for x in re.findall(r'<link [^>]+>',html) if 'hreflang="'+other+'"' in x]
+                self.assertEqual(page[key]['@id'],re.search(r'href="([^"]+)"',alt)[1]+'#webpage')
+                service = nodes['Service']
+                self.assertEqual(page['about']['@id'],service['@id'])
+                self.assertEqual(service['provider']['@id'],nodes['Organization']['@id'])
+                self.assertEqual(service['brand']['@id'],nodes['Organization']['brand']['@id'])
+                self.assertEqual(service,services.setdefault(service['@id'],service))
+                if path in ('','en/'):
+                    self.assertNotIn('BreadcrumbList',nodes)
+                    self.assertNotIn('breadcrumb',page)
+                    self.assertEqual(page['mainEntity'],page['about'])
+                else:
+                    self.assertEqual(len(page['mainEntity']),6)
+                    crumb = nodes['BreadcrumbList']
+                    self.assertEqual(page['breadcrumb']['@id'],crumb['@id'])
+                    trail = crumb['itemListElement']
+                    self.assertGreaterEqual(len(trail),2)
+                    self.assertEqual(trail[-1]['item'],url)
+                    self.assertEqual([x['position'] for x in trail],list(range(1,len(trail)+1)))
+        self.assertEqual(set(services),{BASE+p+'#service' for p in PAGES})

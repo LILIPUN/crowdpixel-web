@@ -395,7 +395,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -418,23 +420,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Phone light shows for concerts and festivals",
-          "item": "https://crowdpixel.es/en/concert-phone-light-show/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/en/#service",
       "name": "CrowdPixel",
@@ -442,48 +427,38 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Turn audience phones into a synchronised light show for concerts and festivals. See how CrowdPixel brings waves of colour to the crowd, section by section.",
-      "serviceType": "Synchronised phone light shows",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Artists, concert promoters and festival producers"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "A CrowdPixel audience light show",
-      "description": "Audience phones light up together during a live show.",
-      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
-      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
-      "duration": "PT4.733S",
-      "uploadDate": "2026-07-06",
-      "inLanguage": "en",
-      "url": "https://crowdpixel.es/en/concert-phone-light-show/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to join the concert light show with CrowdPixel",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Scan the QR code",
-          "text": "Point your camera at the code on the stage screens and open the experience in your phone’s browser."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Find your section",
-          "text": "Choose your location on the venue map so your screen shows the right colour for your section."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Hold up your phone",
-          "text": "When the artist gives the cue, raise your phone with the screen on and facing the stage."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.",
+      "serviceType": "Synchronised phone light shows"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/en/concert-phone-light-show/#webpage",
       "url": "https://crowdpixel.es/en/concert-phone-light-show/",
+      "name": "Phone light shows for concerts and festivals | CrowdPixel",
+      "description": "Turn audience phones into a synchronised light show for concerts and festivals. See how CrowdPixel brings waves of colour to the crowd, section by section.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/en/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Artists, concert promoters and festival producers"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/en/concert-phone-light-show/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/en/concert-phone-light-show/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -532,6 +507,65 @@ img.zoomable:hover{filter:brightness(1.08)}
             "@type": "Answer",
             "text": "At rehearsal, agree on a gesture or lyric that tells the operator when to launch the effect. That leaves room for the artist to extend the chorus."
           }
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/luces-moviles-conciertos/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/en/concert-phone-light-show/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "A CrowdPixel audience light show",
+      "description": "Audience phones light up together during a live show.",
+      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
+      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
+      "duration": "PT4.733S",
+      "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/en/concert-phone-light-show/#video",
+      "inLanguage": "en",
+      "url": "https://crowdpixel.es/en/concert-phone-light-show/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to join the concert light show with CrowdPixel",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Scan the QR code",
+          "text": "Point your camera at the code on the stage screens and open the experience in your phone’s browser."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Find your section",
+          "text": "Choose your location on the venue map so your screen shows the right colour for your section."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Hold up your phone",
+          "text": "When the artist gives the cue, raise your phone with the screen on and facing the stage."
+        }
+      ],
+      "@id": "https://crowdpixel.es/en/concert-phone-light-show/#howto",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/en/concert-phone-light-show/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Phone light shows for concerts and festivals",
+          "item": "https://crowdpixel.es/en/concert-phone-light-show/"
         }
       ]
     }

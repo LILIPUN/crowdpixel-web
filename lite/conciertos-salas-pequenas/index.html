@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Luces con móviles para conciertos en salas pequeñas",
-          "item": "https://crowdpixel.es/lite/conciertos-salas-pequenas/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Convierte el bis en un show de luces con los móviles del público. Ensaya gratis con cinco móviles y lanza el efecto desde un portátil con CrowdPixel Lite.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Bandas, promotores y responsables de salas de conciertos"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite en una sala de eventos",
-      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/lite/conciertos-salas-pequenas/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Cómo preparar un bis con los móviles del público en una sala pequeña",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Deja el QR a la vista",
-          "text": "Ponlo en la entrada y en la barra. Así, mientras espera el concierto, el público puede escanearlo y entrar en la app de CrowdPixel Lite."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Marca la señal en el repertorio",
-          "text": "Apunta la señal junto al título de la canción. Puede ser un gesto de la cantante o dos golpes de baqueta. Ensáyala con quien vaya a lanzar las luces."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Dale la entrada al público",
-          "text": "«Esta os la sabéis. ¿Me la cantáis con los móviles arriba?». Cuando llegue la señal, alguien de tu equipo pulsa el botón en la consola web y las pantallas se encienden juntas."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Crea un show de luces con móviles para bodas, salas y eventos de empresa. Prueba la demo de CrowdPixel Lite y controla los efectos desde la consola web.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/conciertos-salas-pequenas/#webpage",
       "url": "https://crowdpixel.es/lite/conciertos-salas-pequenas/",
+      "name": "Luces con móviles para conciertos en salas pequeñas | CrowdPixel Lite",
+      "description": "Convierte el bis en un show de luces con los móviles del público. Ensaya gratis con cinco móviles y lanza el efecto desde un portátil con CrowdPixel Lite.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Bandas, promotores y responsables de salas de conciertos"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/conciertos-salas-pequenas/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/conciertos-salas-pequenas/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Las pantallas de los móviles generan la luz. Basta con abrir la consola web en un portátil o una tablet con conexión. Puedes coordinarte con la persona que lleva las luces de la sala para bajar la iluminación de pista en el momento elegido."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/lite/en/small-venue-concerts/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/conciertos-salas-pequenas/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite en una sala de eventos",
+      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/conciertos-salas-pequenas/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/lite/conciertos-salas-pequenas/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo preparar un bis con los móviles del público en una sala pequeña",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Deja el QR a la vista",
+          "text": "Ponlo en la entrada y en la barra. Así, mientras espera el concierto, el público puede escanearlo y entrar en la app de CrowdPixel Lite."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Marca la señal en el repertorio",
+          "text": "Apunta la señal junto al título de la canción. Puede ser un gesto de la cantante o dos golpes de baqueta. Ensáyala con quien vaya a lanzar las luces."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Dale la entrada al público",
+          "text": "«Esta os la sabéis. ¿Me la cantáis con los móviles arriba?». Cuando llegue la señal, alguien de tu equipo pulsa el botón en la consola web y las pantallas se encienden juntas."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/conciertos-salas-pequenas/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/conciertos-salas-pequenas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Luces con móviles para conciertos en salas pequeñas",
+          "item": "https://crowdpixel.es/lite/conciertos-salas-pequenas/"
         }
       ]
     }
