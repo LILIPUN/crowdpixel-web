@@ -1,0 +1,11 @@
+/* Larger concept spot; independent of the Lite landing. */
+#concepto .split{grid-template-columns:1fr;gap:42px}
+#concepto .concept{max-width:920px}
+#concepto .concept-img{width:100%;margin-top:0}
+#concepto .concept-img video{width:100%;height:auto;aspect-ratio:16/9}
+#concepto .spot-sound{position:absolute;z-index:4;right:20px;bottom:20px;display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid #ffffff70;border-radius:999px;background:#05060fe0;color:white;backdrop-filter:blur(8px);font:700 11px/1.3 Montserrat,Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+#concepto .spot-sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#concepto .spot-sound:hover{color:#2fdcc0;border-color:#2fdcc0}
+#concepto .spot-sound:focus-visible{outline:3px solid #2fdcc0;outline-offset:4px}
+#concepto .spot-sound[data-audible="true"] .sound-cross,#concepto .spot-sound[data-audible="false"] .sound-waves{display:none}
+@media(max-width:640px){#concepto .split{gap:28px}#concepto .spot-sound{right:12px;bottom:12px;padding:10px 12px;font-size:10px}}
