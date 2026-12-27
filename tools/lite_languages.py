@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 COPY=json.loads((Path(__file__).parent/'lite-en.json').read_text())
 UNCHANGED={'ADD-ONS','CLUB','Club','CrowdPixel','CrowdPixel Lite','DALSTON LABS','Dalston Labs ↗','Email','LITE','POWERED BY','Plan','SALA','Sala','STAGE','SYNC','Stage','Wedding / Corporate planner','Z1','Z2','Z3','CrowdPixel ↗','crowdpixel.es ↗','hola@dalstonlabs.es','© CrowdPixel · Powered by Dalston Labs','ES','EN','English','Español'}
+UNCHANGED.add('info@dalstonlabs.es')
 
 class EnglishHTML(HTMLParser):
     def __init__(self, copy=None):
