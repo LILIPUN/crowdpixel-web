@@ -1,0 +1,7 @@
+ARG VIEWER_BASE=easypanel/crowdpixel/web
+FROM ${VIEWER_BASE}
+WORKDIR /app
+COPY tools/normalise-legal-contact.mjs /tmp/normalise-legal-contact.mjs
+RUN node /tmp/normalise-legal-contact.mjs /app
+RUN NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @crowdpixel/web build
+WORKDIR /app/apps/web
