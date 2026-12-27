@@ -1,4 +1,5 @@
 """Build static English pages with complete, checked editorial translations."""
+from seo import clean, publish, sitemap
 import json
 import re
 from html import escape
@@ -8,7 +9,7 @@ from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 COPY=json.loads((Path(__file__).parent/'lite-en.json').read_text())
-UNCHANGED={'ADD-ONS','CLUB','Club','CrowdPixel','CrowdPixel Lite','DALSTON LABS','Dalston Labs ↗','Email','LITE','POWERED BY','Plan','SALA','Sala','STAGE','SYNC','Stage','Wedding / Corporate planner','Z1','Z2','Z3','crowdpixel.es ↗','info@dalstonlabs.es','© CrowdPixel · Powered by Dalston Labs','ES','EN','English','Español'}
+UNCHANGED={'ADD-ONS','CLUB','Club','CrowdPixel','CrowdPixel Lite','DALSTON LABS','Dalston Labs ↗','Email','LITE','POWERED BY','Plan','SALA','Sala','STAGE','SYNC','Stage','Wedding / Corporate planner','Z1','Z2','Z3','CrowdPixel ↗','crowdpixel.es ↗','hola@dalstonlabs.es','© CrowdPixel · Powered by Dalston Labs','ES','EN','English','Español'}
 
 class EnglishHTML(HTMLParser):
     def __init__(self, copy=None):
@@ -54,8 +55,14 @@ class EnglishHTML(HTMLParser):
 def build_english():
     out=ROOT/'lite/en';out.mkdir(exist_ok=True)
     for source,dest in [('index.html','index.html'),('privacidad.html','privacy.html')]:
-        parser=EnglishHTML();parser.feed((ROOT/'lite'/source).read_text())
+        html=clean((ROOT/'lite'/source).read_text())
+        parser=EnglishHTML();parser.feed(html)
         if parser.missing:raise ValueError('Missing English translations: '+json.dumps(sorted(parser.missing),ensure_ascii=False))
-        (out/dest).write_text(''.join(parser.parts))
+        if dest=='index.html':
+            publish('lite/',html)
+            publish('lite/en/',''.join(parser.parts))
+            sitemap()
+        else:
+            (out/dest).write_text(''.join(parser.parts))
 
 if __name__=='__main__':build_english()

@@ -1,0 +1,18 @@
+# CrowdPixel · Powered by Dalston Labs
+
+> CrowdPixel sincroniza las pantallas de los móviles del público para crear coreografías de luz en eventos. CrowdPixel Lite es la opción de autoservicio y utiliza una app.
+
+## Productos
+- [CrowdPixel](https://crowdpixel.es/): para productores de conciertos, festivales, estadios y activaciones de marca. El asistente escanea el QR, selecciona su zona y participa con la pantalla del móvil.
+- [CrowdPixel Lite](https://crowdpixel.es/lite/): para agencias, salas, fiestas, eventos B2B, entregas de premios y bodas. El público entra en la app mediante QR. El organizador ensaya y lanza efectos desde la consola web.
+- [Planes](https://crowdpixel.es/lite/#planes): DEMO hasta 5, SALA hasta 150, CLUB hasta 350 y STAGE hasta 1.000 conexiones simultáneas. PRODUCIDO para más de 1.000 o proyectos a medida.
+
+## Preguntas frecuentes
+- ¿Qué cambia frente a las pulseras LED de un solo uso? Se aprovechan los móviles del público. El despliegue es rápido y se evita repartir y recoger hardware, así como la logística y los residuos de las pulseras.
+- ¿Lite graba vídeo en directo? No. Sincroniza las pantallas del público.
+- ¿Cómo contactar? [hola@dalstonlabs.es](mailto:hola@dalstonlabs.es).
+
+## Fuentes
+- [Ficha ampliada](https://crowdpixel.es/llms-full.txt)
+- [CrowdPixel in English](https://crowdpixel.es/en/)
+- [CrowdPixel Lite in English](https://crowdpixel.es/lite/en/)

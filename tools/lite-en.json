@@ -62,7 +62,7 @@
   "Empresa, agencia o tipo de evento": "Company, agency or event type",
   "Ensaya antes de abrir puertas": "Rehearse before doors open",
   "Enviar mensaje": "Send message",
-  "Escanean el QR con su móvil y entran en segundos, sin pulseras LED ni hardware.": "They scan the QR code with their phone and join in seconds, with no LED wristbands or hardware.",
+  "El público escanea el código QR con el móvil y accede a la app de CrowdPixel Lite. La pantalla del móvil hace de píxel de luz.": "Guests scan the QR code with their phone to access the CrowdPixel Lite app. Each phone screen becomes a pixel of light.",
   "Estadio Neón": "Neon Stadium",
   "Eventos B2B": "B2B events",
   "Guión de activación incluido:": "Activation script included:",
@@ -205,7 +205,7 @@
   "Cómo se envían los mensajes": "How messages are sent",
   "La web y el correo utilizan proveedores de alojamiento y correo para procesar la solicitud. El envío se realiza a través de Hostinger. No publicamos tus datos en la web.": "The website and email use hosting and email providers to process your request. Email is sent through Hostinger. We do not publish your details on the website.",
   "Tus derechos y consultas": "Your rights and enquiries",
-  "Puedes escribir a info@dalstonlabs.es para consultar tus datos, pedir su corrección o supresión, o ejercer los derechos que correspondan. También puedes acudir a la Agencia Española de Protección de Datos.": "You can email info@dalstonlabs.es to enquire about your data, request its correction or deletion, or exercise your applicable rights. You can also contact the Spanish Data Protection Agency.",
+  "Puedes escribir a hola@dalstonlabs.es para consultar tus datos, pedir su corrección o supresión, o ejercer los derechos que correspondan. También puedes acudir a la Agencia Española de Protección de Datos.": "You can email hola@dalstonlabs.es to enquire about your data, request its correction or deletion, or exercise your applicable rights. You can also contact the Spanish Data Protection Agency.",
   "Información del formulario actualizada el 27 de diciembre de 2026.": "Form privacy information updated on 27 December 2026.",
   "La web y el correo utilizan proveedores de alojamiento y correo para procesar la solicitud. El correo automático se envía a través de Resend. Las respuestas se reciben en Hostinger. No publicamos tus datos en la web.": "The website and email use hosting and email providers to process your request. Automatic emails are sent through Resend. Replies are received in Hostinger. We do not publish your details on the website."
 }

@@ -1,4 +1,5 @@
 """Generate the English home from the existing Spanish home."""
+from seo import clean, publish, sitemap
 import json
 from pathlib import Path
 from lite_languages import EnglishHTML,COPY,ROOT
@@ -17,8 +18,11 @@ class HomeEnglish(EnglishHTML):
         super().handle_data(data)
 
 copy={**COPY,**json.loads((Path(__file__).parent/'home-en.json').read_text())}
-p=HomeEnglish(copy);p.feed((ROOT/'index.html').read_text())
+source=clean((ROOT/"index.html").read_text())
+p=HomeEnglish(copy);p.feed(source)
 if p.missing:raise ValueError('Missing home translations: '+json.dumps(sorted(p.missing),ensure_ascii=False))
 (ROOT/'en').mkdir(exist_ok=True)
-(ROOT/'en/index.html').write_text(''.join(p.parts))
+publish("",source)
+publish("en/", "".join(p.parts))
+sitemap()
 print('English home generated.')

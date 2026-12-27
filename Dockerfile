@@ -6,6 +6,7 @@ COPY server /app/server
 RUN mkdir -p /var/lib/crowdpixel-lite && chmod 700 /var/lib/crowdpixel-lite
 
 # Copiar la web estática
+COPY discovery/ /usr/share/nginx/html/
 COPY index.html /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 COPY lite /usr/share/nginx/html/lite
