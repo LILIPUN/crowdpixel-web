@@ -540,7 +540,15 @@ img.zoomable:hover{filter:brightness(1.08)}
 <!-- seo:end -->
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/lite/assets/fonts.css">
-<script defer src="/assets/measurement.js"></script></head>
+<style id="seo-footer">
+@media(min-width:1025px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1.28fr .79fr 1.14fr 1fr;gap:clamp(22px,2.4vw,40px)}
+}
+@media(min-width:769px) and (max-width:1024px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1fr 1fr}
+}
+footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style><script defer src="/assets/measurement.js"></script></head>
 <body>
 <!-- ============ NAV ============ -->
 <header><nav class="nav" id="nav">
@@ -803,7 +811,7 @@ img.zoomable:hover{filter:brightness(1.08)}
 <a href="#comparativa">Examples</a>
 <a href="https://crowdpixel.es/lite/en/">CrowdPixel Lite</a>
 </div>
-<div class="foot-col">
+<nav class="foot-col seo-links" aria-label="Solutions"><h3>Solutions</h3><a href="/en/led-wristband-alternative/">LED wristband alternative</a><a href="/en/concert-phone-light-show/">Concerts and festivals</a><a href="/en/event-brand-activations/">Brand activations</a></nav><div class="foot-col">
 <h3>Contact</h3>
 <a href="mailto:hola@dalstonlabs.es">hola@dalstonlabs.es</a>
 <p>Calle Hermosilla, 46, 1st floor left<br/>28001 Madrid</p>
@@ -814,10 +822,10 @@ img.zoomable:hover{filter:brightness(1.08)}
 <div class="foot-bottom">
 <p>© <span id="year"></span> CrowdPixel · Powered by Dalston Labs. All rights reserved.</p>
 <div class="foot-legal">
-<a href="#">Legal notice</a>
-<a href="#">Privacy policy</a>
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Legal notice · Dalston Labs</a>
+<a href="https://www.dalstonlabs.es/privacidad.html">Privacy policy · Dalston Labs</a>
 <a href="#">Cookie policy</a>
-<a href="#">Terms and conditions</a>
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Terms and conditions · Dalston Labs</a>
 </div>
 </div>
 </div>
