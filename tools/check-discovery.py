@@ -5,7 +5,7 @@ import re
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-from seo import BASE, PAGES, ROOT, SITEMAP_PATHS, WRISTBANDS, CONCERTS, BRAND
+from seo import BASE, PAGES, ROOT, SITEMAP_PATHS, WRISTBANDS, CONCERTS, BRAND, LITE_EVENTS
 from build_wristbands import ES, EN
 
 parser = argparse.ArgumentParser()
@@ -32,6 +32,12 @@ titles = {path: meta[0] for path, meta in PAGES.items()}
 titles.update(zip(WRISTBANDS, [ES['title'], EN['title']]))
 titles.update(zip(CONCERTS, ['Luces con móviles para conciertos y festivales | CrowdPixel', 'Phone light shows for concerts and festivals | CrowdPixel']))
 titles.update(zip(BRAND, ['Activaciones de marca en eventos con móviles | CrowdPixel', 'Event brand activations with audience phones | CrowdPixel']))
+titles.update(zip(LITE_EVENTS, [
+    'Luces con móviles para bodas y primer baile | CrowdPixel Lite',
+    'Wedding phone light show for your first dance | CrowdPixel Lite',
+    'Luces con móviles para eventos corporativos | CrowdPixel Lite',
+    'Phone light shows for corporate events | CrowdPixel Lite',
+]))
 for path in SITEMAP_PATHS:
     with urlopen(base+path, timeout=15) as r:
         html = r.read().decode()
