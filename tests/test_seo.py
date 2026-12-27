@@ -10,14 +10,15 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
 sys.path.insert(0, str(ROOT/'server'))
-from seo import BASE, PAGES, graph
+from seo import BASE, PAGES, graph, SITEMAP_PATHS, WRISTBANDS
+from build_wristbands import render
 
 
 class DiscoveryTest(unittest.TestCase):
     def test_sitemap_and_crawlers(self):
         directory = ROOT/'discovery'
         root = ET.parse(directory/'sitemap.xml')
-        self.assertEqual([x.text for x in root.findall('.//{*}loc')], [BASE+x for x in PAGES])
+        self.assertEqual([x.text for x in root.findall('.//{*}loc')], [BASE+x for x in SITEMAP_PATHS])
         for kind in ('content_loc', 'thumbnail_loc'):
             files = root.findall('.//{*}'+kind)
             self.assertEqual(len(files), 4)
@@ -32,6 +33,24 @@ class DiscoveryTest(unittest.TestCase):
         for f in directory.glob('llms*.txt'):
             self.assertIn('hola@dalstonlabs.es',f.read_text())
             self.assertNotRegex(f.read_text().lower(),r'sin app|sin descarga|€|info@')
+
+    def test_wristbands(self):
+        for i,path in enumerate(WRISTBANDS):
+            html = (ROOT/path/'index.html').read_text()
+            self.assertEqual(html, render(bool(i)))
+            self.assertNotRegex(html, r'noindex|nofollow|href="(es|en).html"')
+            self.assertIn('rel="canonical" href="'+BASE+path+'"',html)
+            self.assertEqual(html.count('<h1>'),1)
+            for alt in WRISTBANDS:
+                self.assertIn('class="language-link" href="/'+alt+'"', html)
+                self.assertIn('href="'+BASE+alt+'"', html)
+            for asset in re.findall(r'(?:src|poster)="([^"]+)"',html):
+                self.assertTrue(asset.startswith('/assets/'),asset)
+                self.assertTrue((ROOT/unquote(asset.split('?')[0][1:])).is_file(),asset)
+            raw, = re.findall(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
+            faq = next(x for x in json.loads(raw)['@graph'] if x['@type']=='FAQPage')
+            self.assertEqual(faq['url'], BASE+path)
+            self.assertEqual(len(faq['mainEntity']),6)
 
     def test_static_pages(self):
         for path, (title, desc, *_) in PAGES.items():

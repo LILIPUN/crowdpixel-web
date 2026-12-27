@@ -10,6 +10,7 @@ COPY discovery/ /usr/share/nginx/html/
 COPY index.html /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 COPY lite /usr/share/nginx/html/lite
+COPY alternativa-pulseras-led /usr/share/nginx/html/alternativa-pulseras-led
 COPY en /usr/share/nginx/html/en
 
 # Configuración de nginx (gzip, cache de assets, soporte de vídeo por rangos)
