@@ -46,7 +46,13 @@ def video(path):
 WRISTBANDS = ('alternativa-pulseras-led/', 'en/led-wristband-alternative/')
 CONCERTS = ('luces-moviles-conciertos/', 'en/concert-phone-light-show/')
 BRAND = ('activaciones-marca-eventos/', 'en/event-brand-activations/')
-SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND)
+LITE_EVENTS = (
+    'lite/luces-moviles-bodas/',
+    'lite/en/wedding-phone-light-show/',
+    'lite/luces-eventos-corporativos/',
+    'lite/en/corporate-event-light-show/',
+)
+SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS)
 
 
 def sitemap():
