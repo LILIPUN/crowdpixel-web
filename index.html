@@ -437,7 +437,7 @@ img.zoomable:hover{filter:brightness(1.08)}
       "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
       "@id": "https://crowdpixel.es/#webpage",
       "url": "https://crowdpixel.es/",
       "name": "CrowdPixel | Show de luces con móviles para eventos",
@@ -462,9 +462,32 @@ img.zoomable:hover{filter:brightness(1.08)}
       "hasPart": {
         "@id": "https://crowdpixel.es/#howto"
       },
-      "mainEntity": {
-        "@id": "https://crowdpixel.es/#service"
-      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es CrowdPixel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es un sistema que sincroniza las pantallas de los móviles del público para crear un espectáculo de luz. Por ejemplo, cada zona de la grada puede iluminarse en un color distinto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo dirigir el show con mi equipo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Con CrowdPixel Lite, tu equipo lanza los efectos desde una consola web. Si necesitas un operador en el recinto, un plano a medida o más de 1.000 conexiones simultáneas, habla con producción."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué necesitáis para preparar una propuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cuéntanos dónde será el evento, cuántos móviles esperas conectar a la vez y qué momento quieres iluminar. Si tienes una escaleta, señala la entrada del efecto."
+          }
+        }
+      ],
       "workTranslation": {
         "@id": "https://crowdpixel.es/en/#webpage"
       }
@@ -507,7 +530,7 @@ img.zoomable:hover{filter:brightness(1.08)}
   ]
 }</script>
 <!-- seo:end -->
-<style id="seo-footer">
+<style id="context-links">main .context-link{margin:28px 0 0;font-size:1rem;line-height:1.6;color:var(--muted)}main .context-link a{color:var(--mint-bright);text-decoration:underline;text-underline-offset:.2em}@media(max-width:768px){.hero-dalston{bottom:18px;right:6vw}.hero-content{padding-block:94px 100px}.hero-actions{gap:12px;margin-top:24px}.hero-inner{min-width:0;max-width:100%}}@media(max-width:768px) and (max-height:740px){.hero-eyebrow{margin-bottom:14px}.hero-sub{margin-top:16px}.hero-actions{margin-top:16px;gap:8px}.hero-actions .btn{padding:12px 18px}.hero-dalston img{height:44px}.hero-content{padding-block:85px 70px}}@media(max-width:768px) and (max-height:640px){.hero-content h1{font-size:1.85rem}.hero-actions .btn{font-size:.76rem;padding:10px 14px}.hero-sub{line-height:1.4}.hero-dalston{bottom:10px}.hero-eyebrow{letter-spacing:.17em}}</style><style id="seo-footer">
 @media(min-width:1025px){
  footer .foot-top,footer .footer-top{grid-template-columns:1.28fr .79fr 1.14fr 1fr;gap:clamp(22px,2.4vw,40px)}
 }
@@ -545,10 +568,10 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
       <div class="hero-inner">
         <span class="hero-eyebrow">Sin pulseras · Sin registros</span>
         <h1>El público ya no solo quiere estar.<span class="thin">Quiere formar parte.</span></h1>
-        <p class="hero-sub">CrowdPixel convierte los smartphones del público en una coreografía de luz colectiva, viral y patrocinable que eleva cualquier evento.</p>
+        <p class="hero-sub">Entra el estribillo y una ola de luz cruza la grada. Con CrowdPixel, el público escanea un QR y miles de pantallas se encienden a la vez.</p>
         <div class="hero-actions">
           <a href="#como" class="btn btn-primary">Cómo funciona</a>
-          <a href="#contacto" class="btn btn-ghost">Hablemos</a>
+          <a href="#contacto" class="btn btn-ghost">Cuéntanos tu idea</a>
         </div>
       </div>
     </div>
@@ -664,7 +687,7 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
         <p>El público se activa dentro del espectáculo y ve cómo su móvil forma parte de una imagen colectiva viva.</p>
       </div>
     </div>
-  </div>
+  <p class="context-link">¿Prefieres dirigirlo tú? Con <a href="/lite/">CrowdPixel Lite</a> puedes ensayar con cinco móviles.</p></div>
 </section>
 
 <!-- ============ TECNOLOGÍA ============ -->
@@ -693,7 +716,7 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
 <section class="pad bg-alt" id="comparativa">
   <div class="container">
     <span class="eyebrow reveal">Comparativa</span>
-    <h2 class="title reveal d1">No competimos con dispositivos físicos. <span class="thin">Abrimos una nueva categoría.</span></h2>
+    <h2 class="title reveal d1">¿Pulseras LED <span class="thin">o luz con móviles?</span></h2>
     <p class="lead reveal d2">Una alternativa no-hardware para agencias que necesitan participación, rapidez, sostenibilidad, activación de marca y costes mucho más ajustados.</p>
     <div class="compare reveal d2">
       <table>
@@ -711,7 +734,7 @@ footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:
         </tbody>
       </table>
     </div>
-  </div>
+  <div class="grid6" id="faq-home"><div class="card reveal d1"><h3>¿Qué es CrowdPixel?</h3><p>Es un sistema que sincroniza las pantallas de los móviles del público para crear un espectáculo de luz. Por ejemplo, cada zona de la grada puede iluminarse en un color distinto.</p></div><div class="card reveal d2"><h3>¿Puedo dirigir el show con mi equipo?</h3><p>Sí. Con CrowdPixel Lite, tu equipo lanza los efectos desde una consola web. Si necesitas un operador en el recinto, un plano a medida o más de 1.000 conexiones simultáneas, habla con producción.</p></div><div class="card reveal d3"><h3>¿Qué necesitáis para preparar una propuesta?</h3><p>Cuéntanos dónde será el evento, cuántos móviles esperas conectar a la vez y qué momento quieres iluminar. Si tienes una escaleta, señala la entrada del efecto.</p></div></div><p class="context-link">Compara el reparto de dispositivos y el acceso por QR en nuestra <a href="/alternativa-pulseras-led/">alternativa a las pulseras LED</a>.</p></div>
 </section>
 
 <!-- ============ APP GALLERY ============ -->
