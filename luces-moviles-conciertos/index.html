@@ -395,7 +395,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -418,23 +420,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Luces con móviles para conciertos y festivales",
-          "item": "https://crowdpixel.es/luces-moviles-conciertos/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/#service",
       "name": "CrowdPixel",
@@ -442,48 +427,38 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Crea un espectáculo de luces con los móviles del público. CrowdPixel sincroniza las pantallas por zonas para iluminar conciertos y festivales.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Artistas, promotores y productores de conciertos y festivales"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "Coreografía de luz con CrowdPixel",
-      "description": "Los móviles del público se iluminan al ritmo del espectáculo.",
-      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
-      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
-      "duration": "PT4.733S",
-      "uploadDate": "2026-07-06",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/luces-moviles-conciertos/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Cómo participar en el concierto con CrowdPixel",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Escanea el QR",
-          "text": "Apunta la cámara al código de las pantallas del escenario y abre la experiencia en el navegador del móvil."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Elige tu zona",
-          "text": "Busca tu ubicación en el plano del recinto. Así tu pantalla recibe el color que corresponde a tu zona."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Levanta el móvil",
-          "text": "Cuando el artista dé la señal, levanta el móvil con la pantalla activa y orientada hacia el escenario."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Sincroniza los móviles del público en conciertos, festivales y estadios. Descubre una alternativa a las pulseras LED y cuéntanos cómo será tu evento.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/luces-moviles-conciertos/#webpage",
       "url": "https://crowdpixel.es/luces-moviles-conciertos/",
+      "name": "Luces con móviles para conciertos y festivales | CrowdPixel",
+      "description": "Crea un espectáculo de luces con los móviles del público. CrowdPixel sincroniza las pantallas por zonas para iluminar conciertos y festivales.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Artistas, promotores y productores de conciertos y festivales"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/luces-moviles-conciertos/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/luces-moviles-conciertos/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -532,6 +507,65 @@ img.zoomable:hover{filter:brightness(1.08)}
             "@type": "Answer",
             "text": "Durante el ensayo, acordad qué gesto o frase del artista marcará la entrada del efecto. Así el operador puede seguir el directo si se alarga el estribillo."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/en/concert-phone-light-show/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/luces-moviles-conciertos/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Coreografía de luz con CrowdPixel",
+      "description": "Los móviles del público se iluminan al ritmo del espectáculo.",
+      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
+      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
+      "duration": "PT4.733S",
+      "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/luces-moviles-conciertos/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/luces-moviles-conciertos/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo participar en el concierto con CrowdPixel",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Escanea el QR",
+          "text": "Apunta la cámara al código de las pantallas del escenario y abre la experiencia en el navegador del móvil."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Elige tu zona",
+          "text": "Busca tu ubicación en el plano del recinto. Así tu pantalla recibe el color que corresponde a tu zona."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Levanta el móvil",
+          "text": "Cuando el artista dé la señal, levanta el móvil con la pantalla activa y orientada hacia el escenario."
+        }
+      ],
+      "@id": "https://crowdpixel.es/luces-moviles-conciertos/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/luces-moviles-conciertos/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luces con móviles para conciertos y festivales",
+          "item": "https://crowdpixel.es/luces-moviles-conciertos/"
         }
       ]
     }

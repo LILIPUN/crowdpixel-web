@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Luces con móviles para eventos corporativos",
-          "item": "https://crowdpixel.es/lite/luces-eventos-corporativos/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Haz participar al público en convenciones y entregas de premios. Ensaya con cinco móviles y controla las luces desde la consola web de CrowdPixel Lite.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Agencias de eventos, equipos de comunicación interna y organizadores de convenciones"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite en una sala de eventos",
-      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/lite/luces-eventos-corporativos/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Luces con móviles para eventos corporativos",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Abre el acceso en la pausa",
-          "text": "Proyecta el QR al volver del café. Pide a los asistentes que entren en la app de CrowdPixel Lite antes de que empiece la ponencia."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Ensaya desde la mesa de control",
-          "text": "Con el plan del evento, asigna hasta tres zonas y comprueba la conexión desde el fondo de la sala. Acordad con la ponente qué frase dará la señal."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Lanza el efecto",
-          "text": "Al escuchar la frase, activa el cambio de color desde el ordenador o la tablet. Al cierre, descarga el informe de conexiones para el cliente."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Crea un show de luces con móviles para bodas, salas y eventos de empresa. Prueba la demo de CrowdPixel Lite y controla los efectos desde la consola web.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#webpage",
       "url": "https://crowdpixel.es/lite/luces-eventos-corporativos/",
+      "name": "Luces con móviles para eventos corporativos | CrowdPixel Lite",
+      "description": "Haz participar al público en convenciones y entregas de premios. Ensaya con cinco móviles y controla las luces desde la consola web de CrowdPixel Lite.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Agencias de eventos, equipos de comunicación interna y organizadores de convenciones"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Los planes de pago incluyen un informe PDF de conexiones. Preséntalo junto con la asistencia de la sesión y distingue los dispositivos conectados de las personas presentes."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite en una sala de eventos",
+      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/lite/luces-eventos-corporativos/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Luces con móviles para eventos corporativos",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abre el acceso en la pausa",
+          "text": "Proyecta el QR al volver del café. Pide a los asistentes que entren en la app de CrowdPixel Lite antes de que empiece la ponencia."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ensaya desde la mesa de control",
+          "text": "Con el plan del evento, asigna hasta tres zonas y comprueba la conexión desde el fondo de la sala. Acordad con la ponente qué frase dará la señal."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Lanza el efecto",
+          "text": "Al escuchar la frase, activa el cambio de color desde el ordenador o la tablet. Al cierre, descarga el informe de conexiones para el cliente."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Luces con móviles para eventos corporativos",
+          "item": "https://crowdpixel.es/lite/luces-eventos-corporativos/"
         }
       ]
     }

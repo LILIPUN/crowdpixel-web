@@ -395,7 +395,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -418,23 +420,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "LED wristband alternative for live events",
-          "item": "https://crowdpixel.es/en/led-wristband-alternative/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/en/#service",
       "name": "CrowdPixel",
@@ -442,48 +427,38 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Compare LED wristbands and phone light shows for your event. See how CrowdPixel synchronises audience screens and what to check before you go live.",
-      "serviceType": "Synchronised phone light shows",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Event organisers, agencies and venues"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "A CrowdPixel audience light show",
-      "description": "Audience phones light up together during a live show.",
-      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
-      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
-      "duration": "PT4.733S",
-      "uploadDate": "2026-07-06",
-      "inLanguage": "en",
-      "url": "https://crowdpixel.es/en/led-wristband-alternative/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to use CrowdPixel",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Scan",
-          "text": "The QR code appears on screens, tickets, signage or sponsor materials. Scanning it takes attendees straight into the web experience."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Find my zone",
-          "text": "The system assigns each attendee to a zone using a real venue map, where they select their location."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "…And become part of the show",
-          "text": "The audience comes alive within the show, watching their phones become part of a living collective image."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.",
+      "serviceType": "Synchronised phone light shows"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/en/led-wristband-alternative/#webpage",
       "url": "https://crowdpixel.es/en/led-wristband-alternative/",
+      "name": "LED wristband alternative for live events | CrowdPixel",
+      "description": "Compare LED wristbands and phone light shows for your event. See how CrowdPixel synchronises audience screens and what to check before you go live.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/en/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Event organisers, agencies and venues"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/en/led-wristband-alternative/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/en/led-wristband-alternative/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -532,6 +507,65 @@ img.zoomable:hover{filter:brightness(1.08)}
             "@type": "Answer",
             "text": "Agree when the artist or host will ask the crowd to raise their phones. Rehearse it with your technical team."
           }
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/alternativa-pulseras-led/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/en/led-wristband-alternative/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "A CrowdPixel audience light show",
+      "description": "Audience phones light up together during a live show.",
+      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
+      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
+      "duration": "PT4.733S",
+      "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/en/led-wristband-alternative/#video",
+      "inLanguage": "en",
+      "url": "https://crowdpixel.es/en/led-wristband-alternative/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to use CrowdPixel",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Scan",
+          "text": "The QR code appears on screens, tickets, signage or sponsor materials. Scanning it takes attendees straight into the web experience."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Find my zone",
+          "text": "The system assigns each attendee to a zone using a real venue map, where they select their location."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "…And become part of the show",
+          "text": "The audience comes alive within the show, watching their phones become part of a living collective image."
+        }
+      ],
+      "@id": "https://crowdpixel.es/en/led-wristband-alternative/#howto",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/en/led-wristband-alternative/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "LED wristband alternative for live events",
+          "item": "https://crowdpixel.es/en/led-wristband-alternative/"
         }
       ]
     }

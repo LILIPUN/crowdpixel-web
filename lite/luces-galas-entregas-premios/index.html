@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Luces con móviles para galas y entregas de premios",
-          "item": "https://crowdpixel.es/lite/luces-galas-entregas-premios/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Ilumina las mesas al anunciar el premio. Con CrowdPixel Lite, los invitados participan con sus móviles y tu equipo lanza el efecto desde la mesa de control.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Agencias de eventos, productores de galas y organizadores de entregas de premios"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite en una sala de eventos",
-      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/lite/luces-galas-entregas-premios/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Cómo iluminar una entrega de premios con los móviles de los invitados",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Pon el QR en el programa",
-          "text": "Deja el código junto al menú o proyéctalo durante la bienvenida. Pide a los invitados que lo escaneen y entren en la app de CrowdPixel Lite antes de la primera entrega."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Ensaya por zonas",
-          "text": "Con un plan de pago, agrupa las mesas en hasta tres zonas desde la consola web. Ensaya una ola desde el fondo del salón hacia el escenario y comprueba cómo se ve en cámara."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Espera a oír el nombre",
-          "text": "Cuando se anuncie el premio, lanza el efecto desde el portátil o la tablet. Deja que la luz acompañe el recorrido hasta el escenario y termina antes del discurso."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Crea un show de luces con móviles para bodas, salas y eventos de empresa. Prueba la demo de CrowdPixel Lite y controla los efectos desde la consola web.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/luces-galas-entregas-premios/#webpage",
       "url": "https://crowdpixel.es/lite/luces-galas-entregas-premios/",
+      "name": "Luces con móviles para galas y entregas de premios | CrowdPixel Lite",
+      "description": "Ilumina las mesas al anunciar el premio. Con CrowdPixel Lite, los invitados participan con sus móviles y tu equipo lanza el efecto desde la mesa de control.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Agencias de eventos, productores de galas y organizadores de entregas de premios"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/luces-galas-entregas-premios/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/luces-galas-entregas-premios/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Con ocho móviles por mesa serían 320 conexiones simultáneas. CLUB admite hasta 350. Si esperas diez móviles por mesa, serían 400 y te correspondería STAGE, con capacidad para 1.000."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/lite/en/awards-ceremony-light-show/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/luces-galas-entregas-premios/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite en una sala de eventos",
+      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/luces-galas-entregas-premios/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/lite/luces-galas-entregas-premios/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo iluminar una entrega de premios con los móviles de los invitados",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Pon el QR en el programa",
+          "text": "Deja el código junto al menú o proyéctalo durante la bienvenida. Pide a los invitados que lo escaneen y entren en la app de CrowdPixel Lite antes de la primera entrega."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ensaya por zonas",
+          "text": "Con un plan de pago, agrupa las mesas en hasta tres zonas desde la consola web. Ensaya una ola desde el fondo del salón hacia el escenario y comprueba cómo se ve en cámara."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Espera a oír el nombre",
+          "text": "Cuando se anuncie el premio, lanza el efecto desde el portátil o la tablet. Deja que la luz acompañe el recorrido hasta el escenario y termina antes del discurso."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/luces-galas-entregas-premios/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/luces-galas-entregas-premios/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Luces con móviles para galas y entregas de premios",
+          "item": "https://crowdpixel.es/lite/luces-galas-entregas-premios/"
         }
       ]
     }

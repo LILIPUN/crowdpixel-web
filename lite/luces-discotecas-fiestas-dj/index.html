@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Show de luces patrocinado para DJ y discotecas",
-          "item": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Vende un momento patrocinado en tu próxima sesión. Sincroniza los móviles de la pista con los colores de la marca y entrega un informe de conexiones.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "DJ, promotores de fiestas y responsables de salas y discotecas"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite en una sala de eventos",
-      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Cómo lanzar una ola de luz desde la cabina del DJ",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Enseña el QR",
-          "text": "Ponlo en la entrada, en la barra y en las pantallas de la sala. El público lo escanea y entra en la app de CrowdPixel Lite antes del tema elegido."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Prepara la ola",
-          "text": "Desde la consola web, divide la sala en hasta tres zonas con un plan de pago. Ensaya el recorrido de la luz desde la cabina hasta el fondo de la pista."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Lanza el efecto",
-          "text": "Durante la pausa del tema, pide que levanten los móviles. Cuando vuelva el bajo, lanza el efecto desde el portátil o la tablet, o deja que lo haga alguien de tu equipo."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Crea un show de luces con móviles para bodas, salas y eventos de empresa. Prueba la demo de CrowdPixel Lite y controla los efectos desde la consola web.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#webpage",
       "url": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/",
+      "name": "Show de luces patrocinado para DJ y discotecas | CrowdPixel Lite",
+      "description": "Vende un momento patrocinado en tu próxima sesión. Sincroniza los móviles de la pista con los colores de la marca y entrega un informe de conexiones.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "DJ, promotores de fiestas y responsables de salas y discotecas"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Cuenta los móviles que esperas conectar a la vez. Si calculas 300, CLUB admite hasta 350 conexiones simultáneas. Si prevés que participen las 500 personas con un móvil cada una, elige STAGE, con capacidad para 1.000."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite en una sala de eventos",
+      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo lanzar una ola de luz desde la cabina del DJ",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Enseña el QR",
+          "text": "Ponlo en la entrada, en la barra y en las pantallas de la sala. El público lo escanea y entra en la app de CrowdPixel Lite antes del tema elegido."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Prepara la ola",
+          "text": "Desde la consola web, divide la sala en hasta tres zonas con un plan de pago. Ensaya el recorrido de la luz desde la cabina hasta el fondo de la pista."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Lanza el efecto",
+          "text": "Durante la pausa del tema, pide que levanten los móviles. Cuando vuelva el bajo, lanza el efecto desde el portátil o la tablet, o deja que lo haga alguien de tu equipo."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Show de luces patrocinado para DJ y discotecas",
+          "item": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/"
         }
       ]
     }

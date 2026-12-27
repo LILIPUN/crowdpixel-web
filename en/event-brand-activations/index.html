@@ -395,7 +395,9 @@ img.zoomable:hover{filter:brightness(1.08)}
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -418,23 +420,6 @@ img.zoomable:hover{filter:brightness(1.08)}
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Event brand activations with audience phones",
-          "item": "https://crowdpixel.es/en/event-brand-activations/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/en/#service",
       "name": "CrowdPixel",
@@ -442,48 +427,38 @@ img.zoomable:hover{filter:brightness(1.08)}
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Create live brand activations with CrowdPixel. Turn audience phone screens into synchronised waves of colour for product launches, sponsorships and festivals.",
-      "serviceType": "Synchronised phone light shows",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Brands, event agencies and sponsors"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "A CrowdPixel audience light show",
-      "description": "Audience phones light up together during a live show.",
-      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
-      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
-      "duration": "PT4.733S",
-      "uploadDate": "2026-07-06",
-      "inLanguage": "en",
-      "url": "https://crowdpixel.es/en/event-brand-activations/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to join a brand activation with CrowdPixel",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Scan the QR code",
-          "text": "Scan the campaign code to open the experience. The welcome screen tells you how to take part."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Find your section",
-          "text": "Choose your location on the venue map so your phone lights up with the others in your section."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Raise your phone",
-          "text": "On cue, hold up your phone with the screen on. Your colour becomes part of the pattern across the crowd."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.",
+      "serviceType": "Synchronised phone light shows"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/en/event-brand-activations/#webpage",
       "url": "https://crowdpixel.es/en/event-brand-activations/",
+      "name": "Event brand activations with audience phones | CrowdPixel",
+      "description": "Create live brand activations with CrowdPixel. Turn audience phone screens into synchronised waves of colour for product launches, sponsorships and festivals.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/en/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Brands, event agencies and sponsors"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/en/event-brand-activations/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/en/event-brand-activations/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -532,6 +507,65 @@ img.zoomable:hover{filter:brightness(1.08)}
             "@type": "Answer",
             "text": "Choose a next step that fits the moment. After the kit reveal, invite fans to explore the collection on their phones."
           }
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/activaciones-marca-eventos/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/en/event-brand-activations/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "A CrowdPixel audience light show",
+      "description": "Audience phones light up together during a live show.",
+      "thumbnailUrl": "https://crowdpixel.es/assets/seo/hero.webp",
+      "contentUrl": "https://crowdpixel.es/assets/VIDEO%20HERO%204.mp4",
+      "duration": "PT4.733S",
+      "uploadDate": "2026-07-06",
+      "@id": "https://crowdpixel.es/en/event-brand-activations/#video",
+      "inLanguage": "en",
+      "url": "https://crowdpixel.es/en/event-brand-activations/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to join a brand activation with CrowdPixel",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Scan the QR code",
+          "text": "Scan the campaign code to open the experience. The welcome screen tells you how to take part."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Find your section",
+          "text": "Choose your location on the venue map so your phone lights up with the others in your section."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Raise your phone",
+          "text": "On cue, hold up your phone with the screen on. Your colour becomes part of the pattern across the crowd."
+        }
+      ],
+      "@id": "https://crowdpixel.es/en/event-brand-activations/#howto",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/en/event-brand-activations/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Event brand activations with audience phones",
+          "item": "https://crowdpixel.es/en/event-brand-activations/"
         }
       ]
     }

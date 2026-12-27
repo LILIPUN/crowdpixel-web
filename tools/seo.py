@@ -82,41 +82,79 @@ def sitemap():
     ET.ElementTree(root).write(ROOT/'discovery/sitemap.xml', encoding='utf-8', xml_declaration=True)
 
 
+def page_graph(path, title, description, audience, howto, questions=None):
+    """Build one localized page about a stable service. FAQPage is a WebPage."""
+    lite = path.startswith('lite/')
+    en = path.startswith(('en/', 'lite/en/'))
+    language = 'en' if en else 'es'
+    home = 'en/' if en else ''
+    service_path = ('lite/' if lite else '') + home
+    service_url = BASE + service_path
+    service_name = 'CrowdPixel Lite' if lite else 'CrowdPixel'
+    url = BASE + path
+    org, site, brand = BASE+'#organization', BASE+'#website', BASE+'#brand'
+    page = {
+        '@type': 'FAQPage' if questions else 'WebPage',
+        '@id': url+'#webpage', 'url': url, 'name': title, 'description': description,
+        'inLanguage': language, 'isPartOf': {'@id': site}, 'publisher': {'@id': org},
+        'about': {'@id': service_url+'#service'}, 'audience': audience,
+        'video': {'@id': url+'#video'}, 'hasPart': {'@id': url+'#howto'},
+    }
+    if questions:
+        page['mainEntity'] = questions
+    else:
+        page['mainEntity'] = page['about']
+    # Sitemap entries are bilingual pairs, Spanish followed by English.
+    index = SITEMAP_PATHS.index(path)
+    if index % 2 != int(en):
+        raise ValueError('Unexpected translation order for '+path)
+    alternate = SITEMAP_PATHS[index-1 if en else index+1]
+    page['translationOfWork' if en else 'workTranslation'] = {'@id': BASE+alternate+'#webpage'}
+    nodes = [
+        {'@type':'Organization', '@id':org, 'name':'Dalston Labs', 'url':'https://www.dalstonlabs.es/',
+         'logo':BASE+'assets/logos/logo%20dalston%20labs%20turquesa.png', 'areaServed':'España',
+         'brand':{'@type':'Brand','@id':brand,'name':'CrowdPixel','url':BASE,
+                  'logo':BASE+'lite/assets/crowdpixel-home-logo.png'},
+         'contactPoint':{'@type':'ContactPoint','email':'hola@dalstonlabs.es','contactType':'sales'}},
+        {'@type':'WebSite','@id':site,'name':'CrowdPixel','url':BASE,'publisher':{'@id':org},'inLanguage':['es','en']},
+        {'@type':'Service','@id':service_url+'#service','name':service_name,'url':service_url,
+         'provider':{'@id':org},'brand':{'@id':brand},'description':PAGES[service_path][1],
+         'serviceType':'Synchronised phone light shows' if en else 'Shows de luz sincronizada con móviles'},
+        page,
+        {**video(service_path),'@id':url+'#video','inLanguage':language,'url':url},
+        {**howto,'@id':url+'#howto','inLanguage':language},
+    ]
+    trail = [('CrowdPixel', BASE+home)]
+    if lite:
+        trail.append((service_name, service_url))
+    if path != service_path:
+        trail.append((title.split(' | ')[0], url))
+    if len(trail) > 1:
+        page['breadcrumb'] = {'@id':url+'#breadcrumb'}
+        nodes.append({'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':[
+            {'@type':'ListItem','position':i,'name':label,'item':item}
+            for i,(label,item) in enumerate(trail,1)]})
+    return json.dumps({'@context':'https://schema.org','@graph':nodes}, ensure_ascii=False, indent=2).replace('<',r'\u003c')
+
+
 def graph(path, html):
     lite, en = path.startswith('lite/'), path.endswith('en/')
     url = BASE + path
-    home = BASE + ('en/' if en else '')
     brand = 'CrowdPixel Lite' if lite else 'CrowdPixel'
-    org, site = BASE+'#organization', BASE+'#website'
-    crumbs = [{'@type':'ListItem', 'position':1, 'name':'CrowdPixel', 'item':home}]
-    if lite:
-        crumbs.append({'@type':'ListItem', 'position':2, 'name':brand, 'item':url})
     section = html.split('id="' + ('como-funciona' if lite else 'como') + '"', 1)[1].split('</section>', 1)[0]
     steps = re.findall(r'<h3>([^<]+)</h3>\s*<p>([^<]+)</p>', section)
     if len(steps) != 3:
         raise ValueError('Check workflow markup in '+url)
-    nodes = [
-        {'@type':'Organization', '@id':org, 'name':'Dalston Labs', 'url':'https://www.dalstonlabs.es/',
-         'logo':BASE+'assets/logos/logo%20dalston%20labs%20turquesa.png', 'areaServed':'España',
-         'brand':{'@type':'Brand','name':'CrowdPixel','logo':BASE+'lite/assets/crowdpixel-home-logo.png'},
-         'contactPoint':{'@type':'ContactPoint','email':'hola@dalstonlabs.es','contactType':'sales'}},
-        {'@type':'WebSite','@id':site,'name':'CrowdPixel','url':BASE,'publisher':{'@id':org},'inLanguage':['es','en']},
-        {'@type':'BreadcrumbList','itemListElement':crumbs},
-        {'@type':'Service','@id':url+'#service','name':brand,'url':url,'provider':{'@id':org},
-         'description':PAGES[path][1],
-         'serviceType':'Synchronised phone light shows' if en else 'Shows de luz sincronizada con móviles',
-         'audience':{'@type':'Audience','audienceType':'Event organisers, agencies and venues' if en else 'Organizadores de eventos, agencias y recintos'}},
-        {**video(path),'inLanguage':'en' if en else 'es','url':url},
-        {'@type':'HowTo','name':('How to use ' if en else 'Cómo usar ')+brand,
-         'step':[{'@type':'HowToStep','name':unescape(h),'text':unescape(p)} for h,p in steps]},
-    ]
+    howto = {'@type':'HowTo','name':('How to use ' if en else 'Cómo usar ')+brand,
+             'step':[{'@type':'HowToStep','name':unescape(h),'text':unescape(p)} for h,p in steps]}
+    audience = {'@type':'Audience','audienceType':'Event organisers, agencies and venues' if en else 'Organizadores de eventos, agencias y recintos'}
+    questions = None
     if lite:
         pairs = re.findall(r'<summary>([^<]+)<span[^>]*>\+</span></summary><div class="faq-answer"><p>([^<]+)</p>', html)
         if not pairs or len(pairs) != html.count('<summary>'):
             raise ValueError('Check FAQ markup in '+url)
-        nodes.append({'@type':'FAQPage','url':url,'mainEntity':[
-            {'@type':'Question','name':unescape(q),'acceptedAnswer':{'@type':'Answer','text':unescape(a)}} for q,a in pairs]})
-    return json.dumps({'@context':'https://schema.org','@graph':nodes}, ensure_ascii=False, indent=2).replace('<','\\u003c')
+        questions = [{'@type':'Question','name':unescape(q),'acceptedAnswer':{'@type':'Answer','text':unescape(a)}} for q,a in pairs]
+    return page_graph(path, *PAGES[path][:2], audience, howto, questions)
 
 
 def clean(html):

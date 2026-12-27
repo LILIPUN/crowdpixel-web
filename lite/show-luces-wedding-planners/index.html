@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Show de luces para wedding planners",
-          "item": "https://crowdpixel.es/lite/show-luces-wedding-planners/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Sorprende a la pareja con una coreografía de luz creada por sus invitados. Prueba CrowdPixel Lite con cinco móviles y prepara la entrada al banquete con el DJ.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Wedding planners y agencias de organización de bodas"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite en una sala de eventos",
-      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/lite/show-luces-wedding-planners/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Cómo organizar una entrada al banquete con luces de móviles",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Prepara la bienvenida",
-          "text": "Incluye el QR en la minuta. Mientras la pareja termina la sesión de fotos, pide a una persona de cada mesa que ayude a los demás a entrar en la app de CrowdPixel Lite."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Ensaya el recorrido",
-          "text": "Antes de que lleguen los invitados, divide las mesas en hasta tres zonas con el plan del evento. Prueba la ola desde la puerta hasta la mesa de la pareja."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Coordina la entrada",
-          "text": "Avisa al DJ cuando la pareja esté en la puerta. Al abrirse, el DJ lanza el efecto desde la consola web y los invitados alzan los móviles."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Crea un show de luces con móviles para bodas, salas y eventos de empresa. Prueba la demo de CrowdPixel Lite y controla los efectos desde la consola web.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/show-luces-wedding-planners/#webpage",
       "url": "https://crowdpixel.es/lite/show-luces-wedding-planners/",
+      "name": "Show de luces para wedding planners | CrowdPixel Lite",
+      "description": "Sorprende a la pareja con una coreografía de luz creada por sus invitados. Prueba CrowdPixel Lite con cinco móviles y prepara la entrada al banquete con el DJ.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Wedding planners y agencias de organización de bodas"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/show-luces-wedding-planners/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/show-luces-wedding-planners/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Si pueden conectarse 180 móviles a la vez, CLUB admite hasta 350. Si la participación prevista se limita a 150 móviles simultáneos, SALA cubre esa cifra. La demo gratuita admite cinco."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/lite/en/light-shows-for-wedding-planners/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/show-luces-wedding-planners/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite en una sala de eventos",
+      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/show-luces-wedding-planners/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/lite/show-luces-wedding-planners/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo organizar una entrada al banquete con luces de móviles",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Prepara la bienvenida",
+          "text": "Incluye el QR en la minuta. Mientras la pareja termina la sesión de fotos, pide a una persona de cada mesa que ayude a los demás a entrar en la app de CrowdPixel Lite."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ensaya el recorrido",
+          "text": "Antes de que lleguen los invitados, divide las mesas en hasta tres zonas con el plan del evento. Prueba la ola desde la puerta hasta la mesa de la pareja."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Coordina la entrada",
+          "text": "Avisa al DJ cuando la pareja esté en la puerta. Al abrirse, el DJ lanza el efecto desde la consola web y los invitados alzan los móviles."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/show-luces-wedding-planners/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/show-luces-wedding-planners/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Show de luces para wedding planners",
+          "item": "https://crowdpixel.es/lite/show-luces-wedding-planners/"
         }
       ]
     }

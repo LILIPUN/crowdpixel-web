@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Luces con móviles para bodas y primer baile",
-          "item": "https://crowdpixel.es/lite/luces-moviles-bodas/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Ilumina el primer baile con los móviles de tus invitados. Prepara la secuencia con el DJ, ensaya con cinco móviles y lánzala desde la consola de CrowdPixel Lite.",
-      "serviceType": "Shows de luz sincronizada con móviles",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Parejas, organizadores de bodas y DJ"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite en una sala de eventos",
-      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "es",
-      "url": "https://crowdpixel.es/lite/luces-moviles-bodas/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Luces con móviles para bodas y primer baile",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Dejad el QR en las mesas",
-          "text": "Colocadlo junto al menú y pedid a los invitados que entren en la app de CrowdPixel Lite antes de que empiece el baile."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Ensayad con el DJ",
-          "text": "Con el plan del evento podéis dividir el salón en hasta tres zonas. Probad la ola desde la mesa más alejada de la pista."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Dad la señal",
-          "text": "Cuando el DJ pida móviles en alto, los invitados levantan las pantallas. El DJ lanza el efecto desde la consola web al llegar el estribillo."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Crea un show de luces con móviles para bodas, salas y eventos de empresa. Prueba la demo de CrowdPixel Lite y controla los efectos desde la consola web.",
+      "serviceType": "Shows de luz sincronizada con móviles"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/luces-moviles-bodas/#webpage",
       "url": "https://crowdpixel.es/lite/luces-moviles-bodas/",
+      "name": "Luces con móviles para bodas y primer baile | CrowdPixel Lite",
+      "description": "Ilumina el primer baile con los móviles de tus invitados. Prepara la secuencia con el DJ, ensaya con cinco móviles y lánzala desde la consola de CrowdPixel Lite.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Parejas, organizadores de bodas y DJ"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/luces-moviles-bodas/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/luces-moviles-bodas/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Si se conectan hasta 120 móviles a la vez, SALA cubre ese uso con un máximo de 150 conexiones simultáneas. La demo gratuita permite probar con cinco."
           }
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://crowdpixel.es/lite/en/wedding-phone-light-show/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/luces-moviles-bodas/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite en una sala de eventos",
+      "description": "Las pantallas de los asistentes se sincronizan para crear una coreografía de luz en la sala.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/luces-moviles-bodas/#video",
+      "inLanguage": "es",
+      "url": "https://crowdpixel.es/lite/luces-moviles-bodas/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Luces con móviles para bodas y primer baile",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Dejad el QR en las mesas",
+          "text": "Colocadlo junto al menú y pedid a los invitados que entren en la app de CrowdPixel Lite antes de que empiece el baile."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ensayad con el DJ",
+          "text": "Con el plan del evento podéis dividir el salón en hasta tres zonas. Probad la ola desde la mesa más alejada de la pista."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Dad la señal",
+          "text": "Cuando el DJ pida móviles en alto, los invitados levantan las pantallas. El DJ lanza el efecto desde la consola web al llegar el estribillo."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/luces-moviles-bodas/#howto",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/luces-moviles-bodas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Luces con móviles para bodas y primer baile",
+          "item": "https://crowdpixel.es/lite/luces-moviles-bodas/"
         }
       ]
     }

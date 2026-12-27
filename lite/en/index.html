@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,23 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/en/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/en/#service",
       "name": "CrowdPixel Lite",
@@ -83,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
       "description": "Create a phone light show for weddings, clubs and corporate events. Try the CrowdPixel Lite demo and control synchronised effects from the web console.",
-      "serviceType": "Synchronised phone light shows",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Event organisers, agencies and venues"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite at a live event",
-      "description": "Guests’ phone screens light up in sync to create a shared light show across the venue.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "en",
-      "url": "https://crowdpixel.es/lite/en/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to use CrowdPixel Lite",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Display the QR code",
-          "text": "Display it on the main screen, on tables or at the entrance. The audience scans the QR code and joins in seconds, with no LED wristbands or DMX desk."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Rehearse before doors open",
-          "text": "Use the web console on your computer or tablet to choose effects, divide the venue into up to three zones and test the full sequence in rehearsal mode before anyone arrives."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Launch the moment",
-          "text": "When the beat drops, the speaker walks on or the toast begins, press a button. Every screen lights up together at full brightness and the whole room comes alive in one colour."
-        }
-      ]
+      "serviceType": "Synchronised phone light shows"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/en/#webpage",
       "url": "https://crowdpixel.es/lite/en/",
+      "name": "CrowdPixel Lite | Phone light shows for weddings and events",
+      "description": "Create a phone light show for weddings, clubs and corporate events. Try the CrowdPixel Lite demo and control synchronised effects from the web console.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/en/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Event organisers, agencies and venues"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/en/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/en/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -173,6 +148,65 @@
             "@type": "Answer",
             "text": "No. Anyone on your team can run it from a computer or tablet using the web console, rehearsal mode and activation script. If you prefer to delegate, add a remote Dalston Labs operator."
           }
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/lite/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/en/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite at a live event",
+      "description": "Guests’ phone screens light up in sync to create a shared light show across the venue.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/en/#video",
+      "inLanguage": "en",
+      "url": "https://crowdpixel.es/lite/en/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to use CrowdPixel Lite",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Display the QR code",
+          "text": "Display it on the main screen, on tables or at the entrance. The audience scans the QR code and joins in seconds, with no LED wristbands or DMX desk."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Rehearse before doors open",
+          "text": "Use the web console on your computer or tablet to choose effects, divide the venue into up to three zones and test the full sequence in rehearsal mode before anyone arrives."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Launch the moment",
+          "text": "When the beat drops, the speaker walks on or the toast begins, press a button. Every screen lights up together at full brightness and the whole room comes alive in one colour."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/en/#howto",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/en/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/en/"
         }
       ]
     }

@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Sponsored phone light shows for DJs and clubs",
-          "item": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/en/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Sell a sponsored moment at your next DJ night. Light up the crowd’s phones in the sponsor’s colours and share a connection report after the show.",
-      "serviceType": "Synchronised phone light shows",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "DJs, club promoters and venue managers"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite at a live event",
-      "description": "Guests’ phone screens light up in sync to create a shared light show across the venue.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "en",
-      "url": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to trigger a wave of light from the DJ booth",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Get the QR code in sight",
-          "text": "Display it at the door, at the bar and on the venue screens. Guests scan it to join the CrowdPixel Lite app before your chosen track."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Set up the wave",
-          "text": "Use the web console to divide the room into up to three zones on a paid plan. Rehearse a wave that travels from the booth to the back of the dance floor."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Hit the cue",
-          "text": "Ask for phones up during the breakdown. When the bass drops, you or a crew member can trigger the effect from a laptop or tablet."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Create a phone light show for weddings, clubs and corporate events. Try the CrowdPixel Lite demo and control synchronised effects from the web console.",
+      "serviceType": "Synchronised phone light shows"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#webpage",
       "url": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/",
+      "name": "Sponsored phone light shows for DJs and clubs | CrowdPixel Lite",
+      "description": "Sell a sponsored moment at your next DJ night. Light up the crowd’s phones in the sponsor’s colours and share a connection report after the show.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/en/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "DJs, club promoters and venue managers"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Estimate how many phones will connect at once. If you expect 300, CLUB supports up to 350 simultaneous connections. If all 500 guests join with one phone each, choose STAGE for up to 1,000."
           }
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/lite/luces-discotecas-fiestas-dj/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite at a live event",
+      "description": "Guests’ phone screens light up in sync to create a shared light show across the venue.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#video",
+      "inLanguage": "en",
+      "url": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to trigger a wave of light from the DJ booth",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Get the QR code in sight",
+          "text": "Display it at the door, at the bar and on the venue screens. Guests scan it to join the CrowdPixel Lite app before your chosen track."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Set up the wave",
+          "text": "Use the web console to divide the room into up to three zones on a paid plan. Rehearse a wave that travels from the booth to the back of the dance floor."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Hit the cue",
+          "text": "Ask for phones up during the breakdown. When the bass drops, you or a crew member can trigger the effect from a laptop or tablet."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#howto",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sponsored phone light shows for DJs and clubs",
+          "item": "https://crowdpixel.es/lite/en/nightclub-dj-phone-light-show/"
         }
       ]
     }

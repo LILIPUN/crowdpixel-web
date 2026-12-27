@@ -36,7 +36,9 @@
       "areaServed": "España",
       "brand": {
         "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
         "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
         "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
       },
       "contactPoint": {
@@ -59,29 +61,6 @@
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "CrowdPixel",
-          "item": "https://crowdpixel.es/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "CrowdPixel Lite",
-          "item": "https://crowdpixel.es/lite/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Phone light shows for corporate events",
-          "item": "https://crowdpixel.es/lite/en/corporate-event-light-show/"
-        }
-      ]
-    },
-    {
       "@type": "Service",
       "@id": "https://crowdpixel.es/lite/en/#service",
       "name": "CrowdPixel Lite",
@@ -89,48 +68,38 @@
       "provider": {
         "@id": "https://crowdpixel.es/#organization"
       },
-      "description": "Bring delegates into your conference or awards ceremony with synchronised phone lights. Rehearse with five phones and run the effect from the web console.",
-      "serviceType": "Synchronised phone light shows",
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Event agencies, internal communications teams and conference organisers"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "CrowdPixel Lite at a live event",
-      "description": "Guests’ phone screens light up in sync to create a shared light show across the venue.",
-      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
-      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
-      "duration": "PT35.008S",
-      "uploadDate": "2026-12-27",
-      "inLanguage": "en",
-      "url": "https://crowdpixel.es/lite/en/corporate-event-light-show/"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Phone light shows for corporate events",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Invite delegates during the break",
-          "text": "Display the QR code as people return from coffee. Ask them to join the CrowdPixel Lite app before the speaker takes the stage."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Rehearse at the control desk",
-          "text": "With a paid event plan, set up to three zones and test connectivity at the back of the room. Agree on a cue line with the speaker."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Trigger the effect",
-          "text": "Start the colour change from a laptop or tablet on the cue line. Download the connection report for your client after the event."
-        }
-      ]
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Create a phone light show for weddings, clubs and corporate events. Try the CrowdPixel Lite demo and control synchronised effects from the web console.",
+      "serviceType": "Synchronised phone light shows"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#webpage",
       "url": "https://crowdpixel.es/lite/en/corporate-event-light-show/",
+      "name": "Phone light shows for corporate events | CrowdPixel Lite",
+      "description": "Bring delegates into your conference or awards ceremony with synchronised phone lights. Rehearse with five phones and run the effect from the web console.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/lite/en/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Event agencies, internal communications teams and conference organisers"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#howto"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -179,6 +148,71 @@
             "@type": "Answer",
             "text": "Paid plans include a PDF connection report. Pair it with session attendance and distinguish connected devices from people in the room."
           }
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/lite/luces-eventos-corporativos/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "CrowdPixel Lite at a live event",
+      "description": "Guests’ phone screens light up in sync to create a shared light show across the venue.",
+      "thumbnailUrl": "https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg",
+      "contentUrl": "https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4",
+      "duration": "PT35.008S",
+      "uploadDate": "2026-12-27",
+      "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#video",
+      "inLanguage": "en",
+      "url": "https://crowdpixel.es/lite/en/corporate-event-light-show/"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Phone light shows for corporate events",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Invite delegates during the break",
+          "text": "Display the QR code as people return from coffee. Ask them to join the CrowdPixel Lite app before the speaker takes the stage."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Rehearse at the control desk",
+          "text": "With a paid event plan, set up to three zones and test connectivity at the back of the room. Agree on a cue line with the speaker."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Trigger the effect",
+          "text": "Start the colour change from a laptop or tablet on the cue line. Download the connection report for your client after the event."
+        }
+      ],
+      "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#howto",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/lite/en/corporate-event-light-show/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CrowdPixel Lite",
+          "item": "https://crowdpixel.es/lite/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phone light shows for corporate events",
+          "item": "https://crowdpixel.es/lite/en/corporate-event-light-show/"
         }
       ]
     }
