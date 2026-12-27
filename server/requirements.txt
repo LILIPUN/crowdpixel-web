@@ -1,0 +1,2 @@
+stripe==17.2.0
+qrcode[png]==8.3.1
