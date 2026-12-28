@@ -142,9 +142,11 @@ def render(en):
     h = re.sub(r'<link [^>]+https://fonts\.[^>]+>\n?', '', h)
     context_css = '<link rel="stylesheet" href="/assets/context-2d.css">'
     h = h.replace(context_css, '<link rel="stylesheet" href="/lite/assets/fonts.css">\n' + context_css)
+    sports_link = ('<a href="/en/sports-fan-engagement/">Digital tifos without LED wristbands</a>' if en else
+                   '<a href="/fan-engagement-deportivo/">Tifos digitales sin pulseras LED</a>')
     video_label = 'See how phones light up the stands' if en else 'Ver cómo se ilumina la grada con móviles'
     h = re.sub(r'(<p class="context-link" data-show-links><a href="[^"]+">).*?</p>',
-               lambda m: m[1] + video_label + '</a></p>', h)
+               lambda m: m[1] + video_label + '</a>' + sports_link + '</p>', h)
     h = re.sub(r'(?<=")(?:\.\./)?assets/', '/assets/', h)
     h = h.replace("url('assets/", "url('/assets/")
     return h
