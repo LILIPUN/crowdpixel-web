@@ -13,6 +13,7 @@ COPY lite /usr/share/nginx/html/lite
 COPY alternativa-pulseras-led /usr/share/nginx/html/alternativa-pulseras-led
 COPY luces-moviles-conciertos /usr/share/nginx/html/luces-moviles-conciertos
 COPY activaciones-marca-eventos /usr/share/nginx/html/activaciones-marca-eventos
+COPY tu-logo-en-la-grada /usr/share/nginx/html/tu-logo-en-la-grada
 COPY en /usr/share/nginx/html/en
 
 # Configuración de nginx (gzip, cache de assets, soporte de vídeo por rangos)

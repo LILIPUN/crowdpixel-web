@@ -60,7 +60,8 @@ LITE_EVENTS = (
     'lite/conciertos-salas-pequenas/',
     'lite/en/small-venue-concerts/',
 )
-SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS)
+LOGO_GRADA = ('tu-logo-en-la-grada/', 'en/your-logo-in-the-stands/')
+SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS, *LOGO_GRADA)
 
 
 def sitemap():
