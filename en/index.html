@@ -1,15 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link rel="canonical" href="https://crowdpixel.es/en/">
-<link rel="alternate" hreflang="es" href="https://crowdpixel.es/">
-<link rel="alternate" hreflang="en" href="https://crowdpixel.es/en/">
-<link rel="alternate" hreflang="x-default" href="https://crowdpixel.es/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,300;1,400;1,700;1,800&amp;display=swap" rel="stylesheet">
+<link href="https://crowdpixel.es/" hreflang="es" rel="alternate"/>
+<link href="https://crowdpixel.es/en/" hreflang="en" rel="alternate"/>
+<link href="https://crowdpixel.es/" hreflang="x-default" rel="alternate"/>
+<link href="/assets/fonts/home.css" rel="stylesheet"/>
 <style>
 :root{
   --mint:#2FDCC0;
@@ -86,7 +85,7 @@ a{text-decoration:none;color:inherit}
 .burger span{width:26px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
 
 /* ============ SCROLL VIDEO HERO ============ */
-.scroll-video-hero{height:520vh;position:relative}
+.scroll-video-hero{height:352vh;position:relative}
 .scroll-video-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
 .scroll-video-sticky video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .hero-content{
@@ -334,6 +333,7 @@ img.zoomable:hover{filter:brightness(1.08)}
   .foot-top{grid-template-columns:1fr}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .hero-content{padding:125px 6vw 72px}
+  .scroll-video-hero{height:100vh}
   .scroll-hint{display:none}
   .nav-logo img{height:54px}
   .nav.scrolled .nav-logo img{height:46px}
@@ -361,12 +361,87 @@ img.zoomable:hover{filter:brightness(1.08)}
 }
 </style>
 <noscript><style>.reveal,.reveal-x{opacity:1;transform:none}</style></noscript>
-<link rel="stylesheet" href="../assets/concept-spot.css?v=2"><!-- seo:start -->
+<link href="/assets/concept-spot.css?v=2" rel="stylesheet"/><style id="context-links">main .context-link{margin:28px 0 0;font-size:1rem;line-height:1.6;color:var(--muted)}main .context-link a{color:var(--mint-bright);text-decoration:underline;text-underline-offset:.2em}@media(max-width:768px){.hero-dalston{bottom:18px;right:6vw}.hero-content{padding-block:94px 100px}.hero-actions{gap:12px;margin-top:24px}.hero-inner{min-width:0;max-width:100%}}@media(max-width:768px) and (max-height:740px){.hero-eyebrow{margin-bottom:14px}.hero-sub{margin-top:16px}.hero-actions{margin-top:16px;gap:8px}.hero-actions .btn{padding:12px 18px}.hero-dalston img{height:44px}.hero-content{padding-block:85px 70px}}@media(max-width:768px) and (max-height:640px){.hero-content h1{font-size:1.85rem}.hero-actions .btn{font-size:.76rem;padding:10px 14px}.hero-sub{line-height:1.4}.hero-dalston{bottom:10px}.hero-eyebrow{letter-spacing:.17em}}</style><style id="seo-footer">
+@media(min-width:1025px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1.28fr .79fr 1.14fr 1fr;gap:clamp(22px,2.4vw,40px)}
+}
+@media(min-width:769px) and (max-width:1024px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1fr 1fr}
+}
+footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style><link href="/assets/context-2d.css" rel="stylesheet"/>
+<style>.hero-content{background:linear-gradient(90deg,rgba(0,17,18,.73),rgba(0,17,18,.58) 43%,rgba(0,0,0,.35) 74%)}h1,.title,.final h2{text-wrap:balance}#concepto h2 .thin{display:block}@media(max-width:768px){.hero-content{background:linear-gradient(90deg,rgba(0,17,18,.74),rgba(0,17,18,.42))}}.concept-img::after{pointer-events:none}.tech-diagram img{height:auto} .hero-content h1 .thin{font-size:.77em;font-weight:200} @media(max-height:820px) and (min-width:769px){.hero-content h1{font-size:clamp(2rem,6.6vh,3.8rem)}} @media(max-width:768px) and (max-height:740px){.hero-content h1{font-size:clamp(1.48rem,4.35vh,2.1rem)}.hero-sub{font-size:.94rem}}</style><style>
+ #efectos .grid6{margin-top:34px}
+ #efectos .fx{padding:0;display:flex;flex-direction:column}
+ #efectos .clip{cursor:pointer;position:relative;display:block;padding:0;width:100%;border:0;background:#05100f;color:white;font:inherit;text-align:left}
+ #efectos video{width:100%;height:auto;aspect-ratio:1;display:block}
+ #efectos .clip:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}
+ .fx-text{padding:22px 24px 26px}
+ .fx-text h3{margin:0 0 7px}
+ .fx-mark,.fx-play{position:absolute;background:rgba(4,14,18,.84);border:1px solid #ffffff59;border-radius:99px;display:grid;place-items:center}
+ .fx-mark{top:16px;left:16px;font-weight:600;letter-spacing:.04em;font-size:.74rem;padding:6px 12px}
+ .fx-play{bottom:16px;right:16px;width:44px;height:44px;background:linear-gradient(120deg,var(--mint),var(--blue))}
+ .fx-play:before{content:"";border:7px solid transparent;border-left:11px solid #071a1a;margin-right:-10px}
+ .clip[aria-pressed=true] .fx-play:before{width:5px;height:14px;border:solid #071a1a;border-width:0 4px;margin:0}
+ @media(prefers-reduced-motion:reduce){#efectos .fx:hover{transform:none}}
+ </style><style>.step-img .clip{display:block;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#05100f;position:relative}.step-img video{display:block;width:100%;height:100%;object-fit:cover}.step-img .clip:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}.step-img .step-n{pointer-events:none}</style><style>
+ #app{padding-block:clamp(90px,9vw,125px)}
+ #app .gallery-img{position:relative;padding:0;margin-top:32px;max-width:100%;width:min(1144px,126vh);border:1px solid var(--mint);scroll-margin-top:82px}
+ #app video{aspect-ratio:16/9}
+ #app .lead{max-width:820px}
+ #app .intro-start{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);white-space:nowrap;cursor:pointer}
+ #app .intro-start[hidden]{display:none}
+ @media(max-width:600px){#app .intro-start{bottom:7%;left:5%;transform:none;font-size:.68rem;padding:9px 11px}}
+ </style><style>main .day {
+ --ink:#082e2c;--muted:#315655;--mint:#006e62;--mint-bright:#00776a;--line:#c5e1dc;
+ color:var(--ink);background:#f5fcfa;
+}
+main .day h2,main .day h3,main .day tbody td:first-child{color:var(--ink)}
+main .day h2 .thin{font-weight:300;color:var(--mint-bright)}
+main .day .eyebrow:before,main .day .feat .dot{background:#12bba0}
+main .day .lead,main .day .concept p,main .day .card p,main .day td.old{font-weight:400}
+main .day .btn-primary,.day .video-accent{--mint:#2fdcc0}
+main .day :is(.feat,.tag){background:#e1f7f1;border-color:#a9dfd4}
+main .day :is(.feat,.tag):hover{background:#8ff0dc}
+main .day :is(.card,.compare,.tech-diagram,.concept-img,.gallery-img){box-shadow:0 18px 48px -16px #073e392f}
+main .day .card,main .day .compare{background:white}
+main .day .card:hover{border-color:#38c9ad}
+main .day a:not(.btn):hover{color:#004f49}
+#app.day{background:radial-gradient(ellipse at 98% 0%,#ccf6ec,transparent 58%),#fbfefd}
+#app.day .gallery-img{border:0;background:#05100f}
+#concepto.day{background:linear-gradient(145deg,#e1f9f3,#fff 62%,#eef8ff)}
+#concepto.day .concept-img:after{box-shadow:inset 0 0 0 1px #2fdcc0}
+#tecnologia.day{background:linear-gradient(175deg,#fff,#e3f7f4)}
+#tecnologia.day .tech-diagram{padding:0;border:0}
+#comparativa.day{margin-top:0;background:#f1faf9}
+#comparativa thead th{background:#dbf3ee}
+#comparativa thead th.cp{background:#a2e8d9;color:#083b35}
+#comparativa td.cp{background:#effbf8;color:#006658}
+#comparativa tr:hover td.cp{background:#daf6ee}
+#contacto.day{background:linear-gradient(135deg,#dff9f3,#f9fdfc 50%,#e0f6f7)}
+#contacto.day:before{display:none}
+#contacto.day :is(input,textarea){background:#fff;border-color:#9fcac3;font-weight:400}
+#contacto.day :is(input,textarea):focus{border-color:#00776a}
+#contacto.day .form-note,#contacto.day ::placeholder{color:#466662;font-weight:400}
+#rol h2 .thin,#efectos h2 .thin,#beneficios h2 .thin{font-weight:200}
+.fans-link{font:600 .9rem Montserrat,sans-serif;background:none;border:none;color:var(--mint-bright);cursor:pointer;margin-top:18px;position:relative;z-index:2}
+#fanplay{margin:auto;padding:0;background:var(--bg);color:white;border:1px solid #2fdcc07d;border-radius:20px;max-width:min(90vw,74vh,600px)}
+#fanplay::backdrop{background:#03100ede}
+#fanplay video{display:block;width:100%;aspect-ratio:1}
+#fanplay div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;font-size:.95rem}
+#fanplay button{background:transparent;color:var(--mint);font-size:26px;cursor:pointer;border:none;padding:0 6px}
+@media(max-width:680px){
+ #comparativa table{min-width:0;table-layout:fixed}
+ #comparativa td,#comparativa th{padding:13px 7px;font-size:clamp(.72rem,2.9vw,.9rem);line-height:1.45;overflow-wrap:anywhere;hyphens:auto}
+ #comparativa th:first-child{width:29%}
+ main .day .tag,main .day .feat{padding:9px 13px}
+}
+</style><script defer="" src="/assets/measurement.js"></script><!-- seo:start -->
 <title>CrowdPixel | Smartphone light shows for live events</title>
 <link rel="preload" href="/assets/seo/hero.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/seo/icon-192.png">
-<link rel="apple-touch-icon" href="/assets/seo/icon-180.png">
+<link rel="icon" href="/favicon.ico?v=phones" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/seo/icon-192.png?v=phones">
+<link rel="apple-touch-icon" href="/assets/seo/icon-180.png?v=phones">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="description" content="Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.">
 <meta property="og:title" content="CrowdPixel | Smartphone light shows for live events">
@@ -468,7 +543,7 @@ img.zoomable:hover{filter:brightness(1.08)}
           "name": "What is CrowdPixel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CrowdPixel synchronises the audience’s phone screens to create a light show. Each section of the stands can light up in a different colour, for example."
+            "text": "CrowdPixel synchronises fans’ phone screens to create light shows. With each seat mapped, the phones can form a moving image together."
           }
         },
         {
@@ -510,18 +585,18 @@ img.zoomable:hover{filter:brightness(1.08)}
       "step": [
         {
           "@type": "HowToStep",
-          "name": "Scan",
-          "text": "The QR code appears on screens, tickets, signage or sponsor materials. Scanning it takes attendees straight into the web experience."
+          "name": "Seat QR code",
+          "text": "For detailed lettering, shapes or colour patterns, we place a unique QR code on each seat."
         },
         {
           "@type": "HowToStep",
-          "name": "Find my zone",
-          "text": "The system assigns each attendee to a zone using a real venue map, where they select their location."
+          "name": "CrowdPixel app",
+          "text": "Fans scan their code, download or open the CrowdPixel app and confirm their section, row and seat."
         },
         {
           "@type": "HowToStep",
-          "name": "…And become part of the show",
-          "text": "The audience comes alive within the show, watching their phones become part of a living collective image."
+          "name": "Light cue",
+          "text": "On cue, each phone lights up in its assigned colour."
         }
       ],
       "@id": "https://crowdpixel.es/en/#howto",
@@ -530,318 +605,271 @@ img.zoomable:hover{filter:brightness(1.08)}
   ]
 }</script>
 <!-- seo:end -->
-<style id="context-links">main .context-link{margin:28px 0 0;font-size:1rem;line-height:1.6;color:var(--muted)}main .context-link a{color:var(--mint-bright);text-decoration:underline;text-underline-offset:.2em}@media(max-width:768px){.hero-dalston{bottom:18px;right:6vw}.hero-content{padding-block:94px 100px}.hero-actions{gap:12px;margin-top:24px}.hero-inner{min-width:0;max-width:100%}}@media(max-width:768px) and (max-height:740px){.hero-eyebrow{margin-bottom:14px}.hero-sub{margin-top:16px}.hero-actions{margin-top:16px;gap:8px}.hero-actions .btn{padding:12px 18px}.hero-dalston img{height:44px}.hero-content{padding-block:85px 70px}}@media(max-width:768px) and (max-height:640px){.hero-content h1{font-size:1.85rem}.hero-actions .btn{font-size:.76rem;padding:10px 14px}.hero-sub{line-height:1.4}.hero-dalston{bottom:10px}.hero-eyebrow{letter-spacing:.17em}}</style><style id="seo-footer">
-@media(min-width:1025px){
- footer .foot-top,footer .footer-top{grid-template-columns:1.28fr .79fr 1.14fr 1fr;gap:clamp(22px,2.4vw,40px)}
-}
-@media(min-width:769px) and (max-width:1024px){
- footer .foot-top,footer .footer-top{grid-template-columns:1fr 1fr}
-}
-footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-</style><script defer src="/assets/measurement.js"></script><link rel="stylesheet" href="/assets/context-2d.css">
 </head>
 <body>
-
 <!-- ============ NAV ============ -->
 <header><nav class="nav" id="nav">
-  <div class="container">
-    <a href="#top" class="nav-logo"><img src="../assets/LOGO%20CROWDPIXEL%204.png" alt="CrowdPixel" width="1672" height="500"></a>
-    <div class="nav-links" id="navLinks">
-      <a href="#como">How it works</a>
-      <a href="#tecnologia">Technology</a>
-      <a href="#comparativa">Comparison</a>
-      <a class="nav-lite" href="/lite/en/">LITE</a>
-      <a href="https://console.crowdpixel.es" target="_blank" rel="noopener" class="nav-cta">Client area</a>
-    </div>
-    <div class="home-language-switch" aria-label="Language"><a class="language-link" href="/" lang="es" hreflang="es" aria-label="Español">ES</a><a class="language-link" href="/en/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a></div>
-    <div class="burger" id="burger" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></div>
-  </div>
+<div class="container">
+<a class="nav-logo" href="#top"><img alt="CrowdPixel" height="500" src="/assets/LOGO%20CROWDPIXEL%204.png" width="1672"/></a>
+<div class="nav-links" id="navLinks">
+<a href="#beneficios">Ideas</a>
+<a href="#tecnologia">Technology</a>
+<a href="#comparativa">Show formats</a>
+<a class="nav-lite" href="/lite/en/">LITE</a>
+<a class="nav-cta" href="https://console.crowdpixel.es" rel="noopener noreferrer" target="_blank">Client area</a>
+</div>
+<div aria-label="Language" class="home-language-switch"><a aria-label="Español" class="language-link" href="/" hreflang="es" lang="es">ES</a><a aria-current="page" aria-label="English" class="language-link" href="/en/" hreflang="en" lang="en">EN</a></div>
+<div aria-controls="navLinks" aria-expanded="false" aria-label="Open menu" class="burger" id="burger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+</div>
 </nav></header>
 <main>
-
 <span id="top"></span>
-
 <!-- ============ HERO SCROLL VIDEO ============ -->
 <section class="scroll-video-hero" id="scroll-hero">
-  <div class="scroll-video-sticky">
-    <video id="heroVideo" src="../assets/VIDEO%20HERO%204.mp4" playsinline muted preload="metadata" width="1920" height="1080" poster="/assets/seo/hero.webp"></video>
-    <div class="hero-content">
-      <div class="hero-inner">
-        <span class="hero-eyebrow">No wristbands · No sign-up</span>
-        <h1>Your audience wants more than a seat.<span class="thin">They want to be part of the show.</span></h1>
-        <p class="hero-sub">The chorus kicks in and a wave of light sweeps across the stands. With CrowdPixel, fans scan a QR code and their phone screens light up together.</p>
-        <div class="hero-actions">
-          <a href="#como" class="btn btn-primary">How it works</a>
-          <a href="#contacto" class="btn btn-ghost">Tell us about your event</a>
-        </div>
-      </div>
-    </div>
-    <a href="https://www.dalstonlabs.es" target="_blank" rel="noopener" class="hero-dalston"><img src="../assets/logos/logo%20dalston%20labs%20turquesa.png" alt="Powered by Dalston Labs" width="1448" height="1086"></a>
-    <div class="scroll-hint"><span class="mouse"></span>Scroll</div>
-    <div class="scroll-progress-bar"><div class="scroll-progress-fill" id="progressFill"></div></div>
-  </div>
+<div class="scroll-video-sticky">
+<video height="1080" id="heroVideo" muted="" playsinline="" poster="/assets/seo/hero.webp" preload="metadata" src="/assets/VIDEO%20HERO%204.mp4" width="1920"></video>
+<div class="hero-content">
+<div class="hero-inner">
+<span class="hero-eyebrow">One person, one pixel</span>
+<h1>Imagine a screen made of thousands of people. <span class="thin">Now imagine what you could do with it.</span></h1><p class="hero-sub">Let the crowd pulse to the beat, light up in team colours or draw your logo. Every phone is a pixel.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#app">▶ Watch video · 38s</a>
+<a class="btn btn-ghost" href="#contacto">Tell us about your event</a>
+</div>
+</div>
+</div>
+<a class="hero-dalston" href="https://www.dalstonlabs.es" rel="noopener noreferrer" target="_blank"><img alt="Powered by Dalston Labs" height="1086" src="/assets/logos/logo%20dalston%20labs%20turquesa.png" width="1448"/></a>
+<div class="scroll-hint"><span class="mouse"></span>Scroll</div>
+<div class="scroll-progress-bar"><div class="scroll-progress-fill" id="progressFill"></div></div>
+</div>
+</section><section class="pad gallery day" id="app">
+<div class="container" id="como">
+<span class="eyebrow">CrowdPixel in 38 seconds</span>
+<h2 class="title d1">What is <span class="thin">CrowdPixel?</span></h2>
+<p class="lead d2">CrowdPixel turns the crowd’s phones into a synchronised light show. Watch one fan choose his section and join a wave of light that sweeps through the stands.</p>
+<div class="gallery-img d2"><video aria-label="What is CrowdPixel? Section-based show" controls="" playsinline="" poster="/video/intro-en.jpg" preload="metadata" src="/assets/CROWDPIXEL_SPOT_EN.mp4" style="width:100%;display:block;border-radius:20px"><track kind="captions" label="English" src="/video/crowdpixel-en.vtt" srclang="en"/></video><button class="btn btn-primary intro-start" type="button">▶ Play · 0:38</button></div>
+<p class="context-link"><a href="/en/video/concert-phone-light-show/">Explore the video by chapter</a> · <a href="#efectos">Explore the effects</a></p></div>
+</section><section class="pad bg-alt" id="beneficios">
+<div class="container">
+<span class="eyebrow reveal">Ideas for your event</span>
+<h2 class="title reveal d1">Six ways to <span class="thin">put the crowd centre stage.</span></h2>
+<div class="grid6">
+<div class="card reveal d1">
+<div class="num">01</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 18V5l12-3v13M9 5l12-3M9 18a3 3 0 1 1-3-3h3M21 15a3 3 0 1 1-3-3h3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The encore</h3>
+<p>The artist steps back from the mic. As the crowd sings the chorus, light travels from the front row to the back.</p>
+</div>
+<div class="card reveal d2">
+<div class="num">02</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 21V3l6 2-6 3M20 21V3l-6 2 6 3M8 13h8m-3-3 3 3-3 3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>Rival chants</h3>
+<p>The announcer gives each side a turn to sing. As the chant begins, that section lights up in its team’s colours.</p>
+<button aria-controls="fanplay" aria-haspopup="dialog" class="fans-link" type="button">▶ Watch the face-off · 0:04</button></div>
+<div class="card reveal d3">
+<div class="num">03</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3a4 4 0 0 1-8 0Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The kit reveal</h3>
+<p>A gradient sweeps through the stands. By the time the team walks out, the stadium is wearing the new kit colours.</p>
+</div>
+<div class="card reveal d1">
+<div class="num">04</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 2h6m-3 0v3m6 2 2-2M12 9v5l3 2M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The countdown</h3>
+<p>Ten seconds before the entrance, each pulse grows brighter. At zero, the entire venue lights up in white.</p>
+</div>
+<div class="card reveal d2">
+<div class="num">05</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M2 8h20v4H2ZM4 12v9h16v-9M12 8v13M12 8Q3 8 6 4t6 4q9 0 6-4t-6 4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The winning section</h3>
+<p>You run the prize draw and tell us where the winner is sitting. As you announce the prize, we light up their section.</p>
+</div>
+<div class="card reveal d3">
+<div class="num">06</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 5 1.8 7L12 18l-6.3 3.5 1.8-7-5.5-5L9 9Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The sponsor reveal</h3>
+<p>The campaign colours merge into a shape. If the seating layout allows, the sponsor’s logo appears across the stands.</p>
+</div>
+</div><p class="context-link">Each idea depends on your venue and expected participation. <a href="#rol">Explore the feasibility study →</a></p>
+<div class="stats">
+<div class="stat"><div class="n" data-count="1">1</div><div class="l">Phone per person</div></div>
+<div class="stat"><div class="n" data-count="0">0</div><div class="l">Wristbands</div></div>
+<div class="stat"><div class="n" data-count="2">2</div><div class="l">Ways to join</div></div>
+<div class="stat"><div class="n" data-count="1">1</div><div class="l">Bespoke show</div></div>
+</div>
+<p class="context-link">Want to run it yourself? Rehearse with five phones using <a href="/lite/en/">CrowdPixel Lite</a>.</p></div>
 </section>
-
 <!-- ============ CONCEPTO ============ -->
-<section class="pad" id="concepto">
-  <div class="container split">
-    <div class="concept">
-      <span class="eyebrow reveal">The concept</span>
-      <h2 class="title reveal d1">The show begins <span class="thin">when your audience shines.</span></h2>
-      <p class="reveal d2">Your event’s biggest screen isn’t on a wall.<br><strong>It’s sitting in the stands.</strong></p>
-      <p class="reveal d2">CrowdPixel activates thousands of phones at once, turning the audience into a living canvas of light, emotion and shareable content: waves of colour, strobes, countdowns, rhythmic visuals and branded effects designed to be filmed, shared and remembered.</p>
-      <p class="reveal d3">Lightweight technology with a powerful collective impact, without adding audience hardware or turning your activation into a complex logistics operation.</p>
-      <div class="tags reveal d3">
-        <span class="tag">More impact</span>
-        <span class="tag">Less logistics</span>
-        <span class="tag">More brand value</span>
-      </div>
-    </div>
-    <div class="concept-img reveal-x">
-      <span class="video-accent"></span>
-      <video src="../assets/CROWDPIXEL_SPOT_EN.mp4" autoplay loop playsinline width="1920" height="1080" preload="metadata"></video><button type="button" class="spot-sound" data-sound-toggle data-audible="false" aria-pressed="false" aria-label="Enable video sound"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-cross" d="m16 9 6 6m0-6-6 6"/></svg><span>SOUND ON</span></button>
-    </div>
-  <p class="context-link" data-show-links><a href="/en/video/concert-phone-light-show/">See how a wave of light sweeps through the stands</a><a href="/en/your-logo-in-the-stands/">Your logo in the stands</a></p></div>
+<section class="pad day" id="concepto">
+<div class="container split">
+<div class="concept">
+<span class="eyebrow reveal">Brand Experience</span>
+<h2 class="title reveal d1">What if thousands of fans <span class="thin">starred in your next campaign?</span></h2>
+<p class="reveal d2">The lights go down. A line of light crosses the stands. It bends, splits and suddenly <strong>the fans are drawing your logo.</strong></p>
+<p class="reveal d2">We design the sequence around your cue, from the team’s entrance to the final encore. A verified seating plan gives each phone its place in the picture.</p>
+<p class="reveal d3 context-link"><strong>Visual simulation.</strong> Detail and movement depend on the venue, how many people take part and where they sit. Each design requires a <a href="#rol">feasibility study</a>.</p>
+<div class="tags reveal d3">
+<span class="tag">Moving logo</span>
+<span class="tag">Brand colours</span>
+<span class="tag">Custom show</span>
+</div>
+</div>
+<div class="concept-img reveal-x">
+<span class="video-accent"></span>
+<video autoplay="" height="1080" loop="" playsinline="" poster="/assets/logo-grada/LOGO.jpg" preload="metadata" src="/assets/logo-grada/CrowdPixel-LOGO-EN.mp4" width="1920"></video><button aria-label="Enable video sound" aria-pressed="false" class="spot-sound" data-audible="false" data-sound-toggle="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"></path><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path><path class="sound-cross" d="m16 9 6 6m0-6-6 6"></path></svg><span>SOUND ON</span></button>
+</div>
+<p class="context-link" data-show-links=""><a href="/en/your-logo-in-the-stands/">See how your logo comes to life in the stands →</a></p></div>
 </section>
-
 <!-- ============ PARALLAX BAND ============ -->
 <section class="band" id="band">
-  <div class="band-bg" data-parallax style="background-image:url(&#x27;/assets/chica.png&#x27;)"></div>
-  <div class="container">
-    <h2 class="reveal">Invisible integration,<span class="thin">unforgettable impact.</span></h2>
-  </div>
+<div class="band-bg" data-parallax="" style="background-image:url('/assets/chica.png')"></div>
+<div class="container">
+<h2 class="reveal">One crowd. Thousands of voices. <span class="thin">One heartbeat.</span></h2>
+</div>
 </section>
-
 <!-- ============ BENEFICIOS ============ -->
-<section class="pad bg-alt" id="beneficios">
-  <div class="container">
-    <span class="eyebrow reveal">Why CrowdPixel</span>
-    <h2 class="title reveal d1">Six reasons to <span class="thin">activate your audience.</span></h2>
-    <div class="grid6">
-      <div class="card reveal d1">
-        <div class="num">01</div>
-        <svg class="ic" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <h3>Quick to launch</h3>
-        <p>Your activation is ready in under 15 days from approval.</p>
-      </div>
-      <div class="card reveal d2">
-        <div class="num">02</div>
-        <svg class="ic" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
-        <h3>No expensive devices</h3>
-        <p>No wristbands to hand out or collect. Just each attendee’s smartphone.</p>
-      </div>
-      <div class="card reveal d3">
-        <div class="num">03</div>
-        <svg class="ic" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-1 9-9-3-3-9 9-1 4z"/><path d="M14 6l3 3"/></svg>
-        <h3>100% customisable</h3>
-        <p>Branding, activations, competitions and interactive experiences across venue zones.</p>
-      </div>
-      <div class="card reveal d1">
-        <div class="num">04</div>
-        <svg class="ic" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l3-4 3 2 4-6"/></svg>
-        <h3>Efficient production</h3>
-        <p>Less operational complexity. More visual impact at every moment.</p>
-      </div>
-      <div class="card reveal d2">
-        <div class="num">05</div>
-        <svg class="ic" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><path d="M15 19c0-2 1-3.4 3-3.4S21 17 21 19"/></svg>
-        <h3>Scalable</h3>
-        <p>From corporate events to arenas and major festivals.</p>
-      </div>
-      <div class="card reveal d3">
-        <div class="num">06</div>
-        <svg class="ic" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11v2a1 1 0 0 0 1 1h3l4 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
-        <h3>Ready for sponsors. Built to measure.</h3>
-        <p>Branded moments, calls to action and a post-event report with real metrics.</p>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="n" data-count="15" data-suffix="">15</div><div class="l">Days to launch</div></div>
-      <div class="stat"><div class="n" data-count="0" data-prefix="" data-text="0">0</div><div class="l">Audience hardware</div></div>
-      <div class="stat"><div class="n" data-count="3" data-suffix="">3</div><div class="l">Steps for attendees</div></div>
-      <div class="stat"><div class="n" data-text="∞">∞</div><div class="l">Phones that can be synchronised</div></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ CÓMO FUNCIONA ============ -->
-<section class="pad" id="como">
-  <div class="container">
-    <span class="eyebrow reveal">How it works</span>
-    <h2 class="title reveal d1">Three steps to make every spectator part of <span class="thin">a living light show.</span></h2>
-    <p class="lead reveal d2">From QR code to show, with direct access to the event.<br>Simple for attendees. A new creative layer for agencies.</p>
-    <div class="steps">
-      <div class="step reveal d1">
-        <div class="step-img"><span class="step-n">1</span><img src="../assets/paso%201.png" alt="QR code scan" width="496" height="456" loading="lazy" decoding="async"></div>
-        <h3>Scan</h3>
-        <p>The QR code appears on screens, tickets, signage or sponsor materials. Scanning it takes attendees straight into the web experience.</p>
-      </div>
-      <div class="step reveal d2">
-        <div class="step-img"><span class="step-n">2</span><img src="../assets/paso%202.png" alt="Zone selection" width="492" height="456" loading="lazy" decoding="async"></div>
-        <h3>Find my zone</h3>
-        <p>The system assigns each attendee to a zone using a real venue map, where they select their location.</p>
-      </div>
-      <div class="step reveal d3">
-        <div class="step-img"><span class="step-n">3</span><img src="../assets/paso%203.png" alt="The audience becomes part of the show" width="492" height="456" loading="lazy" decoding="async"></div>
-        <h3>…And become part of the show</h3>
-        <p>The audience comes alive within the show, watching their phones become part of a living collective image.</p>
-      </div>
-    </div>
-  <p class="context-link">Want to run it yourself? Rehearse with five phones using <a href="/lite/en/">CrowdPixel Lite</a>.</p></div>
-</section>
-
 <!-- ============ TECNOLOGÍA ============ -->
-<section class="pad tech" id="tecnologia">
-  <div class="container">
-    <div class="concept">
-      <span class="eyebrow reveal">Technology</span>
-      <h2 class="title reveal d1">Cloud integration to <span class="thin">synchronise thousands of phones.</span></h2>
-      <p class="reveal d2" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:22px;max-width:760px">Each phone receives lightweight instructions and renders effects locally. No video or frames are streamed: just small commands specifying which effect to run, in which zone and at what time.</p>
-      <div class="tech-feats reveal d3">
-        <span class="feat"><span class="dot"></span>No dedicated Wi-Fi</span>
-        <span class="feat"><span class="dot"></span>No video streaming</span>
-        <span class="feat"><span class="dot"></span>Lightweight commands</span>
-        <span class="feat"><span class="dot"></span>4G / 5G</span>
-      </div>
-    </div>
-  </div>
-  <div class="container">
-    <div class="tech-diagram reveal d2">
-      <img class="zoomable" src="../assets/infografia%20técnica.png" alt="Simplified technical integration: console, cloud, distribution, web app and the live show" width="2508" height="627" loading="lazy" decoding="async">
-    </div>
-  </div>
+<section class="pad tech day" id="tecnologia">
+<div class="container">
+<div class="concept">
+<span class="eyebrow reveal">Technology</span>
+<h2 class="title reveal d1">Every seat, <span class="thin">a pixel on our screen.</span></h2>
+<p class="reveal d2" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:22px;max-width:760px">For detailed lettering, shapes or colour patterns, we place a unique QR code on each seat. Fans scan their code, download or open the CrowdPixel app and confirm their section, row and seat. On cue, each phone lights up in its assigned colour.</p>
+<div class="tech-feats reveal d3">
+<span class="feat"><span class="dot"></span>QR per seat</span>
+<span class="feat"><span class="dot"></span>CrowdPixel app</span>
+<span class="feat"><span class="dot"></span>Verified seating plan</span>
+<span class="feat"><span class="dot"></span>Live control</span>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="tech-diagram reveal d2">
+<img alt="Individual seat QR code for joining the show" class="zoomable" decoding="async" loading="lazy" src="/assets/logo-grada/gallery-EN.png"/>
+</div>
+</div>
 </section>
-
 <!-- ============ COMPARATIVA ============ -->
-<section class="pad bg-alt" id="comparativa">
-  <div class="container">
-    <span class="eyebrow reveal">Comparison</span>
-    <h2 class="title reveal d1">LED wristbands <span class="thin">or a phone light show?</span></h2>
-    <p class="lead reveal d2">A hardware-free alternative for agencies that need participation, speed, sustainability, brand activation and much tighter costs.</p>
-    <div class="compare reveal d2">
-      <table>
-        <thead>
-          <tr><th>Feature</th><th>Physical LED devices</th><th class="cp"><img class="cp-logo" src="../assets/logos/logo%20negativo%20simple.png" alt="CrowdPixel" width="1672" height="941" loading="lazy" decoding="async"></th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Light source</td><td class="old">LED wristband, wand or device</td><td class="cp">Attendee’s smartphone</td></tr>
-          <tr><td>Logistics</td><td class="old">Distribution, collection, stock and batteries</td><td class="cp">QR code and web access</td></tr>
-          <tr><td>Installation</td><td class="old">Control hardware and devices</td><td class="cp">No audience hardware</td></tr>
-          <tr><td>Sustainability</td><td class="old">Reusable, but with a physical device</td><td class="cp">No additional materials</td></tr>
-          <tr><td>Sponsorship</td><td class="old">Physical branding and visual effects</td><td class="cp">Screen, calls to action, gamification and metrics</td></tr>
-          <tr><td>Deployment speed</td><td class="old">Requires advance production</td><td class="cp">Faster for pilots and mid-sized events</td></tr>
-          <tr><td>Operating cost</td><td class="old">Higher due to hardware and staffing</td><td class="cp">Much lower and scalable</td></tr>
-        </tbody>
-      </table>
-    </div>
-  <div class="grid6" id="faq-home"><div class="card reveal d1"><h3>What is CrowdPixel?</h3><p>CrowdPixel synchronises the audience’s phone screens to create a light show. Each section of the stands can light up in a different colour, for example.</p></div><div class="card reveal d2"><h3>Can my team run the show?</h3><p>Yes. With CrowdPixel Lite, your team triggers effects from a web console. Talk to our production team if you need an on-site operator, a custom venue map or more than 1,000 simultaneous connections.</p></div><div class="card reveal d3"><h3>What do you need for a proposal?</h3><p>Tell us the venue, how many phones you expect to connect at once and the moment you want to light up. If you have a running order, mark the cue.</p></div></div><p class="context-link">Weigh up the logistics of <a href="/en/led-wristband-alternative/">phone light shows and LED wristbands</a>.</p></div>
+<section class="pad" id="efectos"><div class="container">
+<span class="eyebrow">Effect gallery</span>
+<h2 class="title">Endless patterns. <span class="thin">In time with your music.</span></h2>
+<p class="lead">These are just a few examples. The ways to combine light, colour and rhythm are endless. Tell us what you want to happen in the stands and we’ll design and develop the effects for you.</p>
+<p class="context-link">Tap to play each simulation · 4 seconds, sound off</p>
+<div class="grid6"><article class="card fx"><button aria-label="Play · Light waves · 0:04" aria-pressed="false" class="clip" data-name="Light waves · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/olas.jpg" preload="none" src="/assets/efectos/olas.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Light waves</h3><p>A wave rolls from one end of the stands to the other.</p></div></article><article class="card fx"><button aria-label="Play · Colour changes · 0:04" aria-pressed="false" class="clip" data-name="Colour changes · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/color.jpg" preload="none" src="/assets/efectos/color.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Colour changes</h3><p>Every phone shifts to the next colour together.</p></div></article><article class="card fx"><button aria-label="Play · Gradients · 0:04" aria-pressed="false" class="clip" data-name="Gradients · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/degradados.jpg" preload="none" src="/assets/efectos/degradados.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Gradients</h3><p>A diagonal sweep blends one shade into the next.</p></div></article><article class="card fx"><button aria-label="Play · Pulses on the beat · 0:04" aria-pressed="false" class="clip" data-name="Pulses on the beat · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/pulsos.jpg" preload="none" src="/assets/efectos/pulsos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Pulses on the beat</h3><p>The lights rise and fall with every kick drum.</p></div></article><article class="card fx"><button aria-label="Play · Ripples · 0:04" aria-pressed="false" class="clip" data-name="Ripples · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/ecos.jpg" preload="none" src="/assets/efectos/ecos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Ripples</h3><p>Rings of light ripple out from the centre.</p></div></article><article class="card fx"><button aria-label="Play · Sparkles · 0:04" aria-pressed="false" class="clip" data-name="Sparkles · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/destellos.jpg" preload="none" src="/assets/efectos/destellos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Sparkles</h3><p>Hundreds of white lights twinkle like stars.</p></div></article><article class="card fx"><button aria-label="Play · Shapes · 0:04" aria-pressed="false" class="clip" data-name="Shapes · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/formas.jpg" preload="none" src="/assets/efectos/formas.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Shapes</h3><p>A heart beats across the crowd’s phones.</p></div></article><article class="card fx"><button aria-label="Play · Moving logos · 0:04" aria-pressed="false" class="clip" data-name="Moving logos · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/logos.jpg" preload="none" src="/assets/efectos/logos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Moving logos</h3><p>A word travels across the stands and reappears on the other side.</p></div></article><article class="card fx"><button aria-label="Play · Strobes · Flashing lights" aria-pressed="false" class="clip" data-name="Strobes · Flashing lights" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/estrobos.jpg" preload="none" src="/assets/efectos/estrobos.mp4" width="720"></video><span class="fx-mark">Flashing lights</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Strobes</h3><p>Flashing lights alternate by section. Slowed-down preview.</p></div></article></div>
+<p class="context-link">Have an effect in mind that you don’t see here? <a href="#contacto">Tell us your idea</a>. We’ll review your venue, phone positions and expected participation to <a href="#rol">see what’s possible</a>.</p>
+</div></section><section class="pad bg-alt day" id="comparativa">
+<div class="container">
+<span class="eyebrow reveal">Comparison</span>
+<h2 class="title reveal d1">By section or by seat. <span class="thin">How do fans take part?</span></h2>
+<p class="lead reveal d2">For two sets of fans to trade waves of light, we only need to know their sections. For a heart to beat across the stands, each phone needs an exact position.</p>
+<div class="compare reveal d2">
+<table>
+<thead>
+<tr><th>Experience</th><th>By section</th><th class="cp">By seat</th></tr>
+</thead>
+<tbody>
+<tr><td>Access</td><td class="old">Shared QR code</td><td class="cp">Unique QR code on each seat</td></tr>
+<tr><td>Device</td><td class="old">Mobile browser</td><td class="cp">CrowdPixel app</td></tr>
+<tr><td>Location</td><td class="old">Fans choose a section</td><td class="cp">Section, row and seat</td></tr>
+<tr><td>Effects</td><td class="old">Pulses and waves by section</td><td class="cp">Pixel-by-pixel shapes and motion</td></tr>
+<tr><td>Gradients</td><td class="old">Across sections</td><td class="cp">From seat to seat</td></tr>
+<tr><td>Branding</td><td class="old">Campaign colours</td><td class="cp">Simple logos if resolution allows</td></tr>
+<tr><td>Planning</td><td class="old">Section map</td><td class="cp">Verified seating plan</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid6" id="faq-home"><div class="card reveal d1"><h3>What is CrowdPixel?</h3><p>CrowdPixel synchronises fans’ phone screens to create light shows. With each seat mapped, the phones can form a moving image together.</p></div><div class="card reveal d2"><h3>Can my team run the show?</h3><p>Yes. With CrowdPixel Lite, your team triggers effects from a web console. Talk to our production team if you need an on-site operator, a custom venue map or more than 1,000 simultaneous connections.</p></div><div class="card reveal d3"><h3>What do you need for a proposal?</h3><p>Tell us the venue, how many phones you expect to connect at once and the moment you want to light up. If you have a running order, mark the cue.</p></div></div><p class="context-link">Weigh up the logistics of <a href="/en/led-wristband-alternative/">phone light shows and LED wristbands</a>.</p></div>
 </section>
-
 <!-- ============ APP GALLERY ============ -->
-<section class="pad gallery" id="app">
-  <div class="container">
-    <span class="eyebrow reveal">The experience</span>
-    <h2 class="title reveal d1">From QR code to show.</h2>
-    <p class="lead reveal d2">No account, personal details or permissions. The web experience guides attendees until their screens become part of the show.</p>
-    <div class="gallery-img reveal d2">
-      <img class="zoomable" src="../assets/pantallas%202.png" alt="CrowdPixel web app screens: from scanning to the show" width="2048" height="768" loading="lazy" decoding="async">
-    </div>
-  </div>
-</section>
-
 <!-- ============ NUESTRO ROL ============ -->
 <section class="pad role" id="rol">
-  <div class="container">
-    <span class="eyebrow reveal">Our role</span>
-    <div class="concept">
-      <h2 class="title reveal d1">We turn ideas <span class="thin">(and sometimes wild ideas)</span> into incredible experiences.</h2>
-      <p class="reveal d2" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:22px;max-width:820px">At Dalston Labs, we help agencies turn ambitious concepts into real, memorable experiences that can be delivered. Ideas that start with ‘what if…?’ and need more than creativity: technology, judgement and production expertise.</p>
-      <p class="reveal d3" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:18px;max-width:820px">We work with you from concept to launch, turning that first spark into an experience that is clear, compelling and ready to deliver.</p>
-    </div>
-  </div>
+<div class="container">
+<span class="eyebrow reveal">Creative and technical feasibility study</span>
+<div class="concept">
+<h2 class="title reveal d1">Show us your venue. <span class="thin">We’ll show you what’s possible.</span></h2>
+<p class="reveal d2" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:22px;max-width:820px">We start with your idea and a venue plan. At Dalston Labs we review seating, expected participation, camera angles, lighting and connectivity.</p>
+<p class="reveal d3" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:18px;max-width:820px">Before production, you receive a written assessment of feasible effects, their level of detail and the technical requirements. Together we choose the musical or production cue for each effect.</p><div class="hero-actions"><a class="btn btn-primary" href="#contacto">Request a feasibility study</a></div>
+</div>
+</div>
 </section>
-
 <!-- ============ FINAL CTA + CONTACTO ============ -->
-<hr class="divider-mint">
-<section class="pad final" id="contacto">
-  <div class="container">
-    <h2 class="reveal">Your audience already has the technology.<span class="thin">Let’s activate it together.</span></h2>
-    <p class="lead reveal d1">Tell us what you want to create. We will design a way to make it happen.</p>
-    <form class="contact-form reveal d2" id="contactForm">
-      <div class="field">
-        <label for="cf-nombre">Name</label>
-        <input id="cf-nombre" name="nombre" type="text" required placeholder="Your name">
-      </div>
-      <div class="field">
-        <label for="cf-email">Email</label>
-        <input id="cf-email" name="email" type="email" required placeholder="you@example.com">
-      </div>
-      <div class="field">
-        <label for="cf-empresa">Company / Agency</label>
-        <input id="cf-empresa" name="empresa" type="text" placeholder="Your company name">
-      </div>
-      <div class="field">
-        <label for="cf-telefono">Phone</label>
-        <input id="cf-telefono" name="telefono" type="tel" placeholder="600 000 000">
-      </div>
-      <div class="field full">
-        <label for="cf-mensaje">Tell us about your event</label>
-        <textarea id="cf-mensaje" name="mensaje" required placeholder="Event type, date, estimated audience, what you want to achieve…"></textarea>
-      </div>
-      <div class="form-submit">
-        <button type="submit" class="btn btn-primary">Send message</button>
-      </div>
-      <p class="form-note full">By submitting, you accept our privacy policy. We will reply within 24 hours.</p>
-    </form>
-  </div>
+<hr class="divider-mint"/>
+<section class="pad final day" id="contacto">
+<div class="container">
+<h2 class="reveal">What moment will you <span class="thin">create with your crowd?</span></h2>
+<p class="lead reveal d1">Tell us your idea, the venue and the expected audience size. Let us know if you already have a seating plan.</p>
+<form class="contact-form reveal d2" id="contactForm" method="post">
+<div class="field">
+<label for="cf-nombre">Name</label>
+<input id="cf-nombre" maxlength="120" name="nombre" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="field">
+<label for="cf-email">Email</label>
+<input id="cf-email" maxlength="254" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+<div class="field">
+<label for="cf-empresa">Company / Agency</label>
+<input id="cf-empresa" maxlength="160" name="empresa" placeholder="Your company name" type="text"/>
+</div>
+<div class="field">
+<label for="cf-telefono">Phone</label>
+<input id="cf-telefono" maxlength="40" name="telefono" pattern="[+0-9\(\) .#xX\-]{3,40}" placeholder="600 000 000" type="tel"/>
+</div>
+<div class="field full">
+<label for="cf-mensaje">Tell us about your event</label>
+<textarea id="cf-mensaje" maxlength="2000" name="mensaje" placeholder="Venue, date, audience size and the effect you have in mind…" required=""></textarea>
+</div>
+<div class="form-submit">
+<button class="btn btn-primary" type="submit">Send message</button>
+</div>
+<p class="form-note full">By submitting, you accept our privacy policy. We will reply within 24 hours.</p>
+</form>
+</div>
 </section>
-
 <!-- ============ FOOTER ============ -->
 </main>
 <footer>
-  <div class="container">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <img src="../assets/logos/logo%20negativo.png" alt="CrowdPixel" width="1672" height="941" loading="lazy" decoding="async">
-        <p>CrowdPixel turns your audience’s smartphones into a new experiential platform: collective light choreography that is shareable and ready for sponsorship.</p>
-        <a href="https://www.dalstonlabs.es" target="_blank" rel="noopener"><img class="dalston-logo-img" src="../assets/logos/logo%20dalston%20labs%20turquesa.png" alt="Dalston Labs" width="1448" height="1086"></a>
-      </div>
-      <div class="foot-col">
-        <h3>Explore</h3>
-        <a href="#concepto">Concept</a>
-        <a href="#beneficios">Benefits</a>
-        <a href="#como">How it works</a>
-        <a href="#tecnologia">Technology</a>
-        <a href="#comparativa">Comparison</a>
-      <a href="/lite/en/">CrowdPixel Lite</a>
-      <a href="/en/video/concert-phone-light-show/">CrowdPixel video</a></div>
-      <nav class="foot-col seo-links" aria-label="Solutions"><h3>Solutions</h3><a href="/en/led-wristband-alternative/">LED wristband alternative</a><a href="/en/concert-phone-light-show/">Concerts and festivals</a><a href="/en/event-brand-activations/">Brand activations</a><a href="/en/your-logo-in-the-stands/">Your logo in the stands</a></nav><div class="foot-col">
-        <h3>Contact</h3>
-        <a href="mailto:hola@dalstonlabs.es">hola@dalstonlabs.es</a>
-        <p>Calle Hermosilla, 46, 1st floor left<br>28001 Madrid</p>
-        <a href="https://www.dalstonlabs.es" target="_blank" rel="noopener">www.dalstonlabs.es</a>
-        <a href="https://crowdpixel.es/en/" target="_blank" rel="noopener">www.crowdpixel.es</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <p>© <span id="year"></span> CrowdPixel · Powered by Dalston Labs. All rights reserved.</p>
-      <div class="foot-legal">
-        <a href="https://www.dalstonlabs.es/aviso-legal.html">Legal notice · Dalston Labs</a>
-        <a href="https://www.dalstonlabs.es/privacidad.html">Privacy policy · Dalston Labs</a>
-        <a href="#">Cookie policy</a>
-        <a href="https://www.dalstonlabs.es/aviso-legal.html">Terms and conditions · Dalston Labs</a>
-      </div>
-    </div>
-  </div>
+<div class="container">
+<div class="foot-top">
+<div class="foot-brand">
+<img alt="CrowdPixel" decoding="async" height="941" loading="lazy" src="/assets/logos/logo%20negativo.png" width="1672"/>
+<p>CrowdPixel synchronises fans’ phones for custom light shows at concerts, sporting events and brand activations.</p>
+<a href="https://www.dalstonlabs.es" rel="noopener noreferrer" target="_blank"><img alt="Dalston Labs" class="dalston-logo-img" height="1086" src="/assets/logos/logo%20dalston%20labs%20turquesa.png" width="1448"/></a>
+</div>
+<div class="foot-col">
+<h3>Explore</h3>
+<a href="#concepto">Brand Experience</a>
+<a href="#beneficios">Event ideas</a>
+<a href="#efectos">Effects</a>
+<a href="#tecnologia">Technology</a>
+<a href="#comparativa">Show formats</a>
+<a href="/lite/en/">CrowdPixel Lite</a>
+<a href="/en/video/concert-phone-light-show/">CrowdPixel video</a></div>
+<nav aria-label="Solutions" class="foot-col seo-links"><h3>Solutions</h3><a href="/en/led-wristband-alternative/">LED wristband alternative</a><a href="/en/concert-phone-light-show/">Concerts and festivals</a><a href="/en/event-brand-activations/">Brand activations</a><a href="/en/your-logo-in-the-stands/">Your logo in the stands</a></nav><div class="foot-col">
+<h3>Contact</h3>
+<a href="mailto:hola@dalstonlabs.es">hola@dalstonlabs.es</a>
+<p>Calle Hermosilla, 46, 1st floor left<br/>28001 Madrid</p>
+<a href="https://www.dalstonlabs.es" rel="noopener noreferrer" target="_blank">www.dalstonlabs.es</a>
+<a href="/en/" rel="noopener noreferrer" target="_blank">www.crowdpixel.es</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>© <span id="year"></span> CrowdPixel · Powered by Dalston Labs. All rights reserved.</p>
+<div class="foot-legal">
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Legal notice · Dalston Labs</a>
+<a href="https://www.dalstonlabs.es/privacidad.html">Privacy policy · Dalston Labs</a>
+<a href="#">Cookie policy</a>
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Terms and conditions · Dalston Labs</a>
+</div>
+</div>
+</div>
 </footer>
-
 <!-- ============ LIGHTBOX POPUP ============ -->
 <div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-  <img id="lightboxImg" alt="">
+<button aria-label="Close" class="lightbox-close" id="lightboxClose">×</button>
+<img alt="" id="lightboxImg"/>
 </div>
-
 <script>
 /* ---------- Nav scroll state + burger ---------- */
 const nav=document.getElementById('nav');
@@ -963,21 +991,26 @@ window.addEventListener('scroll',()=>{
   const hero=document.getElementById('scroll-hero');
   const progressFill=document.getElementById('progressFill');
   if(!video||!hero)return;
-  const isMobile=window.matchMedia('(max-width:768px)').matches;
-  const prefersReduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  if(isMobile||prefersReduced){
-    video.autoplay=true;video.loop=true;video.muted=true;
-    video.play().catch(()=>{});
-    return;
+  const mobile=window.matchMedia('(max-width:768px)');
+  const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
+  function setMode(){
+    const automatic=mobile.matches&&!reduced.matches;
+    video.loop=automatic;
+    video.muted=true;
+    video.playbackRate=automatic?1.43:1;
+    if(progressFill)progressFill.style.width='0%';
+    if(automatic){video.play().catch(()=>{});return;}
+    video.pause();
+    if(reduced.matches){video.currentTime=0;return;}
+    updateVideo();
   }
-  video.pause();video.currentTime=0;
-  let isReady=false;
-  video.addEventListener('loadedmetadata',()=>{isReady=true;});
-  video.load();
+  mobile.addEventListener('change',setMode);
+  reduced.addEventListener('change',setMode);
+  video.addEventListener('loadedmetadata',setMode);
+  setMode();
 
   function updateVideo(){
-    if(!isReady||!video.duration)return;
+    if(mobile.matches||reduced.matches||!video.duration)return;
     const rect=hero.getBoundingClientRect();
     const scrolled=-rect.top;
     const scrollable=hero.offsetHeight-window.innerHeight;
@@ -994,5 +1027,43 @@ window.addEventListener('scroll',()=>{
   window.addEventListener('resize',updateVideo);
 })();
 </script>
-<script defer src="../assets/concept-spot.js?v=3"></script></body>
+<script defer="" src="/assets/concept-spot.js?v=3"></script><script>
+ (()=>{const clips=[...document.querySelectorAll('.clip')], en=document.documentElement.lang==='en';
+ const stop=v=>{v.pause();v.currentTime=0};
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting&&!e.target.paused)e.target.pause()}));
+ for(const btn of clips){
+ const v=btn.querySelector('video');io.observe(v);
+ const state=()=>{btn.setAttribute('aria-pressed',String(!v.paused));btn.setAttribute('aria-label',(v.paused?(en?'Play':'Reproducir'):(en?'Pause':'Pausar'))+' · '+btn.dataset.name)};
+ btn.onclick=()=>{if(!v.paused){v.pause();return}
+ for(const a of clips){const x=a.querySelector('video');if(x!==v&&!x.paused)stop(x)}
+ v.play().catch(()=>{btn.querySelector('.fx-mark').textContent=en?'Try again':'Reintentar'})};
+ v.onplay=v.onpause=v.onended=state;
+ }
+ })()
+ </script><script>
+ (()=>{
+ const video=document.querySelector('#app video'),button=document.querySelector('.intro-start');
+ video.controls=false;
+ function play(){
+  video.controls=true;button.hidden=true;
+  video.play().catch(()=>{button.hidden=false;video.controls=true});
+ }
+ button.onclick=play;
+ video.addEventListener('click',()=>{if(!video.controls)play()});
+ video.onended=()=>{video.controls=false;button.hidden=false;video.load()};
+ document.querySelector('.hero-actions a[href="#app"]').addEventListener('click',e=>{
+  e.preventDefault();
+  video.parentElement.scrollIntoView({block:'center',behavior:'instant'});
+  video.focus({preventScroll:true});play();
+ });
+ new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&!video.paused&&!document.fullscreenElement)video.pause()}).observe(video);
+ })()
+ </script><dialog aria-labelledby="fan-title" id="fanplay"><div><strong id="fan-title">Rival chants · Simulation</strong><button aria-label="Close" type="button">×</button></div><video controls="" muted="" playsinline="" poster="/assets/efectos/aficiones.jpg" preload="none" src="/assets/efectos/aficiones.mp4"></video></dialog><script>
+ (()=>{const d=document.querySelector('#fanplay'),v=d.querySelector('video');
+ document.querySelector('.fans-link').onclick=()=>{d.showModal();v.currentTime=0;v.play().catch(()=>{})};
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>v.pause();
+ d.onclick=e=>{if(e.target===d)d.close()};
+ })()
+ </script></body>
 </html>

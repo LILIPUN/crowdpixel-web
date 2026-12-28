@@ -154,8 +154,14 @@ def graph(path, html):
     lite, en = path.startswith('lite/'), path.endswith('en/')
     url = BASE + path
     brand = 'CrowdPixel Lite' if lite else 'CrowdPixel'
-    section = html.split('id="' + ('como-funciona' if lite else 'como') + '"', 1)[1].split('</section>', 1)[0]
-    steps = re.findall(r'<h3>([^<]+)</h3>\s*<p>([^<]+)</p>', section)
+    if lite:
+        section = html.split('id="como-funciona"', 1)[1].split('</section>', 1)[0]
+        steps = re.findall(r'<h3>([^<]+)</h3>\s*<p>([^<]+)</p>', section)
+    else:
+        section = html.split('id="tecnologia"', 1)[1].split('</section>', 1)[0]
+        instructions = re.search(r'<p[^>]*>([^<]+)</p>', section)[1]
+        labels = ('Seat QR code','CrowdPixel app','Light cue') if en else ('QR por asiento','App CrowdPixel','Señal de luz')
+        steps = list(zip(labels, re.split(r'(?<=\.) ', instructions), strict=True))
     if len(steps) != 3:
         raise ValueError('Check workflow markup in '+url)
     howto = {'@type':'HowTo','name':('How to use ' if en else 'Cómo usar ')+brand,
