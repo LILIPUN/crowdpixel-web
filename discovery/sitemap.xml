@@ -96,4 +96,40 @@
   <url>
     <loc>https://crowdpixel.es/en/your-logo-in-the-stands/</loc>
   </url>
+  <url>
+    <loc>https://crowdpixel.es/video/show-luces-moviles/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/video/es-0.jpg</video:thumbnail_loc>
+      <video:title>Cómo se hace un show de luces con móviles | CrowdPixel</video:title>
+      <video:description>Mira cómo el público escanea un QR, elige su zona y convierte la grada en una coreografía de luz con los móviles. Vídeo de CrowdPixel en 38 segundos.</video:description>
+      <video:content_loc>https://crowdpixel.es/assets/CROWDPIXEL_SPOT_ES.mp4</video:content_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://crowdpixel.es/en/video/concert-phone-light-show/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/video/en-0.jpg</video:thumbnail_loc>
+      <video:title>How a concert phone light show works | CrowdPixel</video:title>
+      <video:description>Watch fans scan a QR code, pick their section and turn the stands into a wave of colour. See how a CrowdPixel concert light show works in 38 seconds.</video:description>
+      <video:content_loc>https://crowdpixel.es/assets/CROWDPIXEL_SPOT_EN.mp4</video:content_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://crowdpixel.es/lite/video/show-luces-qr/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg</video:thumbnail_loc>
+      <video:title>Show de luces por QR en 35 segundos | CrowdPixel Lite</video:title>
+      <video:description>Descubre cómo lanzar un show de luces desde la consola de CrowdPixel Lite. El público entra por QR y tu equipo activa los efectos en los móviles.</video:description>
+      <video:content_loc>https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4</video:content_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://crowdpixel.es/lite/en/video/qr-code-light-show/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crowdpixel.es/lite/assets/crowdpixel-video-poster.jpg</video:thumbnail_loc>
+      <video:title>How to run a QR code light show | CrowdPixel Lite</video:title>
+      <video:description>See how guests join by QR code and your team triggers light effects from the CrowdPixel Lite web console. Watch the 35-second demo with English subtitles.</video:description>
+      <video:content_loc>https://crowdpixel.es/lite/assets/crowdpixel-experience.mp4</video:content_loc>
+    </video:video>
+  </url>
 </urlset>

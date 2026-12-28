@@ -10,7 +10,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
 sys.path.insert(0, str(ROOT/'server'))
-from seo import BASE, PAGES, graph, SITEMAP_PATHS, WRISTBANDS
+from seo import BASE, PAGES, WATCH, watch_metadata, graph, SITEMAP_PATHS, WRISTBANDS
 from build_wristbands import render
 
 
@@ -21,7 +21,7 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual([x.text for x in root.findall('.//{*}loc')], [BASE+x for x in SITEMAP_PATHS])
         for kind in ('content_loc', 'thumbnail_loc'):
             files = root.findall('.//{*}'+kind)
-            self.assertEqual(len(files), 4)
+            self.assertEqual(len(files), 4 + len(WATCH))
             for x in files:
                 self.assertTrue((ROOT/unquote(x.text.removeprefix(BASE))).is_file())
         robots = (directory/'robots.txt').read_text()
@@ -104,6 +104,14 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertEqual(page['isPartOf']['@id'],nodes['WebSite']['@id'])
                 self.assertEqual(page['publisher']['@id'],nodes['Organization']['@id'])
                 self.assertEqual(page['video']['@id'],nodes['VideoObject']['@id'])
+                if path in WATCH:
+                    self.assertEqual(page['mainEntity'], page['video'])
+                    self.assertEqual(nodes['VideoObject'], watch_metadata(path))
+                    self.assertEqual(page['inLanguage'], 'en' if 'en/' in path else 'es')
+                    self.assertEqual(page['breadcrumb']['@id'], nodes['BreadcrumbList']['@id'])
+                    self.assertEqual(nodes['BreadcrumbList']['itemListElement'][-1]['item'], url)
+                    self.assertIn('href="'+BASE+WATCH[WATCH.index(path)^1]+'"',html)
+                    continue
                 self.assertEqual(page['hasPart']['@id'],nodes['HowTo']['@id'])
                 lang = re.search(r'<html lang="(es|en)"',html)[1]
                 self.assertEqual(page['inLanguage'],lang)
@@ -136,6 +144,17 @@ class DiscoveryTest(unittest.TestCase):
                 raw, = re.findall(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
                 nodes = {n['@type']:n for n in json.loads(raw)['@graph']}
                 main = unescape(html.split('<main',1)[1].split('</main>',1)[0])
+                if path in WATCH:
+                    video = nodes['VideoObject']
+                    self.assertIn('src="/'+video['contentUrl'].removeprefix(BASE)+'"', main)
+                    self.assertIn('poster="/'+video['thumbnailUrl'].removeprefix(BASE)+'"', main)
+                    self.assertTrue((ROOT/video['caption']['contentUrl'].removeprefix(BASE)).is_file())
+                    self.assertEqual(len(video['hasPart']),5)
+                    for clip in video['hasPart']:
+                        self.assertIn(clip['name'],main)
+                        self.assertIn('href="?t='+str(clip['startOffset'])+'"',main)
+                        self.assertLess(clip['startOffset'],clip['endOffset'])
+                    continue
                 for qa in nodes['FAQPage']['mainEntity']:
                     self.assertIn(qa['name'],main)
                     self.assertIn(qa['acceptedAnswer']['text'],main)

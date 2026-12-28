@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<style>
+:root{
+  --mint:#2FDCC0;
+  --mint-bright:#3EE9CB;
+  --mint-deep:#1FB89F;
+  --blue:#2E9BF0;
+  --bg:#05100F;
+  --bg2:#0A1B1B;
+  --bg3:#0E2523;
+  --ink:#EAFBF6;
+  --muted:#9DBBB5;
+  --line:rgba(47,220,192,.16);
+  --overlay:rgba(0,0,0,.35);
+  --nav-h:74px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+::selection{background:var(--mint);color:#04100E}
+/* Scrollbar */
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#04100E}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--mint),var(--blue));border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:var(--mint-bright)}
+
+img{max-width:100%;display:block;height:auto}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);z-index:1000;
+  background:var(--mint);
+  display:flex;align-items:center;
+  transition:background .4s ease, box-shadow .4s ease, height .4s ease;
+}
+.nav.scrolled{
+  background:rgba(31,184,159,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  height:62px;
+}
+.nav .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-logo img{height:68px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28));transition:height .4s ease}
+.nav.scrolled .nav-logo img{height:50px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{
+  color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  position:relative;padding:6px 0;transition:opacity .25s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#fff;transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{opacity:.85}
+.nav-cta{
+  background:#0A1512;
+  border:1.5px solid var(--mint);border-radius:40px;padding:9px 22px !important;
+  font-size:.72rem !important;color:var(--mint) !important;
+  transition:background .3s,border-color .3s,color .3s,box-shadow .3s;
+}
+.nav-cta::after{display:none !important}
+.nav-cta:hover{background:#04100E;border-color:var(--mint-bright);color:var(--mint-bright) !important;box-shadow:0 6px 20px rgba(47,220,192,.28);opacity:1}
+.lang{color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.1em;opacity:.9}
+.lang b{opacity:1}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.burger span{width:26px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
+
+/* ============ SCROLL VIDEO HERO ============ */
+.scroll-video-hero{height:520vh;position:relative}
+.scroll-video-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
+.scroll-video-sticky video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.hero-content{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  text-align:left;
+  background:var(--overlay);
+  padding:clamp(130px,18vh,180px) 8vw 92px;
+}
+.hero-inner{max-width:760px;transform:none}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-weight:700;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--mint-bright);margin-bottom:26px;
+}
+.hero-eyebrow::before{content:"";width:44px;height:1.5px;background:var(--mint)}
+.hero-content h1{
+  font-weight:800;line-height:1.02;letter-spacing:-.02em;
+  font-size:clamp(2.15rem,4.9vw,4.15rem);color:#fff;
+}
+.hero-content h1 .thin{display:block;font-weight:100;font-style:italic;color:var(--mint-bright);margin-top:.1em}
+.hero-sub{
+  margin-top:28px;max-width:520px;font-weight:300;font-size:clamp(1rem,1.5vw,1.18rem);color:#d8ece7;
+}
+.hero-actions{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:700;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;
+  padding:16px 32px;border-radius:44px;cursor:pointer;border:none;transition:transform .3s,box-shadow .3s,background .3s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--mint),var(--blue));color:#04100E;box-shadow:0 12px 34px rgba(47,220,192,.32)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(47,220,192,.5)}
+.btn-ghost{background:transparent;color:#fff;border:1.6px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.scroll-hint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;
+  color:rgba(255,255,255,.65);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-hint .mouse{width:22px;height:36px;border:2px solid rgba(255,255,255,.5);border-radius:14px;position:relative}
+.scroll-hint .mouse::after{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:3px;height:7px;background:#fff;border-radius:2px;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+.hero-dalston{position:absolute;right:calc(4vw + 38px);bottom:calc(9vh + 38px);z-index:4;display:block;line-height:0;transition:transform .3s}
+.hero-dalston img{height:68px;width:auto;border-radius:0;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.hero-dalston:hover{transform:translateY(-3px)}
+.scroll-progress-bar{position:absolute;bottom:0;left:0;width:100%;height:4px;background:rgba(255,255,255,.14);z-index:4}
+.scroll-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--mint),var(--blue));transition:width .05s linear}
+
+/* ============ SECTIONS ============ */
+section{position:relative}
+.pad{padding:130px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-weight:700;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mint);margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:38px;height:1.5px;background:var(--mint)}
+h2.title{
+  font-weight:800;line-height:1.05;letter-spacing:-.02em;
+  font-size:clamp(2rem,4.4vw,3.5rem);color:#fff;
+}
+h2.title .thin{font-weight:100;font-style:italic;color:var(--mint-bright)}
+.lead{margin-top:22px;font-weight:300;font-size:1.1rem;color:var(--muted);max-width:640px}
+
+/* Concept / split */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.concept p{margin-top:22px;color:var(--muted);font-weight:300;font-size:1.05rem}
+.concept p strong{color:var(--ink);font-weight:600}
+.concept-img{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.concept-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:20px}
+.concept-img video{height:auto;width:100%;display:block}
+#concepto .split{align-items:flex-start}
+#concepto .concept-img{margin-top:225px;overflow:visible}
+#concepto .concept-img video{position:relative;z-index:1;border-radius:20px}
+#concepto .concept-img::after{z-index:2;box-shadow:inset 0 0 0 2px var(--mint)}
+.video-accent{position:absolute;top:-0.3cm;right:-0.3cm;width:3cm;height:3cm;background:var(--mint);z-index:0;border-top-right-radius:20px}
+.tags{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.tag{border:1px solid var(--line);border-radius:40px;padding:10px 20px;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--mint-bright);background:rgba(47,220,192,.05);cursor:default;transition:transform .3s ease,background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.tag:hover{transform:translateY(-4px);background:var(--mint);color:#04100E;border-color:var(--mint);box-shadow:0 10px 26px rgba(47,220,192,.32)}
+
+/* Parallax band */
+.band{position:relative;height:78vh;min-height:520px;overflow:hidden;display:flex;align-items:center}
+.band-bg{position:absolute;inset:-15% 0;background-size:cover;background-position:center;will-change:transform}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,15,.55),rgba(5,16,15,.15) 55%,rgba(5,16,15,.55));z-index:1}
+.band .container{position:relative;z-index:2}
+.band h2{font-weight:800;font-size:clamp(2.4rem,6vw,5rem);line-height:1;color:#fff;letter-spacing:-.02em;max-width:560px;margin-left:min(17cm,50vw)}
+.band h2 .thin{font-weight:100;font-style:italic;color:var(--mint-bright);display:block}
+
+/* Benefits grid */
+.bg-alt{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:18px;padding:34px 30px;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,box-shadow .5s,background .5s;position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--mint),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.card::after{content:"";position:absolute;top:-40%;right:-30%;width:220px;height:220px;background:radial-gradient(circle,rgba(46,155,240,.22),transparent 65%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.card:hover{transform:translateY(-12px) scale(1.02);border-color:rgba(47,220,192,.5);box-shadow:0 36px 70px rgba(0,0,0,.5);background:linear-gradient(160deg,rgba(47,220,192,.06),rgba(255,255,255,.01))}
+.card:hover::before{transform:scaleX(1)}
+.card:hover::after{opacity:1}
+.card .num{position:absolute;top:24px;right:28px;z-index:1;font-weight:800;font-size:2.9rem;line-height:1;color:var(--blue);letter-spacing:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),color .5s ease}
+.card:hover .num{transform:scale(1.14);color:var(--mint-bright)}
+.card .ic{width:52px;height:52px;margin:10px 0 20px;color:var(--mint-bright);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .ic{transform:scale(1.15) rotate(-8deg)}
+.card h3,.card p{position:relative;z-index:1}
+.card h3{font-weight:700;font-size:1.22rem;margin-bottom:12px;color:#fff}
+.card p{color:var(--muted);font-weight:300;font-size:.96rem}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0}
+.stat{text-align:center}
+.stat .n{font-weight:800;font-size:clamp(2.4rem,4vw,3.4rem);background:linear-gradient(120deg,var(--mint),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat .l{margin-top:10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px}
+.step{position:relative}
+.step-img{border-radius:18px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 26px 60px rgba(0,0,0,.5);position:relative}
+.step-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.step:hover .step-img img{transform:scale(1.06)}
+.step-n{position:absolute;top:20px;left:22px;z-index:3;font-weight:800;font-size:4.4rem;color:var(--mint);line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.step h3{font-weight:700;font-size:1.3rem;margin:22px 0 10px;color:var(--mint);letter-spacing:.02em}
+#como h2.title .thin{display:block}
+.step p{color:var(--muted);font-weight:300;font-size:.96rem}
+
+/* Tech */
+.tech{background:radial-gradient(1200px 600px at 80% -10%,rgba(46,155,240,.1),transparent),linear-gradient(180deg,var(--bg2),var(--bg))}
+.tech-feats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.feat{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:600;color:var(--ink);background:rgba(47,220,192,.06);border:1px solid var(--line);border-radius:40px;padding:11px 20px;cursor:default;transition:transform .3s ease,background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.feat:hover{transform:translateY(-4px);background:var(--mint);color:#04100E;border-color:var(--mint);box-shadow:0 10px 26px rgba(47,220,192,.32)}
+.feat .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);transition:background .3s ease,box-shadow .3s ease}
+.feat:hover .dot{background:#04100E;box-shadow:none}
+.tech-diagram{margin-top:64px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55);padding:0.55cm;background:#050c0b}
+.tech-diagram img{display:block;width:100%;border-radius:8px}
+
+/* Comparison table */
+#comparativa{margin-top:-2cm}
+.compare{overflow-x:auto;margin-top:56px;border-radius:18px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:20px 24px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+thead th{font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.02)}
+thead th.cp{background:linear-gradient(120deg,rgba(47,220,192,.16),rgba(46,155,240,.16));color:#fff;font-size:1.05rem}
+.cp-logo{height:78px;width:auto;display:block}
+tbody td:first-child{font-weight:700;color:#fff;width:26%}
+tbody td.old{color:var(--muted);font-weight:300}
+tbody td.cp{color:var(--mint-bright);font-weight:500;background:rgba(47,220,192,.04);font-style:italic}
+tbody tr:last-child td{border-bottom:none}
+tbody td{transition:background .35s ease,color .35s ease}
+tbody tr:hover td{background:rgba(47,220,192,.10)}
+tbody tr:hover td.cp{background:rgba(47,220,192,.20)}
+tbody tr:hover td.old{color:var(--ink)}
+tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--mint)}
+
+/* App gallery */
+.gallery{background:linear-gradient(180deg,var(--bg),#04100E)}
+.gallery-img{margin-top:60px;border-radius:16px;overflow:hidden;padding:40px;background:linear-gradient(160deg,rgba(255,255,255,.03),transparent);border:1px solid var(--line)}
+
+/* Role / Dalston */
+.role{background:radial-gradient(900px 500px at 15% 20%,rgba(47,220,192,.08),transparent)}
+.role h2{font-size:clamp(2.2rem,5vw,4rem)}
+.role .big{font-weight:800;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1;color:#fff;letter-spacing:-.02em}
+.role .big .thin{font-weight:100;font-style:italic;color:var(--mint-bright);display:block;font-size:.6em;margin-top:.15em}
+
+.divider-mint{border:0;height:1px;width:100%;background:var(--mint);opacity:.8;margin:0}
+/* Final CTA */
+.final{text-align:center;background:linear-gradient(180deg,#04100E,var(--bg3));position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;bottom:-40%;left:50%;transform:translateX(-50%);width:120%;height:80%;background:radial-gradient(ellipse at center,rgba(47,220,192,.22),transparent 62%);pointer-events:none}
+.final .container{position:relative;z-index:2}
+.final h2{font-weight:800;font-size:clamp(2.2rem,5.5vw,4.4rem);line-height:1.04;color:#fff;max-width:900px;margin:0 auto;letter-spacing:-.02em}
+.final .thin{font-weight:100;font-style:italic;color:var(--mint-bright);display:block}
+.final .lead{margin:26px auto 42px;text-align:center}
+.final-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Contact form */
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:760px;margin:52px auto 0;text-align:left}
+.field{display:flex;flex-direction:column;gap:9px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.field input,.field textarea{
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;
+  padding:15px 17px;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:300;width:100%;
+  transition:border-color .3s ease,box-shadow .3s ease,background .3s ease;
+}
+.field input::placeholder,.field textarea::placeholder{color:#5f7d78}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--mint);background:rgba(255,255,255,.05);box-shadow:0 0 0 3px rgba(47,220,192,.16)}
+.field textarea{resize:vertical;min-height:140px;line-height:1.6}
+.form-submit{grid-column:1 / -1;display:flex;justify-content:center;margin-top:8px}
+.form-note{grid-column:1 / -1;text-align:center;color:#5f7d78;font-size:.82rem;font-weight:300;margin-top:4px}
+
+/* Footer */
+footer{background:#030B0A;border-top:1px solid var(--line);padding:70px 0 34px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
+.foot-brand img{width:auto;height:144px;margin-bottom:20px}
+.foot-brand p{color:var(--muted);font-weight:300;font-size:.92rem;max-width:340px}
+.dalston-logo-img{height:66px;width:auto;margin-top:26px;border-radius:0;display:block}
+.foot-col h3{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:18px;font-weight:700}
+.foot-col a,.foot-col p{display:block;color:var(--muted);font-weight:300;font-size:.92rem;margin-bottom:11px;transition:color .25s}
+.foot-col a:hover{color:var(--mint-bright)}
+.foot-bottom{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+.foot-bottom p{color:#5f7d78;font-size:.8rem;font-weight:300}
+.foot-legal{display:flex;gap:22px;flex-wrap:wrap}
+.foot-legal a{color:#5f7d78;font-size:.8rem;font-weight:400}
+.foot-legal a:hover{color:var(--mint)}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.reveal.d4{transition-delay:.4s}.reveal.d5{transition-delay:.5s}.reveal.d6{transition-delay:.6s}
+.reveal-x{opacity:0;transform:translateX(-46px);transition:opacity .9s ease,transform .9s ease}
+.reveal-x.in{opacity:1;transform:none}
+
+/* ============ LIGHTBOX ============ */
+img.zoomable{cursor:zoom-in;transition:filter .3s ease}
+img.zoomable:hover{filter:brightness(1.08)}
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(3,11,10,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:5vh 4vw;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:12px;box-shadow:0 40px 110px rgba(0,0,0,.65);transform:scale(.95);transition:transform .35s cubic-bezier(.2,.7,.2,1);cursor:zoom-out}
+.lightbox.open img{transform:scale(1)}
+.lightbox-close{position:absolute;top:22px;right:26px;width:50px;height:50px;border:1.6px solid var(--mint);border-radius:50%;background:rgba(10,21,18,.55);color:var(--mint);font-size:1.7rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s ease,color .3s ease,transform .3s ease}
+.lightbox-close:hover{background:var(--mint);color:#04100E;transform:rotate(90deg)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:960px){
+  .split{grid-template-columns:1fr;gap:44px}
+  #concepto .concept-img{margin-top:0}
+  .band h2{margin-left:0}
+  .grid6{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr;gap:44px}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .contact-strip{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;
+    flex-direction:column;justify-content:center;gap:34px;
+    background:var(--mint-deep);padding:40px;transition:right .4s ease;
+  }
+  .nav-links.open{right:0}
+  .burger{display:flex}
+  .pad{padding:88px 0}
+  .stats{grid-template-columns:repeat(2,1fr);gap:34px 20px}
+  .grid6{grid-template-columns:1fr}
+  .contact-form{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+  .hero-content{padding:125px 6vw 72px}
+  .scroll-hint{display:none}
+  .nav-logo img{height:54px}
+  .nav.scrolled .nav-logo img{height:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-video-hero{height:100vh}
+  *{scroll-behavior:auto}
+}
+/* Language switch shared with the Lite navigation pattern. */
+.home-language-switch{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(5,16,15,.25);border-radius:999px;margin-left:20px;flex-shrink:0}
+.home-language-switch a{display:block;padding:7px 9px;border-radius:999px;color:#08241d;font-size:11px;font-weight:700;line-height:1;text-decoration:none}
+.home-language-switch a[aria-current="page"]{background:#05100F;color:#5bf4d9}
+.home-language-switch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:1100px){
+ .home-language-switch{margin-left:auto;margin-right:18px}
+ .nav-links{position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;flex-direction:column;justify-content:center;gap:34px;background:var(--mint-deep);padding:40px;transition:right .4s ease}
+ .nav-links.open{right:0}
+ .burger{display:flex;position:relative;z-index:1}
+}
+@media(max-width:420px){
+ .nav-logo img{max-width:45vw;height:auto}
+ .home-language-switch{margin-right:10px}
+ .home-language-switch a{padding:7px}
+ .nav .container{padding:0 16px}
+}
+</style>
+<noscript><style>.reveal,.reveal-x{opacity:1;transform:none}</style></noscript>
+<link href="/assets/concept-spot.css" rel="stylesheet"/><!-- seo:start -->
+<title>How a concert phone light show works | CrowdPixel</title>
+<link href="/assets/seo/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/assets/seo/icon-180.png" rel="apple-touch-icon"/>
+<!-- seo:end -->
+<link href="/lite/assets/fonts.css" rel="stylesheet"/>
+<style id="context-links">main .context-link{margin:28px 0 0;font-size:1rem;line-height:1.6;color:var(--muted)}main .context-link a{color:var(--mint-bright);text-decoration:underline;text-underline-offset:.2em}@media(max-width:768px){.hero-dalston{bottom:18px;right:6vw}.hero-content{padding-block:94px 100px}.hero-actions{gap:12px;margin-top:24px}.hero-inner{min-width:0;max-width:100%}}@media(max-width:768px) and (max-height:740px){.hero-eyebrow{margin-bottom:14px}.hero-sub{margin-top:16px}.hero-actions{margin-top:16px;gap:8px}.hero-actions .btn{padding:12px 18px}.hero-dalston img{height:44px}.hero-content{padding-block:85px 70px}}@media(max-width:768px) and (max-height:640px){.hero-content h1{font-size:1.85rem}.hero-actions .btn{font-size:.76rem;padding:10px 14px}.hero-sub{line-height:1.4}.hero-dalston{bottom:10px}.hero-eyebrow{letter-spacing:.17em}}</style><style id="seo-footer">
+@media(min-width:1025px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1.28fr .79fr 1.14fr 1fr;gap:clamp(22px,2.4vw,40px)}
+}
+@media(min-width:769px) and (max-width:1024px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1fr 1fr}
+}
+footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style><meta content="Watch fans scan a QR code, pick their section and turn the stands into a wave of colour. See how a CrowdPixel concert light show works in 38 seconds." name="description"/>
+<link rel="canonical" href="https://crowdpixel.es/en/video/concert-phone-light-show/"><link href="https://crowdpixel.es/video/show-luces-moviles/" hreflang="es" rel="alternate"/><link href="https://crowdpixel.es/en/video/concert-phone-light-show/" hreflang="en" rel="alternate"/><link href="https://crowdpixel.es/video/show-luces-moviles/" hreflang="x-default" rel="alternate"/>
+<link href="/video/watch.css" rel="stylesheet"/><meta content="video.other" property="og:type"/><meta content="How a concert phone light show works | CrowdPixel" property="og:title"/><meta content="Watch fans scan a QR code, pick their section and turn the stands into a wave of colour. See how a CrowdPixel concert light show works in 38 seconds." property="og:description"/><meta content="https://crowdpixel.es/en/video/concert-phone-light-show/" property="og:url"/><meta content="https://crowdpixel.es/video/en-0.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://crowdpixel.es/#organization",
+      "name": "Dalston Labs",
+      "url": "https://www.dalstonlabs.es/",
+      "logo": "https://crowdpixel.es/assets/logos/logo%20dalston%20labs%20turquesa.png",
+      "areaServed": "España",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
+        "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
+        "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hola@dalstonlabs.es",
+        "contactType": "sales"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://crowdpixel.es/#website",
+      "name": "CrowdPixel",
+      "url": "https://crowdpixel.es/",
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://crowdpixel.es/en/#service",
+      "name": "CrowdPixel",
+      "url": "https://crowdpixel.es/en/",
+      "provider": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.",
+      "serviceType": "Synchronised phone light shows"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://crowdpixel.es/en/video/concert-phone-light-show/#webpage",
+      "url": "https://crowdpixel.es/en/video/concert-phone-light-show/",
+      "name": "How a concert phone light show works | CrowdPixel",
+      "description": "Watch fans scan a QR code, pick their section and turn the stands into a wave of colour. See how a CrowdPixel concert light show works in 38 seconds.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "mainEntity": {
+        "@id": "https://crowdpixel.es/en/video/concert-phone-light-show/#video"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/en/#service"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/en/video/concert-phone-light-show/#video"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/en/video/concert-phone-light-show/#breadcrumb"
+      },
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/video/show-luces-moviles/#webpage"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://crowdpixel.es/en/video/concert-phone-light-show/#video",
+      "url": "https://crowdpixel.es/en/video/concert-phone-light-show/",
+      "name": "How a concert phone light show works | CrowdPixel",
+      "description": "Watch fans scan a QR code, pick their section and turn the stands into a wave of colour. See how a CrowdPixel concert light show works in 38 seconds.",
+      "duration": "PT37.983S",
+      "thumbnailUrl": "https://crowdpixel.es/video/en-0.jpg",
+      "contentUrl": "https://crowdpixel.es/assets/CROWDPIXEL_SPOT_EN.mp4",
+      "inLanguage": "en",
+      "caption": {
+        "@type": "MediaObject",
+        "inLanguage": "en",
+        "encodingFormat": "text/vtt",
+        "contentUrl": "https://crowdpixel.es/video/crowdpixel-en.vtt"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "hasPart": [
+        {
+          "@type": "Clip",
+          "name": "Scan the QR code",
+          "startOffset": 4,
+          "endOffset": 7.3,
+          "url": "https://crowdpixel.es/en/video/concert-phone-light-show/?t=4"
+        },
+        {
+          "@type": "Clip",
+          "name": "Pick your section",
+          "startOffset": 7.3,
+          "endOffset": 11.4,
+          "url": "https://crowdpixel.es/en/video/concert-phone-light-show/?t=7.3"
+        },
+        {
+          "@type": "Clip",
+          "name": "Every phone, one pixel",
+          "startOffset": 11.4,
+          "endOffset": 22,
+          "url": "https://crowdpixel.es/en/video/concert-phone-light-show/?t=11.4"
+        },
+        {
+          "@type": "Clip",
+          "name": "The wave of colour",
+          "startOffset": 22,
+          "endOffset": 27.9,
+          "url": "https://crowdpixel.es/en/video/concert-phone-light-show/?t=22"
+        },
+        {
+          "@type": "Clip",
+          "name": "From the show to the feed",
+          "startOffset": 27.9,
+          "endOffset": 37.983,
+          "url": "https://crowdpixel.es/en/video/concert-phone-light-show/?t=27.9"
+        }
+      ],
+      "uploadDate": "2026-12-27"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/en/video/concert-phone-light-show/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How a concert phone light show works",
+          "item": "https://crowdpixel.es/en/video/concert-phone-light-show/"
+        }
+      ]
+    }
+  ]
+}</script><script defer="" src="/assets/measurement.js"></script></head><body><header><nav class="nav" id="nav">
+<div class="container">
+<a class="nav-logo" href="https://crowdpixel.es/en/"><img alt="CrowdPixel" height="500" src="/assets/LOGO%20CROWDPIXEL%204.png" width="1672"/></a>
+<div class="nav-links" id="navLinks">
+<a href="https://crowdpixel.es/en/#como">How it works</a>
+<a href="https://crowdpixel.es/en/#tecnologia">Technology</a>
+<a href="https://crowdpixel.es/en/#comparativa">Examples</a>
+<a class="nav-lite" href="https://crowdpixel.es/lite/en/">LITE</a>
+<a class="nav-cta" href="https://console.crowdpixel.es" rel="noopener" target="_blank">Client area</a>
+</div>
+<div aria-label="Language" class="home-language-switch"><a aria-label="Español" class="language-link" href="/video/show-luces-moviles/" hreflang="es" lang="es">ES</a><a aria-current="page" aria-label="English" class="language-link" href="/en/video/concert-phone-light-show/" hreflang="en" lang="en">EN</a></div>
+<div aria-controls="navLinks" aria-expanded="false" aria-label="Open menu" class="burger" id="burger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+</div>
+</nav></header><main class="watch cpwatch" id="contenido"><section class="video-showcase"><div class="container">
+<div class="video-header"><p class="eyebrow">Concert phone light shows</p><h1 class="title">One crowd. <span class="thin">One wave of light.</span></h1></div>
+<div class="stage" id="player"><div class="concept-img">
+<video aria-label="How a concert phone light show works | CrowdPixel" controls="" height="1080" id="experience-video" playsinline="" poster="/video/en-0.jpg" preload="metadata" src="/assets/CROWDPIXEL_SPOT_EN.mp4" width="1920"></video><button class="start" id="video-play-btn" type="button"><span class="btn btn-primary">Watch video · 0:38</span></button></div></div>
+<div class="lower"><div class="under"><span>Animation · Music and English titles</span><button class="subtitles" type="button">Captions</button></div>
+<p class="introcopy">How do you synchronise thousands of phones at a concert? Follow one fan from the first QR scan to the moment the whole crowd lights up.</p><section class="chapters"><h2 class="eyebrow">Video highlights</h2><div class="frames"><a class="frame" data-time="4" href="?t=4"><img alt="" height="216" src="/video/en-1.jpg" width="384"/><span><time>00:04</time>Scan the QR code</span></a><a class="frame" data-time="7.3" href="?t=7.3"><img alt="" height="216" src="/video/en-2.jpg" width="384"/><span><time>00:07</time>Pick your section</span></a><a class="frame" data-time="11.4" href="?t=11.4"><img alt="" height="216" src="/video/en-3.jpg" width="384"/><span><time>00:11</time>Every phone, one pixel</span></a><a class="frame" data-time="22" href="?t=22"><img alt="" height="216" src="/video/en-4.jpg" width="384"/><span><time>00:22</time>The wave of colour</span></a><a class="frame" data-time="27.9" href="?t=27.9"><img alt="" height="216" src="/video/en-5.jpg" width="384"/><span><time>00:28</time>From the show to the feed</span></a></div></section>
+<details class="read"><summary>What happens in the video</summary><div class="moment"><a aria-label="Scan the QR code" data-time="4" href="?t=4">00:04</a><div><strong>Scan the QR code</strong>A QR code appears above the stage. A fan points a phone camera at the screen and opens CrowdPixel.</div></div><div class="moment"><a aria-label="Pick your section" data-time="7.3" href="?t=7.3">00:07</a><div><strong>Pick your section</strong>The fan picks a section on the venue map and confirms their position. The phone shows that it is ready to join the show.</div></div><div class="moment"><a aria-label="Every phone, one pixel" data-time="11.4" href="?t=11.4">00:11</a><div><strong>Every phone, one pixel</strong>Fans lift their phones. From the stage, the screens come together in bands of light.</div></div><div class="moment"><a aria-label="The wave of colour" data-time="22" href="?t=22">00:22</a><div><strong>The wave of colour</strong>From behind the drum kit, we see colours change section by section. The view switches to the floor as the wave crosses the stands.</div></div><div class="moment"><a aria-label="From the show to the feed" data-time="27.9" href="?t=27.9">00:28</a><div><strong>From the show to the feed</strong>The animation shows a recording option and a sequence of social posts. Recording features depend on the production.</div></div></details>
+<section class="actionarea"><h2 class="title">When should the crowd <span class="thin">light up?</span></h2><p>The first chorus, the team walkout or a brand reveal. Tell us about the moment, the venue and the size of your crowd.</p><a class="btn btn-primary" href="https://crowdpixel.es/en/#contacto">Tell us about your event ↗</a>
+<nav aria-label="Related events" class="related"><a href="https://crowdpixel.es/en/concert-phone-light-show/">Concerts and festivals</a><a href="https://crowdpixel.es/en/led-wristband-alternative/">LED wristband alternative</a><a href="https://crowdpixel.es/en/event-brand-activations/">Brand activations</a><a href="https://crowdpixel.es/en/your-logo-in-the-stands/">Your logo in the stands</a></nav></section></div></div></section></main><footer>
+<div class="container">
+<div class="foot-top">
+<div class="foot-brand">
+<img alt="CrowdPixel" decoding="async" height="941" loading="lazy" src="/assets/logos/logo%20negativo.png" width="1672"/>
+<p>CrowdPixel turns your audience’s smartphones into a new experiential platform: collective light choreography that is shareable and ready for sponsorship.</p>
+<a href="https://www.dalstonlabs.es" rel="noopener" target="_blank"><img alt="Dalston Labs" class="dalston-logo-img" height="1086" src="/assets/logos/logo%20dalston%20labs%20turquesa.png" width="1448"/></a>
+</div>
+<div class="foot-col">
+<h3>Explore</h3>
+<a href="https://crowdpixel.es/en/#concepto">Concept</a>
+<a href="https://crowdpixel.es/en/#beneficios">Production</a>
+<a href="https://crowdpixel.es/en/#como">How it works</a>
+<a href="https://crowdpixel.es/en/#tecnologia">Technology</a>
+<a href="https://crowdpixel.es/en/#comparativa">Examples</a>
+<a href="https://crowdpixel.es/lite/en/">CrowdPixel Lite</a>
+</div>
+<nav aria-label="Solutions" class="foot-col seo-links"><h3>Solutions</h3><a href="https://crowdpixel.es/en/led-wristband-alternative/">LED wristband alternative</a><a href="https://crowdpixel.es/en/concert-phone-light-show/">Concerts and festivals</a><a href="https://crowdpixel.es/en/event-brand-activations/">Brand activations</a></nav><div class="foot-col">
+<h3>Contact</h3>
+<a href="mailto:hola@dalstonlabs.es">hola@dalstonlabs.es</a>
+<p>Calle Hermosilla, 46, 1st floor left<br/>28001 Madrid</p>
+<a href="https://www.dalstonlabs.es" rel="noopener" target="_blank">www.dalstonlabs.es</a>
+<a href="https://crowdpixel.es/en/" rel="noopener" target="_blank">www.crowdpixel.es</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>© <span id="year"></span> CrowdPixel · Powered by Dalston Labs. All rights reserved.</p>
+<div class="foot-legal">
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Legal notice · Dalston Labs</a>
+<a href="https://www.dalstonlabs.es/privacidad.html">Privacy policy · Dalston Labs</a>
+<a href="#cookies" id="cookies">Cookie policy</a>
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Terms and conditions · Dalston Labs</a>
+</div>
+</div>
+</div>
+</footer><script id="cues" type="application/json">[[0, 4, "[Electronic music] The biggest screen is in your hands."], [4, 7.3, "Scan."], [7.3, 9.5, "Pick your zone."], [9.5, 11.4, "Join the show."], [11.4, 14.4, "Every phone. One pixel."], [14.4, 18.3, "Thousands of pixels."], [18.3, 22.5, "[The crowd raises their phones.]"], [22.5, 27.8, "A choreography of light."], [27.8, 30.2, "Want to record your experience?"], [30.2, 34.2, "From the show to your feed."], [34.2, 37.97, "CrowdPixel · Powered by Dalston Labs"]]</script><script src="/video/watch.js"></script><script>const nav=document.getElementById('nav');
+const navLinks=document.getElementById('navLinks');
+const burger=document.getElementById('burger');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
+burger.addEventListener('click',()=>{
+ const open=navLinks.classList.toggle('open');
+ burger.setAttribute('aria-expanded',String(open));
+ burger.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close menu':'Open menu'):(open?'Cerrar menú':'Abrir menú'));
+});
+burger.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();burger.click();}});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label',document.documentElement.lang==='en'?'Open menu':'Abrir menú');}));
+
+</script></body></html>

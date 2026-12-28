@@ -61,7 +61,19 @@ LITE_EVENTS = (
     'lite/en/small-venue-concerts/',
 )
 LOGO_GRADA = ('tu-logo-en-la-grada/', 'en/your-logo-in-the-stands/')
-SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS, *LOGO_GRADA)
+WATCH = (
+    'video/show-luces-moviles/',
+    'en/video/concert-phone-light-show/',
+    'lite/video/show-luces-qr/',
+    'lite/en/video/qr-code-light-show/',
+)
+SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS, *LOGO_GRADA, *WATCH)
+
+
+def watch_metadata(path):
+    html = (ROOT/path/'index.html').read_text()
+    raw, = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    return next(n for n in json.loads(raw)['@graph'] if n['@type']=='VideoObject')
 
 
 def sitemap():
@@ -72,10 +84,10 @@ def sitemap():
     for path in SITEMAP_PATHS:
         entry = ET.SubElement(root, 'url')
         ET.SubElement(entry, 'loc').text = BASE + path
-        if path not in PAGES:
+        if path not in PAGES and path not in WATCH:
             continue
         clip = ET.SubElement(entry, '{%s}video' % v)
-        data = video(path)
+        data = watch_metadata(path) if path in WATCH else video(path)
         for tag, key in [('thumbnail_loc','thumbnailUrl'), ('title','name'),
                          ('description','description'), ('content_loc','contentUrl')]:
             ET.SubElement(clip, '{%s}%s' % (v, tag)).text = data[key]
