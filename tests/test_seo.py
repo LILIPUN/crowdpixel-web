@@ -128,7 +128,8 @@ class DiscoveryTest(unittest.TestCase):
                     self.assertNotIn('breadcrumb',page)
                     self.assertEqual(len(page['mainEntity']),3)
                 else:
-                    self.assertEqual(len(page['mainEntity']),6)
+                    expected = 3 if path in ('fan-engagement-deportivo/', 'en/sports-fan-engagement/') else 6
+                    self.assertEqual(len(page['mainEntity']),expected)
                     crumb = nodes['BreadcrumbList']
                     self.assertEqual(page['breadcrumb']['@id'],crumb['@id'])
                     trail = crumb['itemListElement']
@@ -161,7 +162,12 @@ class DiscoveryTest(unittest.TestCase):
                 for step in nodes['HowTo']['step']:
                     self.assertIn(step['text'],main)
                 links = re.findall(r'<p class="context-link">[^<]*<a href="([^"]+)"',main)
-                if path in ('', 'en/'):
+                if path in ('fan-engagement-deportivo/', 'en/sports-fan-engagement/'):
+                    links = [u for u in links if not u.startswith('#')]
+                    block = re.search(r'<p class="context-link" data-show-links="">(.*?)</p>', main)[1]
+                    links.extend(re.findall(r'href="([^"]+)"', block))
+                    self.assertEqual(len(set(links)), 4)
+                elif path in ('', 'en/'):
                     self.assertTrue({'#rol', '#contacto'}.issubset(links))
                     links = [link for link in links if not link.startswith('#')]
                     self.assertEqual(len(set(links)), 3)

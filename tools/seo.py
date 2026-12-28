@@ -67,7 +67,7 @@ WATCH = (
     'lite/video/show-luces-qr/',
     'lite/en/video/qr-code-light-show/',
 )
-SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS, *LOGO_GRADA, *WATCH)
+SITEMAP_PATHS = (*PAGES, *WRISTBANDS, *CONCERTS, *BRAND, *LITE_EVENTS, *LOGO_GRADA, *WATCH, 'fan-engagement-deportivo/', 'en/sports-fan-engagement/')
 
 
 def watch_metadata(path):
