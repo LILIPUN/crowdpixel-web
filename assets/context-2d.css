@@ -1,0 +1,3 @@
+[data-show-links] { display: flex; align-items: center; gap: 10px 28px; flex-wrap: wrap; }
+main #concepto .split [data-show-links] { margin: 0; }
+main #experiencia [data-show-links] { justify-content: center; text-align: center; }

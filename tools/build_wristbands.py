@@ -139,7 +139,11 @@ def render(en):
         h = substitute(h, pattern, values)
 
     h = re.sub(r'<link [^>]+https://fonts\.[^>]+>\n?', '', h)
-    h = h.replace('</head>', '<link rel="stylesheet" href="/lite/assets/fonts.css">\n</head>')
+    context_css = '<link rel="stylesheet" href="/assets/context-2d.css">'
+    h = h.replace(context_css, '<link rel="stylesheet" href="/lite/assets/fonts.css">\n' + context_css)
+    video_label = 'See how phones light up the stands' if en else 'Ver cómo se ilumina la grada con móviles'
+    h = re.sub(r'(<p class="context-link" data-show-links><a href="[^"]+">).*?</p>',
+               lambda m: m[1] + video_label + '</a></p>', h)
     h = re.sub(r'(?<=")(?:\.\./)?assets/', '/assets/', h)
     h = h.replace("url('assets/", "url('/assets/")
     return h
