@@ -1,9 +1,10 @@
-FROM nginx:1.27-alpine
+FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 
 # Quitar el contenido por defecto de nginx
-RUN rm -rf /usr/share/nginx/html/* && apk add --no-cache python3 ca-certificates
-COPY server /app/server
-RUN mkdir -p /var/lib/crowdpixel-lite && chmod 700 /var/lib/crowdpixel-lite
+RUN rm -rf /usr/share/nginx/html/* && apk add --no-cache python3 tzdata ca-certificates
+COPY server/app.py server/guard.py server/start.sh server/catalog.json server/email_design.py server/emails.py server/mail_transport.py /app/server/
+RUN addgroup -S -g 10001 lite && adduser -S -u 10001 -G lite lite && apk add --no-cache su-exec
+RUN mkdir -p /var/lib/crowdpixel-lite && chmod 700 /var/lib/crowdpixel-lite && chown lite:lite /var/lib/crowdpixel-lite
 
 # Copiar la web estática
 COPY discovery/ /usr/share/nginx/html/
@@ -18,6 +19,8 @@ COPY video /usr/share/nginx/html/video
 COPY en /usr/share/nginx/html/en
 
 # Configuración de nginx (gzip, cache de assets, soporte de vídeo por rangos)
+COPY tools/secure_public.py /tmp/secure_public.py
+RUN python3 /tmp/secure_public.py /usr/share/nginx/html /etc/nginx/approved-hashes.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80

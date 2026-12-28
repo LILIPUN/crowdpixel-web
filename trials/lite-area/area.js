@@ -4,10 +4,6 @@ const $ = (id) => document.getElementById(id),
   params = new URLSearchParams(location.search);
 const esc = (v) =>
   String(v ?? "").replace(/[<>&"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-const euro = (v) =>
-  new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(
-    v / 100,
-  );
 const effects = {
   solid: "Color fijo",
   pulse: "Pulso",
@@ -36,6 +32,9 @@ function notify(msg) {
   toast = setTimeout(() => ($("notice").textContent = ""), 6000);
 }
 async function api(path, data = {}) {
+  if (["recover", "checkout"].includes(path)) {
+    Object.assign(data, await window.formProof($(path), path));
+  }
   const response = await fetch((document.documentElement.dataset.apiBase || "/api/lite/store/") + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -53,7 +52,7 @@ function input(name, label, type = "text", extra = "") {
   return (
     "<label>" +
     label +
-    '<input name="' +
+    '<input maxlength="180" name="' +
     name +
     '" type="' +
     type +
@@ -68,8 +67,8 @@ function title(kicker, text) {
 const guarantee =
   "<h2>Garantía de espectáculo</h2><p>Supervisamos en directo las conexiones y la ejecución de los efectos. Si detectamos y confirmamos un fallo de CrowdPixel que impida realizar tu espectáculo, iniciaremos la devolución íntegra del importe del evento y te avisaremos por correo. No tendrás que solicitarla.</p><small>Las incidencias de la red del recinto, los dispositivos o la operación requieren revisión. Si detectas un problema, puedes escribirnos aunque no aparezca una alerta. Esta garantía no limita tus derechos legales.</small>";
 async function buy(plan) {
-  const { prices, limits, sandbox } = await api("plans");
-  if (!prices[plan]) {
+  const { plans, limits, sandbox } = await api("plans");
+  if (!plans.includes(plan)) {
     app.innerHTML =
       '<section>La compra directa aún no está disponible. <a href="/lite/#planes">Consultar tarifas</a></section>';
     return;
@@ -87,7 +86,7 @@ async function buy(plan) {
       sandbox ? "ENTORNO DE PRUEBA · SIN COBRO REAL" : "CONTRATACIÓN",
       "Prepara tu <em>evento.</em>",
     ) +
-    `<form id="checkout"><div class="grid"><div><section><h2>01 · Datos del cliente</h2><div class="fields">
+    `<form id="checkout"><input hidden name="website" tabindex="-1" autocomplete="off"><div class="grid"><div><section><h2>01 · Datos del cliente</h2><div class="fields">
  <label>Tipo de cliente<select name="type"><option>Empresa</option><option>Particular</option></select></label>
  ${input("company", "Razón social")}${input("name", "Responsable")}${input("email", "Correo para el código", "email")}${input("taxId", "NIF / CIF")}${input("address", "Dirección fiscal y código postal")}${input("country", "País de facturación")}${input("phone", "Teléfono", "tel")}
  </div></section><section><h2>02 · Tu evento</h2><div class="fields">
@@ -95,11 +94,14 @@ async function buy(plan) {
  <label>Zona horaria del recinto<select name="zone">${zones.map((z) => "<option>" + z + "</option>").join("")}</select></label></div>
  <p id="hours"></p></section></div>
  <div><aside><p class="eyebrow">RESUMEN DEL PEDIDO</p><h2>CrowdPixel Lite · ${plan}</h2><p>Hasta ${limits[plan]} conexiones simultáneas<br>Un recinto · Pases ilimitados<br>Ensayo con 5 dispositivos</p>
- <p id="summary"></p><div class="total">${euro(prices[plan])} <small style="font-size:.45em;font-weight:500;white-space:nowrap">+ IVA</small></div><p>Precio de la jornada antes de impuestos. En Stripe podrás introducir tu código de descuento y ver el desglose y el total antes de pagar.</p>
- <label><input required type="checkbox" name="accepted"> He leído la <a target="_blank" href="../privacidad.html">política de privacidad</a> y confirmo los datos de la reserva.</label>
+ <p id="summary"></p><div class="total">Stripe</div><p>Podrás introducir un código de descuento y revisar el desglose y el total en Stripe antes de confirmar el pago.</p>
+ <label><input required type="checkbox" name="accepted"> He leído la <a target="_blank" rel="noopener noreferrer" href="../privacidad.html">política de privacidad</a> y confirmo los datos de la reserva.</label>
  <button class="primary wide" id="pay">Revisar pedido →</button><small>El código de acceso se enviará al correo del responsable tras confirmar el pago.</small></aside>${sandbox ? '<section><p class="eyebrow">BORRADOR · SOLO PRUEBAS</p>' + guarantee + "</section>" : ""}</div></div></form>`;
   const form = $("checkout"),
     f = form.elements;
+  f.company.maxLength = 160;
+  f.phone.maxLength = 40;
+  f.phone.pattern = String.raw`[+0-9\(\) .#xX\-]{3,40}`;
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   if (zones.includes(zone)) f.zone.value = zone;
   let reviewed = false,
@@ -129,7 +131,7 @@ async function buy(plan) {
         d.zone,
         d.email,
       ].join(" · ");
-      $("pay").textContent = "Continuar al pago · " + euro(prices[plan]) + " + IVA";
+      $("pay").textContent = "Revisar el total en Stripe →";
       $("pay").scrollIntoView({ block: "center" });
       return;
     }
@@ -139,11 +141,13 @@ async function buy(plan) {
         ...d,
         accepted: true,
         id,
-        amount: prices[plan],
+
         plan,
         size: Number(d.size),
       });
-      location.assign(res.url);
+      const destination = new URL(res.url);
+      if (destination.origin !== "https://checkout.stripe.com") throw Error("Destino de pago no válido.");
+      location.assign(destination.href);
     } finally {
       $("pay").disabled = false;
     }
@@ -168,7 +172,7 @@ function login(admin = false) {
     '"><button class="primary wide">Entrar →</button></form>' +
     (admin
       ? ""
-      : '<details><summary>¿Has perdido tu código?</summary><form id="recover">' +
+      : '<details><summary>¿Has perdido tu código?</summary><form id="recover"><input hidden name="website" tabindex="-1" autocomplete="off">' +
         input("email", "Correo de contratación", "email") +
         '<button class="wide">Reenviar código</button></form></details>') +
     "</section>";
@@ -281,7 +285,7 @@ function renderCues() {
   $("cues").innerHTML = q
     .map(
       (c, i) =>
-        `<div class="row"><span style="flex:3"><i class="swatch" style="background:${c.color}"></i> ${i + 1}. ${effects[c.effect]} · ${c.duration}s</span><button aria-label="Subir" data-move="-1">↑</button><button aria-label="Bajar" data-move="1">↓</button><button aria-label="Editar" data-move="edit">✎</button><button aria-label="Quitar" data-move="0">×</button></div>`,
+        `<div class="row"><span style="flex:3"><i class="swatch" style="background:${esc(c.color)}"></i> ${i + 1}. ${effects[c.effect]} · ${c.duration}s</span><button aria-label="Subir" data-move="-1">↑</button><button aria-label="Bajar" data-move="1">↓</button><button aria-label="Editar" data-move="edit">✎</button><button aria-label="Quitar" data-move="0">×</button></div>`,
     )
     .join("");
   [...$("cues").children].forEach((row, i) =>
@@ -404,7 +408,7 @@ function brand(v) {
       : "";
     $("preview").style.backgroundSize = b.background ? "cover" : "";
     $("preview").innerHTML = b.logo
-      ? '<img alt="Marca" src="' + b.logo + '">'
+      ? '<img alt="Marca" src="' + esc(b.logo) + '">'
       : "";
   }
   draw();
@@ -444,7 +448,7 @@ async function qr(v) {
     uri +
     '"><a class="button primary wide" download="CrowdPixel.png" href="' +
     uri +
-    '">Descargar PNG</a><a target="_blank" rel="noopener" href="' +
+    '">Descargar PNG</a><a target="_blank" rel="noopener noreferrer" href="' +
     esc(eventData.url) +
     '">Probar enlace del público ↗</a></section>';
 }
@@ -497,17 +501,14 @@ async function orders(data = {}) {
   const { orders } = await api("admin", { key, ...data });
   app.innerHTML =
     title("OPERACIONES / LITE", "Reservas") +
-    "<p>Importe de pedidos pagados · " +
-    euro(
-      orders.reduce((sum, o) => sum + (o.state === "paid" ? o.amount : 0), 0),
-    ) +
+    '<p>Pedidos pagados · ' + orders.filter(o => o.state === "paid").length +
     '</p><div id="reports"></div>' +
     orders
       .map(
         (
           o,
-        ) => `<details><summary>${esc(o.date)} · ${esc(o.event)} · ${esc(o.state)} · ${euro(o.amount)} ${o.active ? " · EN SALA" : ""}</summary><p>${esc(o.email)} · ${o.sent ? "Correo enviado" : "Sin envío confirmado"}<br>${esc(o.hours)} · ${o.capacity} dispositivos · Pico ${o.peak}<br>Pago Stripe · ${esc(o.payment)}</p><button data-act="report">Informe</button>
- ${o.state === "paid" ? `<button data-act="send">Reenviar</button><button data-act="rotate">Renovar código</button><button data-act="cancel">Cancelar acceso sin reembolso</button><div class="row"><label>Fecha<input type="date" value="${o.date}"></label><label>Ampliación en horas<input type="number" value="0" min="0" max="24"></label><label>Aforo<input type="number" value="${o.capacity}"></label><button data-act="change">Modificar</button></div>` : ""}</details>`,
+        ) => `<details><summary>${esc(o.date)} · ${esc(o.event)} · ${esc(o.state)} ${o.active ? " · EN SALA" : ""}</summary><p>${esc(o.email)} · ${o.sent ? "Correo enviado" : "Sin envío confirmado"}<br>${esc(o.hours)} · ${o.capacity} dispositivos · Pico ${o.peak}<br>Pago Stripe · ${esc(o.payment)}</p><button data-act="report">Informe</button>
+ ${o.state === "paid" ? `<button data-act="send">Reenviar</button><button data-act="rotate">Renovar código</button><button data-act="cancel">Cancelar acceso sin reembolso</button><div class="row"><label>Fecha<input type="date" value="${esc(o.date)}"></label><label>Ampliación en horas<input type="number" value="0" min="0" max="24"></label><label>Aforo<input type="number" value="${o.capacity}"></label><button data-act="change">Modificar</button></div>` : ""}</details>`,
       )
       .join("");
   document.querySelectorAll("details").forEach((el, i) =>

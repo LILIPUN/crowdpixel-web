@@ -8,7 +8,7 @@
     paid: 'Test payment confirmed.', pending: 'Checking your payment.',
     cancelled: 'You cancelled the test.', refunded: 'Test payment refunded.',
     error: 'We could not check the payment yet.',
-    paidDetail: 'Your simulated payment has been confirmed. Your transaction breakdown is ready below.',
+    paidDetail: 'Your simulated payment has been confirmed. Check your email for the breakdown.',
     pendingDetail: 'We are waiting for confirmation from Stripe. This window will update automatically.',
     cancelledDetail: 'You can return to the landing and prepare another test.',
     refundedDetail: 'The refund for this simulated payment has been recorded.',
@@ -21,7 +21,7 @@
     paid: 'Pago de prueba confirmado.', pending: 'Estamos verificando tu pago.',
     cancelled: 'Has cancelado la prueba.', refunded: 'Pago de prueba reembolsado.',
     error: 'Aún no hemos podido consultar el pago.',
-    paidDetail: 'Tu pago simulado se ha confirmado. Aquí tienes el desglose de la operación.',
+    paidDetail: 'Tu pago simulado se ha confirmado. Consulta el desglose en tu correo.',
     pendingDetail: 'Estamos esperando la confirmación de Stripe. Esta ventana se actualizará automáticamente.',
     cancelledDetail: 'Puedes volver a la landing y preparar otra prueba.',
     refundedDetail: 'La devolución de este pago simulado está registrada.',
@@ -35,7 +35,7 @@
   dialog.setAttribute('aria-labelledby', 'cp-payment-title');
   dialog.innerHTML = `<div class="cp-pay-top"><span class="cp-lite-wordmark" role="img" aria-label="CrowdPixel Lite"><span class="cp-official-logo"><img src="/lite/assets/crowdpixel-official.png" alt="" width="1672" height="941"></span><b>LITE</b></span><button class="cp-pay-close" aria-label="${c.close}">×</button></div>
     <div class="cp-pay-grid"><section class="cp-pay-story"><span class="cp-pay-tag">${c.badge}</span><div class="cp-pay-symbol" aria-hidden="true">✓</div><p class="cp-pay-kicker">${c.status}</p><h2 id="cp-payment-title"></h2><p class="cp-pay-detail"></p><div class="cp-pay-scene" aria-hidden="true"><i></i><i></i><i></i><span>LIGHT. CONNECT. EXPERIENCE.</span></div></section>
-    <section class="cp-pay-summary" aria-label="${c.plan}"><div class="cp-pay-receipt" hidden><p class="cp-pay-kicker">${c.plan}</p><h3>CrowdPixel Lite <span class="cp-pay-plan"></span></h3><dl>${['base','discount','tax','total'].map(k => `<div class="cp-pay-${k}"><dt>${c[k]}</dt><dd></dd></div>`).join('')}</dl></div><p class="cp-pay-notice">${c.notice}</p><button class="cp-pay-retry" hidden>${c.retry} ↻</button><button class="cp-pay-back">${c.back} <span aria-hidden="true">↗</span></button><p class="cp-pay-help">${c.help} <a href="mailto:info@dalstonlabs.es">info@dalstonlabs.es</a></p></section></div><footer class="cp-pay-footer"><span>Powered by Dalston Labs</span><span>${c.footer}</span></footer>`;
+    <section class="cp-pay-summary" aria-label="${c.plan}"><div class="cp-pay-receipt" hidden><p class="cp-pay-kicker">${c.plan}</p><h3>CrowdPixel Lite <span class="cp-pay-plan"></span></h3></div><p class="cp-pay-notice">${c.notice}</p><button class="cp-pay-retry" hidden>${c.retry} ↻</button><button class="cp-pay-back">${c.back} <span aria-hidden="true">↗</span></button><p class="cp-pay-help">${c.help} <a href="mailto:hola@dalstonlabs.es">hola@dalstonlabs.es</a></p></section></div><footer class="cp-pay-footer"><span>Powered by Dalston Labs</span><span>${c.footer}</span></footer>`;
   document.body.append(dialog);
   const el = name => dialog.querySelector(name);
   const session = query.get('session_id') || '';
@@ -62,11 +62,6 @@
     el('.cp-pay-retry').hidden = !['error'].includes(state);
     if (state === 'paid') {
       el('.cp-pay-plan').textContent = receipt.plan;
-      const format = new Intl.NumberFormat(en ? 'en-IE' : 'es-ES', {style:'currency',currency:'EUR'});
-      ['base','discount','tax','total'].forEach(k => {
-        const cents = receipt[k === 'base' ? 'subtotal' : k];
-        el('.cp-pay-' + k + ' dd').textContent = (k === 'discount' ? '−' : '') + format.format(cents/100);
-      });
     }
   }
   async function check() {
@@ -79,7 +74,7 @@
       const result = await response.json();
       if (closed) return;
       const state = result.state;
-      if (state === 'paid' && result.sandbox === 1 && ['SALA','CLUB','STAGE'].includes(result.plan) && ['subtotal','discount','tax','total'].every(k => Number.isSafeInteger(result[k]) && result[k] >= 0)) paint('paid', result);
+      if (state === 'paid' && result.sandbox === 1 && ['SALA','CLUB','STAGE'].includes(result.plan)) paint('paid', result);
       else if (state === 'refunded') paint('refunded');
       else if (cancelled) paint('cancelled');
       else if (attempts < 8) { paint('pending'); timer = setTimeout(check, 1800); }
