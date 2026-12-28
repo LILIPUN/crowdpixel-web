@@ -161,7 +161,12 @@ class DiscoveryTest(unittest.TestCase):
                 for step in nodes['HowTo']['step']:
                     self.assertIn(step['text'],main)
                 links = re.findall(r'<p class="context-link">[^<]*<a href="([^"]+)"',main)
-                self.assertEqual(len(set(links)),2)
+                if path in ('', 'en/'):
+                    self.assertTrue({'#rol', '#contacto'}.issubset(links))
+                    links = [link for link in links if not link.startswith('#')]
+                    self.assertEqual(len(set(links)), 3)
+                else:
+                    self.assertEqual(len(set(links)), 2)
                 for link in links:
                     dst, _, fragment = link.lstrip('/').partition('#')
                     self.assertIn(dst,SITEMAP_PATHS)

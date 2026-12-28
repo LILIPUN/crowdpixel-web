@@ -95,7 +95,8 @@ def section(html, name, changes):
 
 def render(en):
     copy = EN if en else ES
-    original = (ROOT/('en/index.html' if en else 'index.html')).read_text()
+    # The comparison pages use the approved pre-3A layout.
+    original = (ROOT/'tools/templates'/('wristbands-en.html' if en else 'wristbands-es.html')).read_text()
     # The comparison page uses the six benefit cards for its own questions.
     h = re.sub(r'<div class="grid6" id="faq-home">.*?</div></div>(?=<p class="context-link">)', '', original, flags=re.S)
     related = iter(copy['related'])
