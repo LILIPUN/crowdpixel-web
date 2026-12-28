@@ -20,6 +20,13 @@ def email_ok(value):
 
 def keys():
     site, secret = os.getenv('TURNSTILE_SITE_KEY'), os.getenv('TURNSTILE_SECRET_KEY')
+    if os.getenv("TURNSTILE_FILE"):
+        with open(os.environ["TURNSTILE_FILE"], encoding="ascii") as f:
+            config = dict(line.strip().split("=", 1) for line in f if line.strip())
+        site = config["TURNSTILE_SITE_KEY"]
+        secret = config["TURNSTILE_SECRET_KEY"]
+        if not site or not secret:
+            raise RuntimeError("Missing Turnstile credential")
     if bool(site) != bool(secret):
         raise RuntimeError('Incomplete Turnstile configuration')
     return site, secret
