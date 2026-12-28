@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-from tools.seo import SITEMAP_PATHS
+from tools.seo import SITEMAP_PATHS, WATCH
 from pathlib import Path
 from urllib.parse import urlparse
 import uuid
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
   p.wait_for_timeout(120)
   assert google==['/gtm.js'],(path,google)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),path
-  if path.startswith('lite/'):
+  if path.startswith('lite/') and path not in WATCH:
    p.locator('.hero [data-register]').first.evaluate('el=>el.click()')
    p.evaluate("""()=>{let f=document.querySelector('#tarifa-form'); for(let e of f.querySelectorAll('input[required]')){if(e.type=='checkbox')e.checked=true;else e.value=e.type=='email'?'test@example.com':'Prueba'}f.requestSubmit()}""")
    p.wait_for_timeout(200)

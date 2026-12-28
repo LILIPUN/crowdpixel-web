@@ -5,7 +5,7 @@ import re
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-from seo import BASE, PAGES, ROOT, SITEMAP_PATHS, WRISTBANDS, CONCERTS, BRAND, LITE_EVENTS, LOGO_GRADA
+from seo import BASE, PAGES, WATCH, watch_metadata, ROOT, SITEMAP_PATHS, WRISTBANDS, CONCERTS, BRAND, LITE_EVENTS, LOGO_GRADA
 from build_wristbands import ES, EN
 
 parser = argparse.ArgumentParser()
@@ -50,6 +50,7 @@ titles.update(zip(LOGO_GRADA, [
     'Tu logo en la grada con los móviles del público | CrowdPixel',
     'Your logo in the stands with a phone light show | CrowdPixel',
 ]))
+titles.update({path:watch_metadata(path)['name'] for path in WATCH})
 for path in SITEMAP_PATHS:
     with urlopen(base+path, timeout=15) as r:
         html = r.read().decode()
