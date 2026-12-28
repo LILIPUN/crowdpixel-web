@@ -51,6 +51,7 @@ titles.update(zip(LOGO_GRADA, [
     'Your logo in the stands with a phone light show | CrowdPixel',
 ]))
 titles.update({path:watch_metadata(path)['name'] for path in WATCH})
+titles.update({'fan-engagement-deportivo/': 'Tifo digital y fan engagement en estadios | CrowdPixel', 'en/sports-fan-engagement/': 'Digital tifos and stadium fan engagement | CrowdPixel'})
 for path in SITEMAP_PATHS:
     with urlopen(base+path, timeout=15) as r:
         html = r.read().decode()

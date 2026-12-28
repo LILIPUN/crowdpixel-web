@@ -15,6 +15,7 @@ COPY alternativa-pulseras-led /usr/share/nginx/html/alternativa-pulseras-led
 COPY luces-moviles-conciertos /usr/share/nginx/html/luces-moviles-conciertos
 COPY activaciones-marca-eventos /usr/share/nginx/html/activaciones-marca-eventos
 COPY tu-logo-en-la-grada /usr/share/nginx/html/tu-logo-en-la-grada
+COPY fan-engagement-deportivo /usr/share/nginx/html/fan-engagement-deportivo
 COPY video /usr/share/nginx/html/video
 COPY en /usr/share/nginx/html/en
 

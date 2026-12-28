@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="canonical" href="https://crowdpixel.es/en/sports-fan-engagement/">
+<link href="https://crowdpixel.es/fan-engagement-deportivo/" hreflang="es" rel="alternate"/>
+<link href="https://crowdpixel.es/en/sports-fan-engagement/" hreflang="en" rel="alternate"/>
+<link href="https://crowdpixel.es/fan-engagement-deportivo/" hreflang="x-default" rel="alternate"/>
+<link href="/assets/fonts/home.css" rel="stylesheet"/>
+<style>
+:root{
+  --mint:#2FDCC0;
+  --mint-bright:#3EE9CB;
+  --mint-deep:#1FB89F;
+  --blue:#2E9BF0;
+  --bg:#05100F;
+  --bg2:#0A1B1B;
+  --bg3:#0E2523;
+  --ink:#EAFBF6;
+  --muted:#9DBBB5;
+  --line:rgba(47,220,192,.16);
+  --overlay:rgba(0,0,0,.35);
+  --nav-h:74px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+::selection{background:var(--mint);color:#04100E}
+/* Scrollbar */
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#04100E}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--mint),var(--blue));border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:var(--mint-bright)}
+
+img{max-width:100%;display:block;height:auto}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);z-index:1000;
+  background:var(--mint);
+  display:flex;align-items:center;
+  transition:background .4s ease, box-shadow .4s ease, height .4s ease;
+}
+.nav.scrolled{
+  background:rgba(31,184,159,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  height:62px;
+}
+.nav .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-logo img{height:68px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28));transition:height .4s ease}
+.nav.scrolled .nav-logo img{height:50px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{
+  color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  position:relative;padding:6px 0;transition:opacity .25s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#fff;transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{opacity:.85}
+.nav-cta{
+  background:#0A1512;
+  border:1.5px solid var(--mint);border-radius:40px;padding:9px 22px !important;
+  font-size:.72rem !important;color:var(--mint) !important;
+  transition:background .3s,border-color .3s,color .3s,box-shadow .3s;
+}
+.nav-cta::after{display:none !important}
+.nav-cta:hover{background:#04100E;border-color:var(--mint-bright);color:var(--mint-bright) !important;box-shadow:0 6px 20px rgba(47,220,192,.28);opacity:1}
+.lang{color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.1em;opacity:.9}
+.lang b{opacity:1}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.burger span{width:26px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
+
+/* ============ SCROLL VIDEO HERO ============ */
+.scroll-video-hero{height:352vh;position:relative}
+.scroll-video-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
+.scroll-video-sticky video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.hero-content{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  text-align:left;
+  background:var(--overlay);
+  padding:clamp(130px,18vh,180px) 8vw 92px;
+}
+.hero-inner{max-width:760px;transform:none}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-weight:700;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--mint-bright);margin-bottom:26px;
+}
+.hero-eyebrow::before{content:"";width:44px;height:1.5px;background:var(--mint)}
+.hero-content h1{
+  font-weight:800;line-height:1.02;letter-spacing:-.02em;
+  font-size:clamp(2.15rem,4.9vw,4.15rem);color:#fff;
+}
+.hero-content h1 .thin{display:block;font-weight:100;font-style:italic;color:var(--mint-bright);margin-top:.1em}
+.hero-sub{
+  margin-top:28px;max-width:520px;font-weight:300;font-size:clamp(1rem,1.5vw,1.18rem);color:#d8ece7;
+}
+.hero-actions{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:700;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;
+  padding:16px 32px;border-radius:44px;cursor:pointer;border:none;transition:transform .3s,box-shadow .3s,background .3s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--mint),var(--blue));color:#04100E;box-shadow:0 12px 34px rgba(47,220,192,.32)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(47,220,192,.5)}
+.btn-ghost{background:transparent;color:#fff;border:1.6px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.scroll-hint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;
+  color:rgba(255,255,255,.65);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-hint .mouse{width:22px;height:36px;border:2px solid rgba(255,255,255,.5);border-radius:14px;position:relative}
+.scroll-hint .mouse::after{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:3px;height:7px;background:#fff;border-radius:2px;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+.hero-dalston{position:absolute;right:calc(4vw + 38px);bottom:calc(9vh + 38px);z-index:4;display:block;line-height:0;transition:transform .3s}
+.hero-dalston img{height:68px;width:auto;border-radius:0;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.hero-dalston:hover{transform:translateY(-3px)}
+.scroll-progress-bar{position:absolute;bottom:0;left:0;width:100%;height:4px;background:rgba(255,255,255,.14);z-index:4}
+.scroll-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--mint),var(--blue));transition:width .05s linear}
+
+/* ============ SECTIONS ============ */
+section{position:relative}
+.pad{padding:130px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-weight:700;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mint);margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:38px;height:1.5px;background:var(--mint)}
+h2.title{
+  font-weight:800;line-height:1.05;letter-spacing:-.02em;
+  font-size:clamp(2rem,4.4vw,3.5rem);color:#fff;
+}
+h2.title .thin{font-weight:100;font-style:italic;color:var(--mint-bright)}
+.lead{margin-top:22px;font-weight:300;font-size:1.1rem;color:var(--muted);max-width:640px}
+
+/* Concept / split */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.concept p{margin-top:22px;color:var(--muted);font-weight:300;font-size:1.05rem}
+.concept p strong{color:var(--ink);font-weight:600}
+.concept-img{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.concept-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:20px}
+.concept-img video{height:auto;width:100%;display:block}
+#concepto .split{align-items:flex-start}
+#concepto .concept-img{margin-top:225px;overflow:visible}
+#concepto .concept-img video{position:relative;z-index:1;border-radius:20px}
+#concepto .concept-img::after{z-index:2;box-shadow:inset 0 0 0 2px var(--mint)}
+.video-accent{position:absolute;top:-0.3cm;right:-0.3cm;width:3cm;height:3cm;background:var(--mint);z-index:0;border-top-right-radius:20px}
+.tags{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.tag{border:1px solid var(--line);border-radius:40px;padding:10px 20px;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--mint-bright);background:rgba(47,220,192,.05);cursor:default;transition:transform .3s ease,background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.tag:hover{transform:translateY(-4px);background:var(--mint);color:#04100E;border-color:var(--mint);box-shadow:0 10px 26px rgba(47,220,192,.32)}
+
+/* Parallax band */
+.band{position:relative;height:78vh;min-height:520px;overflow:hidden;display:flex;align-items:center}
+.band-bg{position:absolute;inset:-15% 0;background-size:cover;background-position:center;will-change:transform}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,15,.55),rgba(5,16,15,.15) 55%,rgba(5,16,15,.55));z-index:1}
+.band .container{position:relative;z-index:2}
+.band h2{font-weight:800;font-size:clamp(2.4rem,6vw,5rem);line-height:1;color:#fff;letter-spacing:-.02em;max-width:560px;margin-left:min(17cm,50vw)}
+.band h2 .thin{font-weight:100;font-style:italic;color:var(--mint-bright);display:block}
+
+/* Benefits grid */
+.bg-alt{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:18px;padding:34px 30px;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,box-shadow .5s,background .5s;position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--mint),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.card::after{content:"";position:absolute;top:-40%;right:-30%;width:220px;height:220px;background:radial-gradient(circle,rgba(46,155,240,.22),transparent 65%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.card:hover{transform:translateY(-12px) scale(1.02);border-color:rgba(47,220,192,.5);box-shadow:0 36px 70px rgba(0,0,0,.5);background:linear-gradient(160deg,rgba(47,220,192,.06),rgba(255,255,255,.01))}
+.card:hover::before{transform:scaleX(1)}
+.card:hover::after{opacity:1}
+.card .num{position:absolute;top:24px;right:28px;z-index:1;font-weight:800;font-size:2.9rem;line-height:1;color:var(--blue);letter-spacing:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),color .5s ease}
+.card:hover .num{transform:scale(1.14);color:var(--mint-bright)}
+.card .ic{width:52px;height:52px;margin:10px 0 20px;color:var(--mint-bright);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .ic{transform:scale(1.15) rotate(-8deg)}
+.card h3,.card p{position:relative;z-index:1}
+.card h3{font-weight:700;font-size:1.22rem;margin-bottom:12px;color:#fff}
+.card p{color:var(--muted);font-weight:300;font-size:.96rem}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0}
+.stat{text-align:center}
+.stat .n{font-weight:800;font-size:clamp(2.4rem,4vw,3.4rem);background:linear-gradient(120deg,var(--mint),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat .l{margin-top:10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px}
+.step{position:relative}
+.step-img{border-radius:18px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 26px 60px rgba(0,0,0,.5);position:relative}
+.step-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.step:hover .step-img img{transform:scale(1.06)}
+.step-n{position:absolute;top:20px;left:22px;z-index:3;font-weight:800;font-size:4.4rem;color:var(--mint);line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.step h3{font-weight:700;font-size:1.3rem;margin:22px 0 10px;color:var(--mint);letter-spacing:.02em}
+#como h2.title .thin{display:block}
+.step p{color:var(--muted);font-weight:300;font-size:.96rem}
+
+/* Tech */
+.tech{background:radial-gradient(1200px 600px at 80% -10%,rgba(46,155,240,.1),transparent),linear-gradient(180deg,var(--bg2),var(--bg))}
+.tech-feats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.feat{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:600;color:var(--ink);background:rgba(47,220,192,.06);border:1px solid var(--line);border-radius:40px;padding:11px 20px;cursor:default;transition:transform .3s ease,background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.feat:hover{transform:translateY(-4px);background:var(--mint);color:#04100E;border-color:var(--mint);box-shadow:0 10px 26px rgba(47,220,192,.32)}
+.feat .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);transition:background .3s ease,box-shadow .3s ease}
+.feat:hover .dot{background:#04100E;box-shadow:none}
+.tech-diagram{margin-top:64px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55);padding:0.55cm;background:#050c0b}
+.tech-diagram img{display:block;width:100%;border-radius:8px}
+
+/* Comparison table */
+#comparativa{margin-top:-2cm}
+.compare{overflow-x:auto;margin-top:56px;border-radius:18px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:20px 24px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+thead th{font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.02)}
+thead th.cp{background:linear-gradient(120deg,rgba(47,220,192,.16),rgba(46,155,240,.16));color:#fff;font-size:1.05rem}
+.cp-logo{height:78px;width:auto;display:block}
+tbody td:first-child{font-weight:700;color:#fff;width:26%}
+tbody td.old{color:var(--muted);font-weight:300}
+tbody td.cp{color:var(--mint-bright);font-weight:500;background:rgba(47,220,192,.04);font-style:italic}
+tbody tr:last-child td{border-bottom:none}
+tbody td{transition:background .35s ease,color .35s ease}
+tbody tr:hover td{background:rgba(47,220,192,.10)}
+tbody tr:hover td.cp{background:rgba(47,220,192,.20)}
+tbody tr:hover td.old{color:var(--ink)}
+tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--mint)}
+
+/* App gallery */
+.gallery{background:linear-gradient(180deg,var(--bg),#04100E)}
+.gallery-img{margin-top:60px;border-radius:16px;overflow:hidden;padding:40px;background:linear-gradient(160deg,rgba(255,255,255,.03),transparent);border:1px solid var(--line)}
+
+/* Role / Dalston */
+.role{background:radial-gradient(900px 500px at 15% 20%,rgba(47,220,192,.08),transparent)}
+.role h2{font-size:clamp(2.2rem,5vw,4rem)}
+.role .big{font-weight:800;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1;color:#fff;letter-spacing:-.02em}
+.role .big .thin{font-weight:100;font-style:italic;color:var(--mint-bright);display:block;font-size:.6em;margin-top:.15em}
+
+.divider-mint{border:0;height:1px;width:100%;background:var(--mint);opacity:.8;margin:0}
+/* Final CTA */
+.final{text-align:center;background:linear-gradient(180deg,#04100E,var(--bg3));position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;bottom:-40%;left:50%;transform:translateX(-50%);width:120%;height:80%;background:radial-gradient(ellipse at center,rgba(47,220,192,.22),transparent 62%);pointer-events:none}
+.final .container{position:relative;z-index:2}
+.final h2{font-weight:800;font-size:clamp(2.2rem,5.5vw,4.4rem);line-height:1.04;color:#fff;max-width:900px;margin:0 auto;letter-spacing:-.02em}
+.final .thin{font-weight:100;font-style:italic;color:var(--mint-bright);display:block}
+.final .lead{margin:26px auto 42px;text-align:center}
+.final-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Contact form */
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:760px;margin:52px auto 0;text-align:left}
+.field{display:flex;flex-direction:column;gap:9px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.field input,.field textarea{
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;
+  padding:15px 17px;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:300;width:100%;
+  transition:border-color .3s ease,box-shadow .3s ease,background .3s ease;
+}
+.field input::placeholder,.field textarea::placeholder{color:#5f7d78}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--mint);background:rgba(255,255,255,.05);box-shadow:0 0 0 3px rgba(47,220,192,.16)}
+.field textarea{resize:vertical;min-height:140px;line-height:1.6}
+.form-submit{grid-column:1 / -1;display:flex;justify-content:center;margin-top:8px}
+.form-note{grid-column:1 / -1;text-align:center;color:#5f7d78;font-size:.82rem;font-weight:300;margin-top:4px}
+
+/* Footer */
+footer{background:#030B0A;border-top:1px solid var(--line);padding:70px 0 34px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
+.foot-brand img{width:auto;height:144px;margin-bottom:20px}
+.foot-brand p{color:var(--muted);font-weight:300;font-size:.92rem;max-width:340px}
+.dalston-logo-img{height:66px;width:auto;margin-top:26px;border-radius:0;display:block}
+.foot-col h3{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:18px;font-weight:700}
+.foot-col a,.foot-col p{display:block;color:var(--muted);font-weight:300;font-size:.92rem;margin-bottom:11px;transition:color .25s}
+.foot-col a:hover{color:var(--mint-bright)}
+.foot-bottom{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+.foot-bottom p{color:#5f7d78;font-size:.8rem;font-weight:300}
+.foot-legal{display:flex;gap:22px;flex-wrap:wrap}
+.foot-legal a{color:#5f7d78;font-size:.8rem;font-weight:400}
+.foot-legal a:hover{color:var(--mint)}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.reveal.d4{transition-delay:.4s}.reveal.d5{transition-delay:.5s}.reveal.d6{transition-delay:.6s}
+.reveal-x{opacity:0;transform:translateX(-46px);transition:opacity .9s ease,transform .9s ease}
+.reveal-x.in{opacity:1;transform:none}
+
+/* ============ LIGHTBOX ============ */
+img.zoomable{cursor:zoom-in;transition:filter .3s ease}
+img.zoomable:hover{filter:brightness(1.08)}
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(3,11,10,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:5vh 4vw;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:12px;box-shadow:0 40px 110px rgba(0,0,0,.65);transform:scale(.95);transition:transform .35s cubic-bezier(.2,.7,.2,1);cursor:zoom-out}
+.lightbox.open img{transform:scale(1)}
+.lightbox-close{position:absolute;top:22px;right:26px;width:50px;height:50px;border:1.6px solid var(--mint);border-radius:50%;background:rgba(10,21,18,.55);color:var(--mint);font-size:1.7rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s ease,color .3s ease,transform .3s ease}
+.lightbox-close:hover{background:var(--mint);color:#04100E;transform:rotate(90deg)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:960px){
+  .split{grid-template-columns:1fr;gap:44px}
+  #concepto .concept-img{margin-top:0}
+  .band h2{margin-left:0}
+  .grid6{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr;gap:44px}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .contact-strip{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;
+    flex-direction:column;justify-content:center;gap:34px;
+    background:var(--mint-deep);padding:40px;transition:right .4s ease;
+  }
+  .nav-links.open{right:0}
+  .burger{display:flex}
+  .pad{padding:88px 0}
+  .stats{grid-template-columns:repeat(2,1fr);gap:34px 20px}
+  .grid6{grid-template-columns:1fr}
+  .contact-form{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+  .hero-content{padding:125px 6vw 72px}
+  .scroll-video-hero{height:100vh}
+  .scroll-hint{display:none}
+  .nav-logo img{height:54px}
+  .nav.scrolled .nav-logo img{height:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-video-hero{height:100vh}
+  *{scroll-behavior:auto}
+}
+/* Language switch shared with the Lite navigation pattern. */
+.home-language-switch{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(5,16,15,.25);border-radius:999px;margin-left:20px;flex-shrink:0}
+.home-language-switch a{display:block;padding:7px 9px;border-radius:999px;color:#08241d;font-size:11px;font-weight:700;line-height:1;text-decoration:none}
+.home-language-switch a[aria-current="page"]{background:#05100F;color:#5bf4d9}
+.home-language-switch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:1100px){
+ .home-language-switch{margin-left:auto;margin-right:18px}
+ .nav-links{position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;flex-direction:column;justify-content:center;gap:34px;background:var(--mint-deep);padding:40px;transition:right .4s ease}
+ .nav-links.open{right:0}
+ .burger{display:flex;position:relative;z-index:1}
+}
+@media(max-width:420px){
+ .nav-logo img{max-width:45vw;height:auto}
+ .home-language-switch{margin-right:10px}
+ .home-language-switch a{padding:7px}
+ .nav .container{padding:0 16px}
+}
+</style>
+<noscript><style>.reveal,.reveal-x{opacity:1;transform:none}</style></noscript>
+<link href="/assets/concept-spot.css?v=2" rel="stylesheet"/><!-- seo:start -->
+<title>Digital tifos and stadium fan engagement | CrowdPixel</title>
+<link as="image" fetchpriority="high" href="/video/show16.jpg" rel="preload" type="image/jpeg"/>
+<meta content="Create a digital tifo with fans’ phones. Explore light waves, animated mosaics and sponsor activations for sports clubs, stadiums and indoor arenas." name="description"/>
+<meta content="Digital tifos and stadium fan engagement | CrowdPixel" property="og:title"/>
+<meta content="Create a digital tifo with fans’ phones. Explore light waves, animated mosaics and sponsor activations for sports clubs, stadiums and indoor arenas." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://crowdpixel.es/en/sports-fan-engagement/" property="og:url"/>
+<meta content="CrowdPixel" property="og:site_name"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="es_ES" property="og:locale:alternate"/>
+<meta content="https://crowdpixel.es/video/show16.jpg" property="og:image"/>
+<meta content="1920" property="og:image:width"/>
+<meta content="1046" property="og:image:height"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="Digital tifo simulation across three tiers" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Digital tifos and stadium fan engagement | CrowdPixel" name="twitter:title"/>
+<meta content="Create a digital tifo with fans’ phones. Explore light waves, animated mosaics and sponsor activations for sports clubs, stadiums and indoor arenas." name="twitter:description"/>
+<meta content="https://crowdpixel.es/video/show16.jpg" name="twitter:image"/>
+<meta content="Digital tifo simulation across three tiers" name="twitter:image:alt"/>
+<!-- seo:end -->
+<style id="context-links">main .context-link{margin:28px 0 0;font-size:1rem;line-height:1.6;color:var(--muted)}main .context-link a{color:var(--mint-bright);text-decoration:underline;text-underline-offset:.2em}@media(max-width:768px){.hero-dalston{bottom:18px;right:6vw}.hero-content{padding-block:94px 100px}.hero-actions{gap:12px;margin-top:24px}.hero-inner{min-width:0;max-width:100%}}@media(max-width:768px) and (max-height:740px){.hero-eyebrow{margin-bottom:14px}.hero-sub{margin-top:16px}.hero-actions{margin-top:16px;gap:8px}.hero-actions .btn{padding:12px 18px}.hero-dalston img{height:44px}.hero-content{padding-block:85px 70px}}@media(max-width:768px) and (max-height:640px){.hero-content h1{font-size:1.85rem}.hero-actions .btn{font-size:.76rem;padding:10px 14px}.hero-sub{line-height:1.4}.hero-dalston{bottom:10px}.hero-eyebrow{letter-spacing:.17em}}</style><style id="seo-footer">
+@media(min-width:1025px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1.28fr .79fr 1.14fr 1fr;gap:clamp(22px,2.4vw,40px)}
+}
+@media(min-width:769px) and (max-width:1024px){
+ footer .foot-top,footer .footer-top{grid-template-columns:1fr 1fr}
+}
+footer .seo-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style><link href="/assets/context-2d.css" rel="stylesheet"/>
+<meta content="index,follow,max-image-preview:large,max-video-preview:-1" name="robots"/><style>.hero-content{background:linear-gradient(90deg,rgba(0,17,18,.73),rgba(0,17,18,.58) 43%,rgba(0,0,0,.35) 74%)}h1,.title,.final h2{text-wrap:balance}#concepto h2 .thin{display:block}@media(max-width:768px){.hero-content{background:linear-gradient(90deg,rgba(0,17,18,.74),rgba(0,17,18,.42))}}.concept-img::after{pointer-events:none}.tech-diagram img{height:auto} .hero-content h1 .thin{font-size:.77em;font-weight:200} @media(max-height:820px) and (min-width:769px){.hero-content h1{font-size:clamp(2rem,6.6vh,3.8rem)}} @media(max-width:768px) and (max-height:740px){.hero-content h1{font-size:clamp(1.48rem,4.35vh,2.1rem)}.hero-sub{font-size:.94rem}}</style><link href="/assets/seo/icon-32.png?v=phones" rel="icon" sizes="32x32" type="image/png"/><link href="/assets/seo/icon-192.png?v=phones" rel="icon" sizes="192x192" type="image/png"/><link href="/assets/seo/icon-180.png?v=phones" rel="apple-touch-icon"/><style>
+ #efectos .grid6{margin-top:34px}
+ #efectos .fx{padding:0;display:flex;flex-direction:column}
+ #efectos .clip{cursor:pointer;position:relative;display:block;padding:0;width:100%;border:0;background:#05100f;color:white;font:inherit;text-align:left}
+ #efectos video{width:100%;height:auto;aspect-ratio:1;display:block}
+ #efectos .clip:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}
+ .fx-text{padding:22px 24px 26px}
+ .fx-text h3{margin:0 0 7px}
+ .fx-mark,.fx-play{position:absolute;background:rgba(4,14,18,.84);border:1px solid #ffffff59;border-radius:99px;display:grid;place-items:center}
+ .fx-mark{top:16px;left:16px;font-weight:600;letter-spacing:.04em;font-size:.74rem;padding:6px 12px}
+ .fx-play{bottom:16px;right:16px;width:44px;height:44px;background:linear-gradient(120deg,var(--mint),var(--blue))}
+ .fx-play:before{content:"";border:7px solid transparent;border-left:11px solid #071a1a;margin-right:-10px}
+ .clip[aria-pressed=true] .fx-play:before{width:5px;height:14px;border:solid #071a1a;border-width:0 4px;margin:0}
+ @media(prefers-reduced-motion:reduce){#efectos .fx:hover{transform:none}}
+ </style><style>.step-img .clip{display:block;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#05100f;position:relative}.step-img video{display:block;width:100%;height:100%;object-fit:cover}.step-img .clip:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}.step-img .step-n{pointer-events:none}</style><style>
+ #app{padding-block:clamp(90px,9vw,125px)}
+ #app .gallery-img{position:relative;padding:0;margin-top:32px;max-width:100%;width:min(1144px,126vh);border:1px solid var(--mint);scroll-margin-top:82px}
+ #app video{aspect-ratio:16/9}
+ #app .lead{max-width:820px}
+ #app .intro-start{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);white-space:nowrap;cursor:pointer}
+ #app .intro-start[hidden]{display:none}
+ @media(max-width:600px){#app .intro-start{bottom:7%;left:5%;transform:none;font-size:.68rem;padding:9px 11px}}
+ </style><style>main .day {
+ --ink:#082e2c;--muted:#315655;--mint:#006e62;--mint-bright:#00776a;--line:#c5e1dc;
+ color:var(--ink);background:#f5fcfa;
+}
+main .day h2,main .day h3,main .day tbody td:first-child{color:var(--ink)}
+main .day h2 .thin{font-weight:300;color:var(--mint-bright)}
+main .day .eyebrow:before,main .day .feat .dot{background:#12bba0}
+main .day .lead,main .day .concept p,main .day .card p,main .day td.old{font-weight:400}
+main .day .btn-primary,.day .video-accent{--mint:#2fdcc0}
+main .day :is(.feat,.tag){background:#e1f7f1;border-color:#a9dfd4}
+main .day :is(.feat,.tag):hover{background:#8ff0dc}
+main .day :is(.card,.compare,.tech-diagram,.concept-img,.gallery-img){box-shadow:0 18px 48px -16px #073e392f}
+main .day .card,main .day .compare{background:white}
+main .day .card:hover{border-color:#38c9ad}
+main .day a:not(.btn):hover{color:#004f49}
+#app.day{background:radial-gradient(ellipse at 98% 0%,#ccf6ec,transparent 58%),#fbfefd}
+#app.day .gallery-img{border:0;background:#05100f}
+#concepto.day{background:linear-gradient(145deg,#e1f9f3,#fff 62%,#eef8ff)}
+#concepto.day .concept-img:after{box-shadow:inset 0 0 0 1px #2fdcc0}
+#tecnologia.day{background:linear-gradient(175deg,#fff,#e3f7f4)}
+#tecnologia.day .tech-diagram{padding:0;border:0}
+#comparativa.day{margin-top:0;background:#f1faf9}
+#comparativa thead th{background:#dbf3ee}
+#comparativa thead th.cp{background:#a2e8d9;color:#083b35}
+#comparativa td.cp{background:#effbf8;color:#006658}
+#comparativa tr:hover td.cp{background:#daf6ee}
+#contacto.day{background:linear-gradient(135deg,#dff9f3,#f9fdfc 50%,#e0f6f7)}
+#contacto.day:before{display:none}
+#contacto.day :is(input,textarea){background:#fff;border-color:#9fcac3;font-weight:400}
+#contacto.day :is(input,textarea):focus{border-color:#00776a}
+#contacto.day .form-note,#contacto.day ::placeholder{color:#466662;font-weight:400}
+#rol h2 .thin,#efectos h2 .thin,#beneficios h2 .thin{font-weight:200}
+.fans-link{font:600 .9rem Montserrat,sans-serif;background:none;border:none;color:var(--mint-bright);cursor:pointer;margin-top:18px;position:relative;z-index:2}
+#fanplay{margin:auto;padding:0;background:var(--bg);color:white;border:1px solid #2fdcc07d;border-radius:20px;max-width:min(90vw,74vh,600px)}
+#fanplay::backdrop{background:#03100ede}
+#fanplay video{display:block;width:100%;aspect-ratio:1}
+#fanplay div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;font-size:.95rem}
+#fanplay button{background:transparent;color:var(--mint);font-size:26px;cursor:pointer;border:none;padding:0 6px}
+@media(max-width:680px){
+ #comparativa table{min-width:0;table-layout:fixed}
+ #comparativa td,#comparativa th{padding:13px 7px;font-size:clamp(.72rem,2.9vw,.9rem);line-height:1.45;overflow-wrap:anywhere;hyphens:auto}
+ #comparativa th:first-child{width:29%}
+ main .day .tag,main .day .feat{padding:9px 13px}
+}
+</style><style>
+.scroll-video-hero,.scroll-video-sticky{height:100svh;min-height:560px}
+.scroll-video-sticky{position:relative;background:#031014}
+.hero-content{background:linear-gradient(90deg,rgba(0,10,19,.91),rgba(1,16,24,.76) 29%,rgba(0,7,17,.14) 57%,transparent 73%),linear-gradient(0deg,#020b134d,transparent 28%)}
+.hero-inner{max-width:min(53vw,740px)}
+.hero-sub{max-width:455px}
+.scroll-progress-bar{display:none}
+.motion{position:absolute;bottom:25px;left:8vw;border:1px solid #fff9;border-radius:50%;width:40px;height:40px;background:#041517bc;cursor:pointer;color:white;z-index:5;font:600 16px/1 Montserrat,Arial}
+.motion:hover{color:var(--mint)}
+@media(max-aspect-ratio: 6/5){
+.scroll-video-sticky #heroVideo{height:min(47svh,98vw);top:9%;object-position:68% 50%}
+.hero-content{justify-content:flex-end;padding:0 6vw 10svh;background:linear-gradient(0deg,#031014 0%,#031014 43%,transparent 52%)}
+.hero-inner{max-width:100%}
+.hero-content h1{font-size:clamp(1.7rem,4.2svh,3.8rem)}
+.hero-actions{margin-top:16px;gap:12px}
+.hero-eyebrow{margin-bottom:12px}
+.hero-sub{margin-top:15px;max-width:600px}
+.motion{bottom:12px;left:6vw}
+.hero-dalston{bottom:15px;right:6vw}
+.hero-dalston img{height:52px}
+}
+@media(max-aspect-ratio: 6/5) and (max-height:790px){
+.hero-content{padding-bottom:11svh}
+.hero-content .btn{font-size:.72rem;padding:12px 13px}
+.hero-content .hero-actions{gap:7px;margin-top:12px}
+.hero-content .hero-sub{font-size:.89rem;line-height:1.32;margin-top:10px}
+.hero-content .hero-eyebrow{font-size:.62rem;letter-spacing:.13em;margin-bottom:8px}
+.hero-content h1{font-size:clamp(1.42rem,4svh,2rem)}
+.hero-dalston img{height:40px}
+.hero-content .hero-actions .btn{font-size:.65rem;letter-spacing:.04em;padding:12px 10px}
+.hero-content .hero-actions{gap:6px}
+}
+</style><script defer="" src="/assets/measurement.js"></script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://crowdpixel.es/#organization",
+      "name": "Dalston Labs",
+      "url": "https://www.dalstonlabs.es/",
+      "logo": "https://crowdpixel.es/assets/logos/logo%20dalston%20labs%20turquesa.png",
+      "areaServed": "España",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://crowdpixel.es/#brand",
+        "name": "CrowdPixel",
+        "url": "https://crowdpixel.es/",
+        "logo": "https://crowdpixel.es/lite/assets/crowdpixel-home-logo.png"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hola@dalstonlabs.es",
+        "contactType": "sales"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://crowdpixel.es/#website",
+      "name": "CrowdPixel",
+      "url": "https://crowdpixel.es/",
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://crowdpixel.es/en/#service",
+      "name": "CrowdPixel",
+      "url": "https://crowdpixel.es/en/",
+      "provider": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "brand": {
+        "@id": "https://crowdpixel.es/#brand"
+      },
+      "description": "Turn phones into a synchronised light show at concerts, festivals and stadiums. Explore an alternative to LED wristbands and tell us about your event.",
+      "serviceType": "Synchronised phone light shows"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://crowdpixel.es/en/sports-fan-engagement/#webpage",
+      "url": "https://crowdpixel.es/en/sports-fan-engagement/",
+      "name": "Digital tifos and stadium fan engagement | CrowdPixel",
+      "description": "Create a digital tifo with fans’ phones. Explore light waves, animated mosaics and sponsor activations for sports clubs, stadiums and indoor arenas.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://crowdpixel.es/#website"
+      },
+      "publisher": {
+        "@id": "https://crowdpixel.es/#organization"
+      },
+      "about": {
+        "@id": "https://crowdpixel.es/en/#service"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Sports clubs and federations"
+      },
+      "video": {
+        "@id": "https://crowdpixel.es/en/sports-fan-engagement/#video"
+      },
+      "hasPart": {
+        "@id": "https://crowdpixel.es/en/sports-fan-engagement/#howto"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the stadium need to be full?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We can assess a single stand or even one section. What matters is how closely phones are grouped there and where gaps appear in the image."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many phones do we need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the design and viewing position. A stripe of colour can tolerate more gaps than a shirt number. We estimate the phones needed on the seating plan and test connectivity in rehearsal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if fewer fans take part?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We plan a fallback with blocks of colour or waves by section. If participation is too low for the image to read clearly, the production team can cue that sequence."
+          }
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://crowdpixel.es/fan-engagement-deportivo/#webpage"
+      },
+      "breadcrumb": {
+        "@id": "https://crowdpixel.es/en/sports-fan-engagement/#breadcrumb"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://crowdpixel.es/en/sports-fan-engagement/#video",
+      "url": "https://crowdpixel.es/en/sports-fan-engagement/",
+      "inLanguage": "en",
+      "name": "Digital tifo with phones",
+      "description": "Fans’ phones form the Atlético de Madrid crest, the words Nunca dejes de creer and red and white stripes across three tiers",
+      "duration": "PT16S",
+      "contentUrl": "https://crowdpixel.es/video/show16.mp4",
+      "thumbnailUrl": "https://crowdpixel.es/video/show16.jpg",
+      "uploadDate": "2026-12-28T16:08:00+01:00"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Every seat, a pixel on our screen.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "text": "To draw a shirt number or a shape, we start with the seating plan."
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Each seat gets its own QR sticker."
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Fans scan the code, download or open the CrowdPixel app and confirm their section, row and seat."
+        },
+        {
+          "@type": "HowToStep",
+          "text": "When the signal comes, they raise their phones."
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Each screen knows which colour to show."
+        }
+      ],
+      "@id": "https://crowdpixel.es/en/sports-fan-engagement/#howto",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://crowdpixel.es/en/sports-fan-engagement/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CrowdPixel",
+          "item": "https://crowdpixel.es/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Digital tifos and stadium fan engagement",
+          "item": "https://crowdpixel.es/en/sports-fan-engagement/"
+        }
+      ]
+    }
+  ]
+}</script><style>@media(max-aspect-ratio:6/5){
+.scroll-video-sticky #heroVideo{height:100%;top:0;object-fit:cover;object-position:center}
+.hero-content{background:linear-gradient(0deg,#020812f5,#04111aec 31%,#02091580 53%,transparent 73%)}
+.hero-inner{text-shadow:0 2px 12px #000}
+.hero-actions{text-shadow:none}
+}</style></head>
+<body>
+<!-- ============ NAV ============ -->
+<header><nav class="nav" id="nav">
+<div class="container">
+<a class="nav-logo" href="/en/"><img alt="CrowdPixel" height="500" src="/assets/LOGO%20CROWDPIXEL%204.png" width="1672"/></a>
+<div class="nav-links" id="navLinks">
+<a href="#beneficios">Ideas</a>
+<a href="#tecnologia">Technology</a>
+<a href="#comparativa">Show formats</a>
+<a class="nav-lite" href="/lite/en/">LITE</a>
+<a class="nav-cta" href="https://console.crowdpixel.es" rel="noopener noreferrer" target="_blank">Client area</a>
+</div>
+<div aria-label="Language" class="home-language-switch"><a aria-label="Español" class="language-link" href="/fan-engagement-deportivo/" hreflang="es" lang="es">ES</a><a aria-current="page" aria-label="English" class="language-link" href="/en/sports-fan-engagement/" hreflang="en" lang="en">EN</a></div>
+<div aria-controls="navLinks" aria-expanded="false" aria-label="Open menu" class="burger" id="burger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+</div>
+</nav></header>
+<main>
+<span id="top"></span>
+<!-- ============ HERO SCROLL VIDEO ============ -->
+<section class="scroll-video-hero" id="scroll-hero">
+<div class="scroll-video-sticky">
+<video aria-hidden="true" autoplay="" height="1046" id="heroVideo" loop="" muted="" playsinline="" poster="/video/show16.jpg" preload="metadata" src="/video/show16-hero.mp4" width="1920"></video>
+<div class="hero-content">
+<div class="hero-inner">
+<span class="hero-eyebrow">Sports fan engagement</span>
+<h1>A digital tifo. <span class="thin">Made by your fans.</span></h1><p class="hero-sub">The anthem starts. Phones go up. The words your fans sing sweep across the stands and turn into your club crest.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#app">▶ Play with sound · 16s</a>
+<a class="btn btn-ghost" href="#contacto">Plan your tifo</a>
+</div>
+</div>
+</div>
+<a class="hero-dalston" href="https://www.dalstonlabs.es" rel="noopener noreferrer" target="_blank"><img alt="Powered by Dalston Labs" height="1086" src="/assets/logos/logo%20dalston%20labs%20turquesa.png" width="1448"/></a>
+<button aria-label="Pause animation" class="motion" type="button"><span aria-hidden="true">Ⅱ</span></button>
+<div class="scroll-progress-bar"><div class="scroll-progress-fill" id="progressFill"></div></div>
+</div>
+</section><section class="pad gallery day" id="app">
+<div class="container">
+<span class="eyebrow">Unofficial concept · 16 seconds with sound</span>
+<h2 class="title d1">What is a <span class="thin">digital tifo?</span></h2>
+<p class="lead d2">It’s a light mosaic fans create by holding up their phones. CrowdPixel synchronises the screens so each one contributes a spot of colour. As the colours change, the image moves. A single stand can be the starting point.</p>
+<div class="gallery-img d2"><video aria-label="Fans’ phones form the Atlético de Madrid crest, the words Nunca dejes de creer and red and white stripes across three tiers" controls="" loop="" playsinline="" poster="/video/show16.jpg" preload="metadata" src="/video/show16.mp4" style="width:100%;display:block;border-radius:20px"></video><button class="btn btn-primary intro-start" type="button">▶ Play · 0:16</button></div>
+<p class="context-link">Simulation assuming 75% participation. The result depends on the seating plan, phone positions and viewing angle.</p><p class="context-link"><a href="#tecnologia">How we map each pixel</a> · <a href="#rol">Assess my stand</a></p></div>
+</section><section class="pad bg-alt" id="beneficios">
+<div class="container">
+<span class="eyebrow reveal">Ideas for clubs and federations</span>
+<h2 class="title reveal d1">From warm-up to the final whistle. <span class="thin">The crowd plays too.</span></h2>
+<div class="grid6">
+<div class="card reveal d1">
+<div class="num">01</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 18V5l12-3v13M9 5l12-3M9 18a3 3 0 1 1-3-3h3M21 15a3 3 0 1 1-3-3h3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The club anthem</h3>
+<p>A ribbon of light follows the opening chords. As the chorus starts, the home end fills with the club colours.</p>
+</div>
+<div class="card reveal d2">
+<div class="num">02</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 21V3l6 2-6 3M20 21V3l-6 2 6 3M8 13h8m-3-3 3 3-3 3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>Rival chants</h3>
+<p>One stand sings and turns blue. The other answers in orange. Just before kick-off, a wave of light sweeps across both.</p>
+<button aria-controls="fanplay" aria-haspopup="dialog" class="fans-link" type="button">▶ Watch the face-off · 0:04</button></div>
+<div class="card reveal d3">
+<div class="num">03</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3a4 4 0 0 1-8 0Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>A captain’s farewell</h3>
+<p>The captain takes a lap of honour. As they turn to face the fans, phones rise to reveal their shirt number.</p>
+</div>
+<div class="card reveal d1">
+<div class="num">04</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 2h6m-3 0v3m6 2 2-2M12 9v5l3 2M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The starting five</h3>
+<p>The arena goes dark. Each name announced lights up another section until the starting five are on court.</p>
+</div>
+<div class="card reveal d2">
+<div class="num">05</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M2 8h20v4H2ZM4 12v9h16v-9M12 8v13M12 8Q3 8 6 4t6 4q9 0 6-4t-6 4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The winning section</h3>
+<p>The club runs the prize draw. Once the result is in, a sweep of light stops at the winner’s section.</p>
+</div>
+<div class="card reveal d3">
+<div class="num">06</div>
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 5 1.8 7L12 18l-6.3 3.5 1.8-7-5.5-5L9 9Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h3>The kit reveal</h3>
+<p>The stand reveals the new colour scheme first. Then the players walk out wearing the kit their fans have just brought to life.</p>
+</div>
+</div><p class="context-link">Each idea depends on your venue and expected participation. <a href="#rol">Explore the feasibility study →</a></p>
+<div class="stats">
+<div class="stat"><div class="n" data-count="1">1</div><div class="l">Phone per person</div></div>
+<div class="stat"><div class="n" data-count="0">0</div><div class="l">Wristbands</div></div>
+<div class="stat"><div class="n" data-count="2">2</div><div class="l">Ways to join</div></div>
+<div class="stat"><div class="n" data-count="1">1</div><div class="l">Bespoke show</div></div>
+</div>
+<p class="context-link">Want your club to run the light cues? <a href="/lite/en/">Explore CrowdPixel Lite</a>.</p></div>
+</section>
+<!-- ============ CONCEPTO ============ -->
+<section class="pad day" id="concepto">
+<div class="container split">
+<div class="concept">
+<span class="eyebrow reveal">Sports sponsorship</span>
+<h2 class="title reveal d1">The sponsor brings the prize. <span class="thin">The fans light up the reveal.</span></h2>
+<p class="reveal d2">At half-time, a wave in the sponsor’s colours travels around the stands. The camera follows it to the winning section. <strong>The prize is a shirt signed by the entire team.</strong></p>
+<p class="reveal d2">The club manages the draw and gives us the result. We plan the cue with the camera crew and, if the seating layout allows, finish with the sponsor’s logo in the stand.</p>
+<p class="reveal d3 context-link"><strong>Simulated sponsor reveal.</strong> Detail depends on phone positions, ambient light and the viewing angle. <a href="#rol">See how we assess feasibility</a>.</p>
+<div class="tags reveal d3">
+<span class="tag">Moving logo</span>
+<span class="tag">Brand colours</span>
+<span class="tag">Custom show</span>
+</div>
+</div>
+<div class="concept-img reveal-x">
+<span class="video-accent"></span>
+<video autoplay="" height="1080" loop="" playsinline="" poster="/assets/logo-grada/LOGO.jpg" preload="metadata" src="/assets/logo-grada/CrowdPixel-LOGO-EN.mp4" width="1920"></video><button aria-label="Enable video sound" aria-pressed="false" class="spot-sound" data-audible="false" data-sound-toggle="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"></path><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path><path class="sound-cross" d="m16 9 6 6m0-6-6 6"></path></svg><span>SOUND ON</span></button>
+</div>
+<p class="context-link" data-show-links=""><a href="/en/your-logo-in-the-stands/">Your logo in the stands</a><a href="/en/event-brand-activations/">More brand activations</a></p></div>
+</section>
+<!-- ============ PARALLAX BAND ============ -->
+<section class="band" id="band">
+<div class="band-bg" data-parallax="" style="background-image:url('/assets/chica.png')"></div>
+<div class="container">
+<h2 class="reveal">One badge. <span class="thin">A whole stand behind it.</span></h2>
+</div>
+</section>
+<!-- ============ BENEFICIOS ============ -->
+<!-- ============ CÓMO FUNCIONA ============ -->
+<!-- ============ TECNOLOGÍA ============ -->
+<section class="pad tech day" id="tecnologia">
+<div class="container">
+<div class="concept">
+<span class="eyebrow reveal">Seat-by-seat choreography</span>
+<h2 class="title reveal d1">Every seat, <span class="thin">a pixel on our screen.</span></h2>
+<p class="reveal d2" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:22px;max-width:760px">To draw a shirt number or a shape, we start with the seating plan. Each seat gets its own QR sticker. Fans scan the code, download or open the CrowdPixel app and confirm their section, row and seat. When the signal comes, they raise their phones. Each screen knows which colour to show.</p>
+<div class="tech-feats reveal d3">
+<span class="feat"><span class="dot"></span>QR per seat</span>
+<span class="feat"><span class="dot"></span>CrowdPixel app</span>
+<span class="feat"><span class="dot"></span>Verified seating plan</span>
+<span class="feat"><span class="dot"></span>Live control</span>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="tech-diagram reveal d2">
+<img alt="Individual seat QR code for joining the show" class="zoomable" decoding="async" loading="lazy" src="/assets/logo-grada/gallery-EN.png"/>
+</div>
+</div>
+</section>
+<!-- ============ COMPARATIVA ============ -->
+<section class="pad" id="efectos"><div class="container">
+<span class="eyebrow">Stadium and arena effects</span>
+<h2 class="title">Your team’s colours. <span class="thin">Your crowd’s rhythm.</span></h2>
+<p class="lead">These are just a few examples. A wave could follow a supporters’ chant, or a heart could pulse during a tribute. Tell us what makes your fans unique and we’ll design a sequence around them.</p>
+<p class="context-link">Tap to play each simulation · 4 seconds, sound off</p>
+<div class="grid6"><article class="card fx"><button aria-label="Play · Light waves · 0:04" aria-pressed="false" class="clip" data-name="Light waves · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/olas.jpg" preload="none" src="/assets/efectos/olas.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Light waves</h3><p>A wave rolls from one end of the stands to the other.</p></div></article><article class="card fx"><button aria-label="Play · Colour changes · 0:04" aria-pressed="false" class="clip" data-name="Colour changes · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/color.jpg" preload="none" src="/assets/efectos/color.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Colour changes</h3><p>Every phone shifts to the next colour together.</p></div></article><article class="card fx"><button aria-label="Play · Gradients · 0:04" aria-pressed="false" class="clip" data-name="Gradients · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/degradados.jpg" preload="none" src="/assets/efectos/degradados.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Gradients</h3><p>A diagonal sweep blends one shade into the next.</p></div></article><article class="card fx"><button aria-label="Play · Pulses on the beat · 0:04" aria-pressed="false" class="clip" data-name="Pulses on the beat · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/pulsos.jpg" preload="none" src="/assets/efectos/pulsos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Pulses on the beat</h3><p>The lights rise and fall with every kick drum.</p></div></article><article class="card fx"><button aria-label="Play · Ripples · 0:04" aria-pressed="false" class="clip" data-name="Ripples · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/ecos.jpg" preload="none" src="/assets/efectos/ecos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Ripples</h3><p>Rings of light ripple out from the centre.</p></div></article><article class="card fx"><button aria-label="Play · Sparkles · 0:04" aria-pressed="false" class="clip" data-name="Sparkles · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/destellos.jpg" preload="none" src="/assets/efectos/destellos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Sparkles</h3><p>Hundreds of white lights twinkle like stars.</p></div></article><article class="card fx"><button aria-label="Play · Shapes · 0:04" aria-pressed="false" class="clip" data-name="Shapes · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/formas.jpg" preload="none" src="/assets/efectos/formas.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Shapes</h3><p>A heart beats across the crowd’s phones.</p></div></article><article class="card fx"><button aria-label="Play · Moving logos · 0:04" aria-pressed="false" class="clip" data-name="Moving logos · 0:04" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/logos.jpg" preload="none" src="/assets/efectos/logos.mp4" width="720"></video><span class="fx-mark">0:04</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Moving logos</h3><p>A word travels across the stands and reappears on the other side.</p></div></article><article class="card fx"><button aria-label="Play · Strobes · Flashing lights" aria-pressed="false" class="clip" data-name="Strobes · Flashing lights" type="button"><video aria-hidden="true" height="720" muted="" playsinline="" poster="/assets/efectos/estrobos.jpg" preload="none" src="/assets/efectos/estrobos.mp4" width="720"></video><span class="fx-mark">Flashing lights</span><span aria-hidden="true" class="fx-play"></span></button><div class="fx-text"><h3>Strobes</h3><p>Flashing lights alternate by section. Slowed-down preview.</p></div></article></div>
+<p class="context-link">Have an effect in mind that you don’t see here? <a href="#contacto">Tell us your idea</a>. We’ll review your venue, phone positions and expected participation to <a href="#rol">see what’s possible</a>.</p>
+</div></section><section class="pad bg-alt day" id="comparativa">
+<div class="container">
+<span class="eyebrow reveal">Comparison</span>
+<h2 class="title reveal d1">A wave or a digital tifo? <span class="thin">How fans take part.</span></h2>
+<p class="lead reveal d2">For two sets of fans to trade waves of light, we only need to know their sections. For a heart to beat across the stands, each phone needs an exact position.</p>
+<div class="compare reveal d2">
+<table>
+<thead>
+<tr><th>Experience</th><th>By section</th><th class="cp">By seat</th></tr>
+</thead>
+<tbody>
+<tr><td>Access</td><td class="old">Shared QR code</td><td class="cp">Unique QR code on each seat</td></tr>
+<tr><td>Device</td><td class="old">Mobile browser</td><td class="cp">CrowdPixel app</td></tr>
+<tr><td>Location</td><td class="old">Fans choose a section</td><td class="cp">Section, row and seat</td></tr>
+<tr><td>Effects</td><td class="old">Pulses and waves by section</td><td class="cp">Pixel-by-pixel shapes and motion</td></tr>
+<tr><td>Gradients</td><td class="old">Across sections</td><td class="cp">From seat to seat</td></tr>
+<tr><td>Branding</td><td class="old">Campaign colours</td><td class="cp">Simple logos if resolution allows</td></tr>
+<tr><td>Planning</td><td class="old">Section map</td><td class="cp">Verified seating plan</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid6" id="faq-home"><div class="card reveal d1"><h3>Does the stadium need to be full?</h3><p>No. We can assess a single stand or even one section. What matters is how closely phones are grouped there and where gaps appear in the image.</p></div><div class="card reveal d2"><h3>How many phones do we need?</h3><p>It depends on the design and viewing position. A stripe of colour can tolerate more gaps than a shirt number. We estimate the phones needed on the seating plan and test connectivity in rehearsal.</p></div><div class="card reveal d3"><h3>What if fewer fans take part?</h3><p>We plan a fallback with blocks of colour or waves by section. If participation is too low for the image to read clearly, the production team can cue that sequence.</p></div></div><p class="context-link">Weigh up the logistics of <a href="/en/led-wristband-alternative/">phone light shows and LED wristbands</a>.</p></div>
+</section>
+<!-- ============ APP GALLERY ============ -->
+<!-- ============ NUESTRO ROL ============ -->
+<section class="pad role" id="rol">
+<div class="container">
+<span class="eyebrow reveal">Creative and technical feasibility study</span>
+<div class="concept">
+<h2 class="title reveal d1">Where will fans see the tifo from? <span class="thin">Start with that view.</span></h2>
+<p class="reveal d2" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:22px;max-width:820px">A shirt number that reads clearly on the main camera can be hard to see from the pitch. We study the angle, rows, aisles and lighting, then estimate participation and check connectivity in the chosen section.</p>
+<p class="reveal d3" style="color:var(--muted);font-weight:300;font-size:1.05rem;margin-top:18px;max-width:820px">The assessment covers the design, recommended section, network requirements and matchday fallback. We validate simultaneous connections for each project through load testing and an on-site rehearsal.</p><div class="hero-actions"><a class="btn btn-primary" href="#contacto">Request a feasibility study</a></div>
+</div>
+</div>
+</section>
+<!-- ============ FINAL CTA + CONTACTO ============ -->
+<hr class="divider-mint"/>
+<section class="pad final day" id="contacto">
+<div class="container">
+<h2 class="reveal">What should your team see <span class="thin">as they walk out?</span></h2>
+<p class="lead reveal d1">Tell us the venue, date and stand you have in mind. Let us know if you have a seating plan or a photo from the main camera position.</p>
+<form class="contact-form reveal d2" id="contactForm" method="post">
+<div class="field">
+<label for="cf-nombre">Name</label>
+<input id="cf-nombre" maxlength="120" name="nombre" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="field">
+<label for="cf-email">Email</label>
+<input id="cf-email" maxlength="254" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+<div class="field">
+<label for="cf-empresa">Company / Agency</label>
+<input id="cf-empresa" maxlength="160" name="empresa" placeholder="Your company name" type="text"/>
+</div>
+<div class="field">
+<label for="cf-telefono">Phone</label>
+<input id="cf-telefono" maxlength="40" name="telefono" pattern="[+0-9\(\) .#xX\-]{3,40}" placeholder="600 000 000" type="tel"/>
+</div>
+<div class="field full">
+<label for="cf-mensaje">Tell us about your event</label>
+<textarea id="cf-mensaje" maxlength="2000" name="mensaje" placeholder="Club, fixture, stand and your idea for the tifo…" required=""></textarea>
+</div>
+<div class="form-submit">
+<button class="btn btn-primary" type="submit">Send message</button>
+</div>
+<p class="form-note full">By submitting, you accept our privacy policy. We will reply within 24 hours.</p>
+</form>
+</div>
+</section>
+<!-- ============ FOOTER ============ -->
+</main>
+<footer>
+<div class="container">
+<div class="foot-top">
+<div class="foot-brand">
+<img alt="CrowdPixel" decoding="async" height="941" loading="lazy" src="/assets/logos/logo%20negativo.png" width="1672"/>
+<p>CrowdPixel synchronises fans’ phones for custom light shows at concerts, sporting events and brand activations.</p>
+<a href="https://www.dalstonlabs.es" rel="noopener noreferrer" target="_blank"><img alt="Dalston Labs" class="dalston-logo-img" height="1086" src="/assets/logos/logo%20dalston%20labs%20turquesa.png" width="1448"/></a>
+</div>
+<div class="foot-col">
+<h3>Explore</h3>
+<a href="#concepto">Sports sponsorship</a>
+<a href="#beneficios">Event ideas</a>
+<a href="#efectos">Effects</a>
+<a href="#tecnologia">Technology</a>
+<a href="#comparativa">Show formats</a>
+<a href="/lite/en/">CrowdPixel Lite</a>
+<a href="/en/video/concert-phone-light-show/">CrowdPixel video</a></div>
+<nav aria-label="Solutions" class="foot-col seo-links"><h3>Solutions</h3><a href="/en/led-wristband-alternative/">LED wristband alternative</a><a href="/en/concert-phone-light-show/">Concerts and festivals</a><a href="/en/event-brand-activations/">Brand activations</a><a href="/en/your-logo-in-the-stands/">Your logo in the stands</a></nav><div class="foot-col">
+<h3>Contact</h3>
+<a href="mailto:hola@dalstonlabs.es">hola@dalstonlabs.es</a>
+<p>Calle Hermosilla, 46, 1st floor left<br/>28001 Madrid</p>
+<a href="https://www.dalstonlabs.es" rel="noopener noreferrer" target="_blank">www.dalstonlabs.es</a>
+<a href="/en/" rel="noopener noreferrer" target="_blank">www.crowdpixel.es</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>© <span id="year"></span> CrowdPixel · Powered by Dalston Labs. All rights reserved.</p>
+<div class="foot-legal">
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Legal notice · Dalston Labs</a>
+<a href="https://www.dalstonlabs.es/privacidad.html">Privacy policy · Dalston Labs</a>
+<a href="#">Cookie policy</a>
+<a href="https://www.dalstonlabs.es/aviso-legal.html">Terms and conditions · Dalston Labs</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- ============ LIGHTBOX POPUP ============ -->
+<div class="lightbox" id="lightbox">
+<button aria-label="Close" class="lightbox-close" id="lightboxClose">×</button>
+<img alt="" id="lightboxImg"/>
+</div>
+<script>
+/* ---------- Nav scroll state + burger ---------- */
+const nav=document.getElementById('nav');
+const navLinks=document.getElementById('navLinks');
+const burger=document.getElementById('burger');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
+burger.addEventListener('click',()=>{
+ const open=navLinks.classList.toggle('open');
+ burger.setAttribute('aria-expanded',String(open));
+ burger.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close menu':'Open menu'):(open?'Cerrar menú':'Abrir menú'));
+});
+burger.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();burger.click();}});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label',document.documentElement.lang==='en'?'Open menu':'Abrir menú');}));
+
+document.querySelectorAll('.home-language-switch a').forEach(link=>link.addEventListener('click',()=>{if(location.hash)link.hash=location.hash;}));
+document.querySelectorAll('#contactForm input,#contactForm textarea').forEach(field=>{
+ field.addEventListener('invalid',()=>{
+  const english=document.documentElement.lang==='en';
+  if(field.validity.typeMismatch)field.setCustomValidity(english?'Please enter a valid email address.':'Introduce un email válido.');
+  else if(field.validity.valueMissing)field.setCustomValidity(english?'Please complete this field.':'Completa este campo.');
+ });
+ field.addEventListener('input',()=>field.setCustomValidity(''));
+});
+
+/* ---------- Year ---------- */
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal,.reveal-x').forEach(el=>io.observe(el));
+
+/* ---------- Counters ---------- */
+const cio=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    cio.unobserve(el);
+    if(el.dataset.text!==undefined && el.dataset.count===undefined){el.textContent=el.dataset.text;return;}
+    const target=parseInt(el.dataset.count,10);
+    const suffix=el.dataset.suffix||'';
+    if(target===0){el.textContent='0';return;}
+    let cur=0;const dur=1400;const start=performance.now();
+    function tick(now){
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target)+suffix;
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count],[data-text]').forEach(el=>cio.observe(el));
+
+/* ---------- Parallax band ---------- */
+const parallaxEls=document.querySelectorAll('[data-parallax]');
+let pTicking=false;
+window.addEventListener('scroll',()=>{
+  if(pTicking)return;
+  requestAnimationFrame(()=>{
+    parallaxEls.forEach(el=>{
+      const r=el.parentElement.getBoundingClientRect();
+      if(r.bottom>0&&r.top<window.innerHeight){
+        const off=(r.top-window.innerHeight/2)*-0.08;
+        el.style.transform='translateY('+off+'px)';
+      }
+    });
+    pTicking=false;
+  });
+  pTicking=true;
+},{passive:true});
+
+/* ---------- Lightbox (popup de imágenes) ---------- */
+(function(){
+  const lb=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lightboxImg');
+  const lbClose=document.getElementById('lightboxClose');
+  if(!lb||!lbImg)return;
+  document.querySelectorAll('img.zoomable').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.currentSrc||img.src;
+      lbImg.alt=img.alt||'';
+      lb.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  lbClose.addEventListener('click',close);
+  lbImg.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
+
+/* ---------- Contact form (mailto) ---------- */
+(function(){
+  const cf=document.getElementById('contactForm');
+  if(!cf)return;
+  cf.addEventListener('submit',function(e){
+    e.preventDefault();
+    const d=new FormData(cf);
+    const english=document.documentElement.lang==='en';
+    const body=
+      (english?'Name: ':'Nombre: ')+(d.get('nombre')||'')+'\n'+
+      'Email: '+(d.get('email')||'')+'\n'+
+      (english?'Company: ':'Empresa: ')+(d.get('empresa')||'')+'\n'+
+      (english?'Phone: ':'Teléfono: ')+(d.get('telefono')||'')+'\n\n'+
+      (d.get('mensaje')||'');
+    const url='mailto:hola@dalstonlabs.es'+
+      '?subject='+encodeURIComponent(english?'New enquiry · CrowdPixel':'Nuevo contacto · CrowdPixel')+
+      '&body='+encodeURIComponent(body);
+    window.location.href=url;
+  });
+})();
+
+
+(()=>{
+ const v=document.getElementById('heroVideo'),btn=document.querySelector('.motion');
+ const en=document.documentElement.lang==='en',reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ v.muted=true;v.loop=true;v.autoplay=false;
+ let hold=reduce.matches,visible=true;
+ const state=()=>{btn.firstChild.textContent=v.paused?'▶':'Ⅱ';btn.setAttribute('aria-label',v.paused?(en?'Play animation':'Reproducir animación'):(en?'Pause animation':'Pausar animación'))};
+ function sync(){if(visible&&!hold&&!document.hidden)v.play().catch(state);else v.pause();state()}
+ btn.onclick=()=>{hold=!v.paused;sync()};
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.08}).observe(v);
+ document.addEventListener('visibilitychange',sync);
+ reduce.addEventListener('change',()=>{hold=reduce.matches;sync()});
+
+ v.onplay=v.onpause=state;sync();
+})();
+</script>
+<script defer="" src="/assets/concept-spot.js?v=3"></script><script>
+ (()=>{const clips=[...document.querySelectorAll('.clip')], en=document.documentElement.lang==='en';
+ const stop=v=>{v.pause();v.currentTime=0};
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting&&!e.target.paused)e.target.pause()}));
+ for(const btn of clips){
+ const v=btn.querySelector('video');io.observe(v);
+ const state=()=>{btn.setAttribute('aria-pressed',String(!v.paused));btn.setAttribute('aria-label',(v.paused?(en?'Play':'Reproducir'):(en?'Pause':'Pausar'))+' · '+btn.dataset.name)};
+ btn.onclick=()=>{if(!v.paused){v.pause();return}
+ for(const a of clips){const x=a.querySelector('video');if(x!==v&&!x.paused)stop(x)}
+ v.play().catch(()=>{btn.querySelector('.fx-mark').textContent=en?'Try again':'Reintentar'})};
+ v.onplay=v.onpause=v.onended=state;
+ }
+ })()
+ </script><script>
+ (()=>{
+ const video=document.querySelector('#app video'),button=document.querySelector('.intro-start');
+ video.loop=true;video.controls=false;
+ function play(){
+  video.controls=true;button.hidden=true;video.currentTime=0;video.muted=false;
+  video.play().catch(()=>{button.hidden=false;video.controls=true});
+ }
+ button.onclick=play;
+ video.addEventListener('click',()=>{if(!video.controls)play()});
+ 
+ document.querySelector('.hero-actions a[href="#app"]').addEventListener('click',e=>{
+  e.preventDefault();
+  video.parentElement.scrollIntoView({block:'center',behavior:'instant'});
+  video.focus({preventScroll:true});play();
+ });
+ new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&!video.paused&&!document.fullscreenElement)video.pause()}).observe(video);
+ })()
+ </script><dialog aria-labelledby="fan-title" id="fanplay"><div><strong id="fan-title">Rival chants · Simulation</strong><button aria-label="Close" type="button">×</button></div><video controls="" muted="" playsinline="" poster="/assets/efectos/aficiones.jpg" preload="none" src="/assets/efectos/aficiones.mp4"></video></dialog><script>
+ (()=>{const d=document.querySelector('#fanplay'),v=d.querySelector('video');
+ document.querySelector('.fans-link').onclick=()=>{d.showModal();v.currentTime=0;v.play().catch(()=>{})};
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>v.pause();
+ d.onclick=e=>{if(e.target===d)d.close()};
+ })()
+ </script></body>
+</html>
