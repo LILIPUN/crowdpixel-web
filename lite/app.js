@@ -54,7 +54,7 @@ document.querySelectorAll('[data-register]').forEach(button => {
     if (integration.registerUrl) {
       try {
         const url = new URL(integration.registerUrl);
-        if (url.protocol === 'https:') { window.location.assign(url.href); return; }
+        if (url.origin === 'https://crowdpixel.es' && !url.username && !url.password) { window.location.assign(url.href); return; }
       } catch (_) { /* Si el destino no está configurado correctamente, no se activa un alta. */ }
     }
     openTariff('DEMO');
@@ -165,6 +165,7 @@ async function sendLead(form, data) {
   if (!form.dataset.requestId) form.dataset.requestId = crypto.randomUUID();
   data.requestId = form.dataset.requestId;
   data.language = PAGE_LANGUAGE;
+  Object.assign(data, await window.formProof(form, 'leads'));
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {

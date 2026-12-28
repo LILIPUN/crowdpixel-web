@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-python3 /app/server/app.py &
+su-exec lite python3 /app/server/app.py &
 mail_pid=$!
 nginx -g 'daemon off;' &
 nginx_pid=$!

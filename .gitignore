@@ -8,3 +8,14 @@ __pycache__/
 *.sqlite3*
 previews/
 .private/
+.ruff_cache/
+*.bak
+*.log
+*.key
+*.pem
+*.map
+*.sqlite*
+*.db
+*.env
+*.env.local
+pricing.json

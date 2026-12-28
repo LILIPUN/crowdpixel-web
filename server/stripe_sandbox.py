@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlsplit, urlencode
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import app
+import guard
 import mail_transport
 import store
 from stripe_checkout import test_key
@@ -62,6 +63,15 @@ def worker():
 
 
 class Handler(BaseHTTPRequestHandler):
+    def version_string(self):
+        return "web"
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("X-Frame-Options","DENY")
+        self.send_header("Content-Security-Policy","default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        super().end_headers()
+
     def log_message(self, *_):
         pass
 
@@ -98,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
         if location.path == "/api/lite/stripe-test/result":
             query = parse_qs(location.query)
             row = payment_result(query.get("session_id", [""])[0])
-            return self.respond(200, dict(row) if row else {"state": "pending"})
+            return self.respond(200, {k: row[k] for k in ("state","plan","sandbox")} if row else {"state": "pending"})
         if location.path in ("/api/lite/stripe-test/lite/area/", "/api/lite/stripe-test/lite/"):
             query = parse_qs(location.query)
             target = "/lite/en/" if query.get("lang") == ["en"] else "/lite/"
@@ -144,6 +154,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(413,{"error":"Solicitud demasiado grande."})
             data=json.loads(self.rfile.read(length));store.check(isinstance(data,dict))
             path=self.path.removeprefix("/api/lite/stripe-test/store/")
+            if path=="ticket" and data=={}:
+                with store.tx() as db:
+                    store.rate(db, "trial-ticket:" + self.client_address[0], 60, 60)
+                return self.respond(200,guard.issue(app.connection))
+            if path in ("checkout","recover"):
+                guard.verify(app.connection,data,path)
             store.check(path in ("plans","checkout","login","recover","script","report","qr","save","control"),"Operación no disponible.")
             cookie=None
             if path=="checkout":
@@ -157,6 +173,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=="recover":
                 with store.tx() as db:
                     store.rate(db,'trial-recover:'+self.client_address[0],4,900)
+                    store.check(guard.email_ok(data.get('email')))
                     address=str(data.get('email','')).strip().lower()
                     store.rate(db,'trial-recover-mail:'+address,2,900)
                     if address==os.environ['STRIPE_TEST_RECIPIENT'].lower():
@@ -171,7 +188,7 @@ class Handler(BaseHTTPRequestHandler):
                 cookie="cp_lite_trial="+token+"; Path=/api/lite/stripe-test/; Max-Age=7200; Secure; HttpOnly; SameSite=Lax"
             self.respond(200,result,cookie)
         except (ValueError,TypeError,KeyError) as exc:
-            self.respond(400,{"error":str(exc) if isinstance(exc,ValueError) and str(exc).endswith('.') else "Revisa los datos de la prueba."})
+            self.respond(400,{"error":str(exc) if isinstance(exc,store.PublicError) else "Revisa los datos de la prueba."})
         except Exception as exc:
             print("Sandbox area failure: "+type(exc).__name__,flush=True)
             self.respond(503,{"error":"El entorno de pruebas no está disponible. Vuelve a intentarlo."})

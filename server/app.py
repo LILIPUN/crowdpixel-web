@@ -14,10 +14,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from emails import CATALOG, customer_email, internal_email
 import mail_transport
+import guard
+from contextlib import closing
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 DB_PATH = os.environ.get('LEADS_DB', '/var/lib/crowdpixel-lite/leads.sqlite3')
-ORIGINS = {'https://crowdpixel.es', 'https://www.crowdpixel.es'}
+ORIGINS = {'https://crowdpixel.es'}
 stop = threading.Event()
 
 
@@ -30,8 +32,9 @@ def connection():
 def initialize():
     os.umask(0o077)
     Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
-    with connection() as db:
+    with closing(connection()) as db, db:
         db.executescript('''PRAGMA journal_mode=WAL;
+        CREATE TABLE IF NOT EXISTS tickets(id TEXT PRIMARY KEY, created REAL NOT NULL);
         CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, created REAL NOT NULL, email TEXT NOT NULL, payload TEXT NOT NULL);
         CREATE INDEX IF NOT EXISTS lead_email_date ON leads(email,created);
         CREATE TABLE IF NOT EXISTS outbox (id INTEGER PRIMARY KEY, lead_id TEXT NOT NULL, audience TEXT NOT NULL,
@@ -61,14 +64,16 @@ def validate(data):
     clean = {'kind':kind, 'language':language}
     for key, limit in limits.items():
         value = data.get(key, '')
-        if not isinstance(value, str) or len(value) > limit or any(ord(c)<32 and c not in '\n\t' for c in value):
+        if not isinstance(value, str) or len(value) > limit or any(not c.isprintable() and not (key == 'mensaje' and c in '\n\t') for c in value):
             raise ValueError('Revisa los campos del formulario.')
         clean[key] = value.strip()
     clean['email'] = clean['email'].lower()
-    if not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}", clean['email']):
+    if clean['telefono'] and not re.fullmatch(r'[+0-9() .#xX-]{3,40}', clean['telefono']):
+        raise ValueError
+    if not guard.email_ok(clean['email']):
         raise ValueError('Introduce un email válido.')
     clean['plan'] = 'DEMO' if kind == 'demo' else 'PRODUCIDO' if kind == 'produced' else data.get('plan','SALA')
-    if clean['plan'] not in CATALOG['plans']:
+    if not isinstance(clean['plan'],str) or clean['plan'] not in CATALOG['plans']:
         raise ValueError('Selecciona un plan válido.')
     if kind == 'contact' and (not clean['nombre'] or not clean['mensaje']):
         raise ValueError('Completa tu nombre y mensaje.')
@@ -80,7 +85,7 @@ def validate(data):
 
 def enqueue(lead, request_id):
     now = time.time()
-    with connection() as db:
+    with closing(connection()) as db, db:
         db.execute('BEGIN IMMEDIATE')
         existing = db.execute('SELECT email FROM leads WHERE id=?',(request_id,)).fetchone()
         if existing:
@@ -112,6 +117,10 @@ def send_email(job, lead):
     msg['Message-ID'] = f"<lite-{job['lead_id']}-{job['id']}@dalstonlabs.es>"
     msg.set_content(text)
     msg.add_alternative(html, subtype='html')
+    deliver(msg)
+
+
+def deliver(msg):
     return mail_transport.deliver(msg)
 
 
@@ -122,21 +131,21 @@ def worker():
         if not ready():
             continue
         try:
-            with connection() as db:
+            with closing(connection()) as db, db:
                 job = db.execute('SELECT outbox.*,leads.payload FROM outbox JOIN leads ON leads.id=outbox.lead_id WHERE sent IS NULL AND attempts<8 AND next_attempt<=? ORDER BY outbox.id LIMIT 1',(time.time(),)).fetchone()
             if job:
                 try:
                     send_email(job,json.loads(job['payload']))
-                    with connection() as db:
+                    with closing(connection()) as db, db:
                         db.execute('UPDATE outbox SET sent=? WHERE id=?',(time.time(),job['id']))
                     logging.info('Mail delivered job=%s audience=%s',job['id'],job['audience'])
                 except Exception as exc:
-                    with connection() as db:
+                    with closing(connection()) as db, db:
                         db.execute('UPDATE outbox SET attempts=attempts+1,next_attempt=? WHERE id=?',(time.time()+min(3600,30*2**job['attempts']),job['id']))
                     # No credentials or personal data in logs, including provider error text.
                     logging.error('Mail delivery failed job=%s type=%s',job['id'],type(exc).__name__)
             if time.time()-last_cleanup>3600:
-                with connection() as db:
+                with closing(connection()) as db, db:
                     db.execute('DELETE FROM outbox WHERE lead_id IN (SELECT id FROM leads WHERE created<?)',(time.time()-30*86400,))
                     db.execute('DELETE FROM leads WHERE created<?',(time.time()-30*86400,))
                 last_cleanup=time.time()
@@ -161,11 +170,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path=='/health':
-            return self.reply(200,{'ok':True,'mailConfigured':bool(ready())})
+            return self.reply(200,{'ok':True})
         self.reply(404,{'error':'No encontrado.'})
 
     def do_POST(self):
-        if self.path!='/leads':
+        if self.path not in ('/leads','/ticket'):
             return self.reply(404,{'error':'No encontrado.'})
         if self.headers.get('Origin') not in ORIGINS:
             return self.reply(403,{'error':'Origen no autorizado.'})
@@ -176,16 +185,21 @@ class Handler(BaseHTTPRequestHandler):
             if length<1 or length>16384:
                 return self.reply(413,{'error':'Solicitud demasiado grande.'})
             data=json.loads(self.rfile.read(length))
+            if self.path == '/ticket':
+                if data != {}:
+                    raise ValueError
+                return self.reply(200,guard.issue(connection))
             if isinstance(data,dict) and data.get('website'):
                 return self.reply(202,{'accepted':True,'delivery':'queued'})
             lead=validate(data)
+            guard.verify(connection,data,'leads')
             request_id=str(uuid.UUID(str(data.get('requestId',''))))
             if not ready():
                 return self.reply(503,{'error':'El envío no está disponible en este momento. Escríbenos a info@dalstonlabs.es.'})
             reference=enqueue(lead,request_id)
             self.reply(202,{'accepted':True,'delivery':'queued','reference':reference})
         except OverflowError as exc:
-            self.reply(429,{'error':str(exc)})
+            self.reply(429,{'error':'Espera antes de volver a intentarlo.'})
         except (ValueError,TypeError):
             self.reply(400,{'error':'Revisa el email y los campos obligatorios del formulario.'})
         except Exception as exc:

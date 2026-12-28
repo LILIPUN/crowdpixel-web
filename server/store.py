@@ -10,6 +10,7 @@ import stripe, qrcode
 from emails import CATALOG
 import shows
 import mail_transport
+import guard
 import stripe_checkout as payments
 
 env = os.environ.get
@@ -77,9 +78,13 @@ def start(connection, send, background=True):
         threading.Thread(target=worker, daemon=True).start()
 
 
+class PublicError(ValueError):
+    """Only explicit validation messages may reach the client."""
+
+
 def check(test, msg="Revisa los datos de tu solicitud."):
     if not test:
-        raise ValueError(msg)
+        raise PublicError(msg)
 
 
 def window(data):
@@ -107,10 +112,11 @@ def validate(d):
     )
     check(
         isinstance(d.get("company"), str)
-        and len(d["company"]) <= 160
+        and len(d["company"]) <= 160 and d["company"].isprintable()
         and (d["type"] == "Particular" or d["company"].strip())
     )
-    check(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", d["email"]))
+    check(guard.email_ok(d["email"]))
+    check(re.fullmatch(r"[+0-9() .#xX-]{3,40}", d["phone"]))
     check(
         type(d.get("size")) is int and 1 <= d["size"] <= capacity(d["plan"]),
         "El aforo supera el límite del plan.",
@@ -568,8 +574,7 @@ def admin(d):
 def listing():
     with tx() as db:
         rows = db.execute(
-            """SELECT b.*, (SELECT sent FROM deliveries WHERE booking=b.id AND kind='Acceso') AS sent,
-            (SELECT total FROM payment_receipts WHERE booking=b.id) AS paid_total FROM bookings b ORDER BY starts DESC"""
+            """SELECT b.*, (SELECT sent FROM deliveries WHERE booking=b.id AND kind='Acceso') AS sent FROM bookings b ORDER BY starts DESC"""
         )
         return {
             "orders": [
@@ -580,8 +585,6 @@ def listing():
                     email=r["email"],
                     hours=hours(r),
                     state=r["state"],
-                    amount=r["paid_total"] if r["paid_total"] is not None else r["amount"],
-                    subtotal=r["amount"],
                     capacity=capacity(r["plan"]) + r["extra"],
                     active=r["leased"] > time.time(),
                     sent=bool(r["sent"]),
@@ -601,7 +604,7 @@ def api(path, d, ip):
         }
     if path == "plans":
         return {
-            "prices": prices() if configured() else {},
+            "plans": plans if configured() else [],
             "limits": {p: capacity(p) for p in plans},
             "sandbox": env("STRIPE_SECRET_KEY", "").startswith("sk_test"),
         }
@@ -609,11 +612,13 @@ def api(path, d, ip):
         with tx() as db:
             rate(db, path + ip, 30 if path == "admin" else 12, 300)
     if path == "checkout":
-        return checkout(d)
+        check(d.get("plan") in plans and "amount" not in d)
+        return checkout(dict(d, amount=prices()[d["plan"]]))
     if path == "admin":
         return admin(d)
     with tx() as db:
         if path == "recover":
+            check(guard.email_ok(d.get("email")))
             email = d["email"].strip().lower()
             rate(db, "recover:" + email, 2, 900)
             db.execute(
@@ -664,19 +669,14 @@ def handle(h):
         if path == "webhook":
             result = webhook(body, h.headers.get("Stripe-Signature", ""))
         else:
-            check(
-                (
-                    h.headers.get("Origin") == base
-                    or (
-                        base == "https://crowdpixel.es"
-                        and h.headers.get("Origin") == "https://www.crowdpixel.es"
-                    )
-                )
-                and h.headers.get_content_type() == "application/json",
-                "Origen incorrecto.",
-            )
+            if h.headers.get("Origin") != "https://crowdpixel.es":
+                return h.reply(403, {"error":"Origen incorrecto."})
+            check(h.headers.get_content_type() == "application/json")
+            check(size <= 16384 or path in ("save", "script"))
             data = json.loads(body)
             check(isinstance(data, dict))
+            if path in ("checkout", "recover"):
+                guard.verify(connect, data, path)
             result = api(path, data, h.headers.get("X-Real-IP", h.client_address[0]))
         h.reply(200, result)
     except (ValueError, TypeError, KeyError, AttributeError) as e:
@@ -684,7 +684,7 @@ def handle(h):
             400,
             {
                 "error": str(e)
-                if type(e) == ValueError and str(e).endswith(".")
+                if isinstance(e, PublicError)
                 else "Revisa los datos."
             },
         )
