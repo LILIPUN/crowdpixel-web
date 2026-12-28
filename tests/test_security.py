@@ -77,4 +77,4 @@ class Security(unittest.TestCase):
             p = ROOT/rule[1:]
             self.assertTrue(p.is_file() and not p.is_symlink())
             if p.relative_to(ROOT).parts[0] in ('assets','lite','en','discovery'):
-                self.assertIn(p.suffix, '.js .css .html .ttf .woff2 .jpg .png .mp4 .webp .txt .ico .xml .webmanifest'.split())
+                self.assertIn(p.suffix, '.js .css .html .ttf .woff2 .jpg .png .mp4 .webp .txt .ico .xml .webmanifest .vtt'.split())
